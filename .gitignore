@@ -1,0 +1,11 @@
+node_modules
+.next
+.env*
+!.env.example
+.data
+.backstage
+*.tsbuildinfo
+*.log
+
+# Localized component bundles generated from the source views and dictionaries.
+/generated/i18n/

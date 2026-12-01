@@ -1,0 +1,63 @@
+.activity-bulletin {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border-inline-start: 3px solid var(--accent);
+  background: #201c23;
+  overflow-wrap: anywhere;
+}
+.activity-bulletin p {
+  margin-top: 0.4rem;
+  white-space: pre-wrap;
+}
+.announcement-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(440px, calc(100vw - 24px));
+  padding: 20px;
+  background: #1a171c;
+  color: var(--text);
+  border: 1px solid #554b60;
+  border-radius: 8px;
+}
+.announcement-dialog::backdrop {
+  background: #09070bc9;
+}
+.announcement-dialog form,
+.announcement-dialog label {
+  display: grid;
+  gap: 12px;
+}
+.announcement-dialog header,
+.announcement-dialog footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.announcement-dialog h2 {
+  font-size: 21px;
+}
+.announcement-dialog textarea {
+  background: #211e23;
+  border: 1px solid #63596a;
+  border-radius: 4px;
+  padding: 8px;
+  min-height: 84px;
+  resize: vertical;
+}
+.announcement-dialog p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.announcement-dialog button {
+  cursor: pointer;
+}
+.announcement-dialog footer button,
+.announcement-dialog footer a {
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 4px;
+  padding: 8px 14px;
+  min-height: 44px;
+}

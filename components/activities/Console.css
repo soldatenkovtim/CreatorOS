@@ -1,0 +1,442 @@
+.live-console {
+  --lc-rule: #353137;
+  --lc-muted: #b7afbb;
+  --lc-violet: #cfacf5;
+  color: var(--text);
+  min-width: 0;
+  container-type: inline-size;
+}
+.lc-heading,
+.lc-line,
+.lc-section-head,
+.lc-signal,
+.lc-actions,
+.lc-card-action,
+.lc-meta,
+.lc-controls,
+.lc-dialog-head,
+.lc-form-foot,
+.lc-choice-row,
+.lc-choice-line,
+.lc-link {
+  display: flex;
+  align-items: center;
+}
+.lc-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--lc-rule);
+}
+.lc-heading h1 {
+  font-size: clamp(38px, 5vw, 68px);
+  letter-spacing: -0.065em;
+  line-height: 1;
+  font-weight: 530;
+}
+.lc-eyebrow,
+.lc-meta,
+.lc-label {
+  color: var(--lc-muted);
+  font-size: 12px;
+}
+.lc-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.lc-signal {
+  gap: 8px;
+  color: var(--lc-muted);
+  font-size: 13px;
+}
+.lc-signal:hover,
+.lc-link:hover {
+  color: var(--text);
+}
+.lc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: #918a95;
+}
+.lc-dot.is-live {
+  background: var(--green);
+}
+.lc-broadcast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--lc-rule);
+  color: var(--lc-muted);
+  font-size: 13px;
+}
+.lc-broadcast strong {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.lc-launch {
+  margin: 24px 0 32px;
+}
+.lc-section-head {
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+.lc-section-head h2,
+.lc-dialog-head h2 {
+  font-size: clamp(19px, 2.1vw, 27px);
+  color: var(--text);
+  font-weight: 540;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.lc-launchers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-block: 1px solid #49414c;
+  background: linear-gradient(105deg, #27232c, #1c1a1e 74%);
+}
+.lc-card-action {
+  position: relative;
+  min-width: 0;
+  padding: 18px 14px;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  color: #f6edf9;
+  background: transparent;
+  border: 0;
+}
+.lc-card-action + .lc-card-action {
+  border-inline-start: 1px solid #463f48;
+}
+.lc-card-action svg:first-child {
+  color: var(--lc-violet);
+}
+.lc-card-action svg:last-child {
+  margin-left: auto;
+  color: #aaa0af;
+}
+.lc-card-action:hover {
+  background: #302833;
+}
+.lc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(210px, 0.85fr);
+  gap: clamp(25px, 3vw, 54px);
+}
+.lc-grid > * {
+  min-width: 0;
+}
+.lc-side {
+  border-inline-start: 1px solid var(--lc-rule);
+  padding-inline-start: clamp(18px, 2.5vw, 38px);
+}
+.lc-lane {
+  margin-block-end: 26px;
+}
+.lc-line {
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  border-top: 1px solid var(--lc-rule);
+}
+.lc-line:last-child {
+  border-bottom: 1px solid var(--lc-rule);
+}
+.lc-line-body {
+  flex: 1 1 190px;
+  min-width: 0;
+}
+.lc-title {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 17px;
+  font-weight: 515;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.025em;
+}
+a.lc-title:hover {
+  color: var(--lc-violet);
+}
+.lc-meta {
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+  line-height: 1.5;
+}
+.lc-meta time {
+  font-variant-numeric: tabular-nums;
+}
+.lc-controls {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lc-control,
+.lc-action,
+.lc-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: var(--control-row-height);
+  padding: 7px 12px;
+  border: 1px solid #524a56;
+  border-radius: 5px;
+  background: #211e23;
+  color: var(--text);
+  font:
+    500 13px/1.35 Rubik,
+    sans-serif;
+}
+.lc-action {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.lc-control:hover,
+.lc-icon-button:hover {
+  background: #332c37;
+}
+.lc-action:hover {
+  background: #e5ccfa;
+}
+.lc-control:disabled,
+.lc-action:disabled,
+.lc-icon-button:disabled {
+  opacity: 0.55;
+}
+.lc-icon-button {
+  width: var(--control-row-height);
+  padding: 0;
+}
+.lc-link {
+  gap: 6px;
+  width: fit-content;
+  font-size: 13px;
+  color: var(--lc-violet);
+}
+.lc-empty {
+  padding: 17px 0;
+  color: var(--lc-muted);
+  border-top: 1px solid var(--lc-rule);
+  font-size: 14px;
+}
+.lc-notice {
+  display: block;
+  padding: 13px 0;
+  border-top: 1px solid var(--lc-rule);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.lc-notice span {
+  display: block;
+  color: var(--lc-muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+a.lc-notice:hover {
+  color: var(--lc-violet);
+}
+.lc-error {
+  color: #ffb6b7;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.lc-feedback {
+  margin-block: 10px;
+}
+.lc-history {
+  margin-top: 24px;
+}
+.lc-history summary {
+  width: fit-content;
+  color: var(--lc-muted);
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+.lc-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(475px, calc(100vw - 20px));
+  max-height: 90dvh;
+  overflow: auto;
+  color: var(--text);
+  background: #19171b;
+  border: 1px solid #514755;
+  border-top: 3px solid #bd8aea;
+  border-radius: 8px;
+  box-shadow: 0 12px 64px #000b;
+}
+.lc-dialog::backdrop {
+  background: #070608ba;
+}
+.lc-dialog-head {
+  padding: 18px 20px 10px;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lc-form {
+  display: grid;
+  gap: 12px;
+  padding: 4px 20px 0;
+}
+.lc-field {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: #ddd3e1;
+  font:
+    400 13px/1.4 Rubik,
+    sans-serif;
+}
+.lc-field input,
+.lc-field textarea,
+.lc-field .bs-choice {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: var(--control-row-height);
+  border: 1px solid #514952;
+  border-radius: 5px;
+  background: #231f24;
+  color: var(--text);
+  font:
+    400 14px/1.4 Rubik,
+    sans-serif;
+  padding: 9px 11px;
+}
+.lc-field textarea {
+  resize: vertical;
+  min-height: 86px;
+}
+.lc-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.lc-choices {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+}
+.lc-choices legend {
+  padding: 0 0 5px;
+  color: #ddd3e1;
+  font:
+    400 13px/1.4 Rubik,
+    sans-serif;
+}
+.lc-choice-row {
+  gap: 5px;
+}
+.lc-choice-row > .lc-field {
+  flex: 1;
+}
+.lc-choice-line {
+  gap: 8px;
+  align-items: baseline;
+  color: #e3dbe7;
+  font-size: 13px;
+}
+.lc-choice-line input {
+  accent-color: #ba88ed;
+}
+.lc-more {
+  border-top: 1px solid #454047;
+  padding: 12px 0;
+}
+.lc-more summary {
+  color: #d8cddf;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lc-more-body {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.lc-form-foot {
+  position: sticky;
+  bottom: 0;
+  background: #19171b;
+  border-top: 1px solid #453d48;
+  padding: 11px 20px;
+  margin: 0 -20px;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+@container (max-width:700px) {
+  .lc-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .lc-side {
+    border: 0;
+    padding: 0;
+  }
+  .lc-launchers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lc-card-action:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+  .lc-card-action:nth-child(odd) {
+    border-inline-start: 0;
+  }
+  .lc-card-action:nth-child(n + 3) {
+    border-top: 1px solid #463f48;
+  }
+}
+@container (max-width:420px) {
+  .lc-launch {
+    margin: 18px 0 24px;
+  }
+  .lc-card-action {
+    padding: 12px 8px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .lc-card-action svg:last-child {
+    display: none;
+  }
+  .lc-heading {
+    padding-bottom: 15px;
+  }
+  .lc-line {
+    gap: 6px;
+  }
+  .lc-controls {
+    width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  .lc-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lc-dialog-head {
+    padding-inline: 13px;
+  }
+  .lc-form {
+    padding-inline: 13px;
+  }
+  .lc-form-foot {
+    margin-inline: -13px;
+    padding-inline: 13px;
+  }
+}

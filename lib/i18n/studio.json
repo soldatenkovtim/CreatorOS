@@ -1,0 +1,2291 @@
+{
+  "! Получить награду:": [
+    "! Claim your reward:",
+    "! Reclama tu recompensa:",
+    "! Récupérez votre récompense :",
+    "! Belohnung abholen:",
+    "! Resgate sua recompensa:"
+  ],
+  "!участвую": [
+    "!участвую",
+    "!участвую",
+    "!участвую",
+    "!участвую",
+    "!участвую"
+  ],
+  "1 минута": [
+    "1 minute",
+    "1 minuto",
+    "1 minute",
+    "1 Minute",
+    "1 minuto"
+  ],
+  "10 минут": [
+    "10 minutes",
+    "10 minutos",
+    "10 minutes",
+    "10 Minuten",
+    "10 minutos"
+  ],
+  "3 минуты": [
+    "3 minutes",
+    "3 minutos",
+    "3 minutes",
+    "3 Minuten",
+    "3 minutos"
+  ],
+  "30 секунд": [
+    "30 seconds",
+    "30 segundos",
+    "30 secondes",
+    "30 Sekunden",
+    "30 segundos"
+  ],
+  "5 минут": [
+    "5 minutes",
+    "5 minutos",
+    "5 minutes",
+    "5 Minuten",
+    "5 minutos"
+  ],
+  "Backstage — пространство автора": [
+    "Backstage — Creator Workspace",
+    "Backstage — Espacio de creadores",
+    "Backstage — Espace créateur",
+    "Backstage – Creator-Bereich",
+    "Backstage — Espaço do criador"
+  ],
+  "Browser Source в пульте розыгрыша": [
+    "Browser Source in the giveaway controls",
+    "Fuente de navegador en el panel del sorteo",
+    "Source navigateur dans le panneau du tirage",
+    "Browserquelle in der Verlosungssteuerung",
+    "Fonte de navegador no painel do sorteio"
+  ],
+  "Email зарегистрированного пользователя": [
+    "Registered user’s email",
+    "Correo electrónico de un usuario registrado",
+    "E-mail d’un utilisateur inscrit",
+    "E-Mail eines registrierten Nutzers",
+    "E-mail de um usuário cadastrado"
+  ],
+  "Twitch временно недоступен": [
+    "Twitch is temporarily unavailable",
+    "Twitch no está disponible temporalmente",
+    "Twitch est temporairement indisponible",
+    "Twitch ist vorübergehend nicht verfügbar",
+    "A Twitch está temporariamente indisponível"
+  ],
+  "Twitch не опубликовал сообщение": [
+    "Twitch did not post the message",
+    "Twitch no ha publicado el mensaje",
+    "Twitch n’a pas publié le message",
+    "Twitch hat die Nachricht nicht veröffentlicht",
+    "A Twitch não publicou a mensagem"
+  ],
+  "Twitch не подключён": [
+    "Twitch is not connected",
+    "Twitch no está conectado",
+    "Twitch non connecté",
+    "Twitch nicht verbunden",
+    "Twitch desconectada"
+  ],
+  "Twitch отклонил подписку на события чата": [
+    "Twitch rejected the chat event subscription",
+    "Twitch ha rechazado la suscripción a los eventos del chat",
+    "Twitch a refusé l’abonnement aux événements du chat",
+    "Twitch hat das Abonnement für Chat-Ereignisse abgelehnt",
+    "A Twitch recusou a inscrição nos eventos do chat"
+  ],
+  "Twitch отклонил сообщение": [
+    "Twitch rejected the message",
+    "Twitch ha rechazado el mensaje",
+    "Twitch a refusé le message",
+    "Twitch hat die Nachricht abgelehnt",
+    "A Twitch recusou a mensagem"
+  ],
+  "Twitch подключён": [
+    "Twitch connected",
+    "Twitch conectado",
+    "Twitch connecté",
+    "Twitch verbunden",
+    "Twitch conectada"
+  ],
+  "Twitch пространства": [
+    "Workspace Twitch channel",
+    "Canal de Twitch del espacio",
+    "Chaîne Twitch de l’espace",
+    "Twitch-Kanal des Bereichs",
+    "Canal da Twitch do espaço"
+  ],
+  "Twitch-чат": [
+    "Twitch chat",
+    "Chat de Twitch",
+    "Chat Twitch",
+    "Twitch-Chat",
+    "Chat da Twitch"
+  ],
+  "· Открыть управление": [
+    "· Open controls",
+    "· Abrir panel",
+    "· Ouvrir les commandes",
+    "· Steuerung öffnen",
+    "· Abrir painel"
+  ],
+  "· аккаунт от": [
+    "· account age at least",
+    "· antigüedad mínima de la cuenta:",
+    "· ancienneté minimale du compte",
+    "· Mindestalter des Kontos",
+    "· idade mínima da conta"
+  ],
+  "· возраст аккаунта от": [
+    "· minimum account age",
+    "· antigüedad mínima de la cuenta:",
+    "· ancienneté minimale du compte",
+    "· Mindestalter des Kontos",
+    "· idade mínima da conta"
+  ],
+  "· победителей:": [
+    "· winners:",
+    "· ganadores:",
+    "· gagnants :",
+    "· Gewinner:",
+    "· ganhadores:"
+  ],
+  "· создать аккаунт": [
+    "· create an account",
+    "· crear una cuenta",
+    "· créer un compte",
+    "· Konto erstellen",
+    "· criar conta"
+  ],
+  "Автоматически перевыбрать по таймеру": [
+    "Draw again automatically when time runs out",
+    "Volver a sortear automáticamente al vencer el plazo",
+    "Refaire le tirage à l’expiration du délai",
+    "Nach Ablauf der Frist automatisch neu auslosen",
+    "Sortear de novo automaticamente ao fim do prazo"
+  ],
+  "Автор": [
+    "Creator",
+    "Creador",
+    "Créateur",
+    "Creator",
+    "Criador"
+  ],
+  "Автор добавляет участников вручную": [
+    "The creator adds participants manually",
+    "El creador añade a los participantes manualmente",
+    "Le créateur ajoute les participants manuellement",
+    "Der Creator fügt Teilnehmende manuell hinzu",
+    "O criador adiciona os participantes manualmente"
+  ],
+  "Автор, сообщество или активность": [
+    "Creator, community or activity",
+    "Creador, comunidad o actividad",
+    "Créateur, communauté ou activité",
+    "Creator, Community oder Aktivität",
+    "Criador, comunidade ou atividade"
+  ],
+  "Администратор": [
+    "Administrator",
+    "Administrador",
+    "Administrateur",
+    "Administrator",
+    "Administrador"
+  ],
+  "Администрирование": [
+    "Administration",
+    "Administración",
+    "Administration",
+    "Verwaltung",
+    "Administração"
+  ],
+  "Адрес страницы": [
+    "Page address",
+    "Dirección de la página",
+    "Adresse de la page",
+    "Seitenadresse",
+    "Endereço da página"
+  ],
+  "Адрес уже используется": [
+    "This address is already in use",
+    "Esta dirección ya está en uso",
+    "Cette adresse est déjà utilisée",
+    "Diese Adresse wird bereits verwendet",
+    "Este endereço já está em uso"
+  ],
+  "Аккаунт": [
+    "Account",
+    "Cuenta",
+    "Compte",
+    "Konto",
+    "Conta"
+  ],
+  "Аккаунт Twitch не совпадает": [
+    "Twitch account does not match",
+    "La cuenta de Twitch no coincide",
+    "Le compte Twitch ne correspond pas",
+    "Das Twitch-Konto stimmt nicht überein",
+    "A conta da Twitch não corresponde"
+  ],
+  "Аккаунт создан": [
+    "Account created",
+    "Cuenta creada",
+    "Compte créé",
+    "Konto erstellt",
+    "Conta criada"
+  ],
+  "Активности": [
+    "Activities",
+    "Actividades",
+    "Activités",
+    "Aktivitäten",
+    "Atividades"
+  ],
+  "Активности не найдены": [
+    "No activities found",
+    "No se han encontrado actividades",
+    "Aucune activité trouvée",
+    "Keine Aktivitäten gefunden",
+    "Nenhuma atividade encontrada"
+  ],
+  "Активность": [
+    "Activity",
+    "Actividad",
+    "Activité",
+    "Aktivität",
+    "Atividade"
+  ],
+  "Активность завершена": [
+    "Activity completed",
+    "Actividad finalizada",
+    "Activité terminée",
+    "Aktivität abgeschlossen",
+    "Atividade concluída"
+  ],
+  "Активность не найдена": [
+    "Activity not found",
+    "No se ha encontrado la actividad",
+    "Activité introuvable",
+    "Aktivität nicht gefunden",
+    "Atividade não encontrada"
+  ],
+  "Активность не опубликована": [
+    "Activity has not been published",
+    "La actividad aún no se ha publicado",
+    "L’activité n’a pas été publiée",
+    "Aktivität noch nicht veröffentlicht",
+    "A atividade ainda não foi publicada"
+  ],
+  "Активность отменена": [
+    "Activity cancelled",
+    "Actividad cancelada",
+    "Activité annulée",
+    "Aktivität abgesagt",
+    "Atividade cancelada"
+  ],
+  "Активность создана": [
+    "Activity created",
+    "Actividad creada",
+    "Activité créée",
+    "Aktivität erstellt",
+    "Atividade criada"
+  ],
+  "Активные сессии": [
+    "Active sessions",
+    "Sesiones activas",
+    "Sessions actives",
+    "Aktive Sitzungen",
+    "Sessões ativas"
+  ],
+  "Активных и запланированных кампаний пока нет.": [
+    "No active or scheduled campaigns yet.",
+    "Aún no hay campañas activas ni programadas.",
+    "Aucune campagne active ou programmée pour le moment.",
+    "Derzeit sind keine Kampagnen aktiv oder geplant.",
+    "Ainda não há campanhas ativas ou agendadas."
+  ],
+  "Анимация": [
+    "Animation",
+    "Animación",
+    "Animation",
+    "Animation",
+    "Animação"
+  ],
+  "Архив": [
+    "Archive",
+    "Archivo",
+    "Archives",
+    "Archiv",
+    "Arquivo"
+  ],
+  "Архивация": [
+    "Archiving",
+    "Archivando",
+    "Archivage",
+    "Archivierung",
+    "Arquivamento"
+  ],
+  "Аудитория": [
+    "Audience",
+    "Audiencia",
+    "Audience",
+    "Publikum",
+    "Público"
+  ],
+  "Без ограничений": [
+    "No restrictions",
+    "Sin restricciones",
+    "Sans restriction",
+    "Ohne Einschränkungen",
+    "Sem restrições"
+  ],
+  "Без таймера": [
+    "No timer",
+    "Sin temporizador",
+    "Sans minuteur",
+    "Ohne Timer",
+    "Sem temporizador"
+  ],
+  "Ближайшее завершение": [
+    "Next to end",
+    "Próxima en finalizar",
+    "Prochaine fin",
+    "Endet als Nächstes",
+    "Próxima a encerrar"
+  ],
+  "Ближайший старт": [
+    "Next to start",
+    "Próxima en empezar",
+    "Prochain lancement",
+    "Startet als Nächstes",
+    "Próxima a começar"
+  ],
+  "Бот канала не подключён": [
+    "The channel bot is not connected",
+    "El bot del canal no está conectado",
+    "Le bot de la chaîne n’est pas connecté",
+    "Der Kanal-Bot ist nicht verbunden",
+    "O bot do canal não está conectado"
+  ],
+  "Бумага": [
+    "Paper",
+    "Papel",
+    "Papier",
+    "Papier",
+    "Papel"
+  ],
+  "Быстрая": [
+    "Fast",
+    "Rápida",
+    "Rapide",
+    "Schnell",
+    "Rápida"
+  ],
+  "Быстрые заявки": [
+    "Rapid entries",
+    "Inscripciones frecuentes",
+    "Inscriptions rapprochées",
+    "Häufige Anmeldungen",
+    "Inscrições frequentes"
+  ],
+  "Быстрый запуск": [
+    "Quick launch",
+    "Inicio rápido",
+    "Lancement rapide",
+    "Schnellstart",
+    "Início rápido"
+  ],
+  "Быстрый розыгрыш": [
+    "Quick giveaway",
+    "Sorteo rápido",
+    "Tirage rapide",
+    "Schnellverlosung",
+    "Sorteio rápido"
+  ],
+  "В архив": [
+    "Archive",
+    "Archivar",
+    "Archiver",
+    "Archivieren",
+    "Arquivar"
+  ],
+  "В архиве": [
+    "Archived",
+    "Archivada",
+    "Archivé",
+    "Archiviert",
+    "Arquivado"
+  ],
+  "В очереди": [
+    "In the queue",
+    "En la cola",
+    "Dans la file",
+    "In der Warteschlange",
+    "Na fila"
+  ],
+  "В планах": [
+    "Planned",
+    "Previsto",
+    "En projet",
+    "Vorgesehen",
+    "Nos planos"
+  ],
+  "В подписках пока нет розыгрышей": [
+    "No giveaways from the creators you follow yet",
+    "Aún no hay sorteos de los creadores que sigues",
+    "Aucun tirage chez les créateurs que vous suivez",
+    "Bei den Creatorn, denen du folgst, gibt es noch keine Verlosungen",
+    "Ainda não há sorteios de criadores que você segue"
+  ],
+  "В расписании": [
+    "Scheduled",
+    "Programada",
+    "Programmé",
+    "Geplant",
+    "Agendado"
+  ],
+  "В резерве": [
+    "Reserved",
+    "En reserva",
+    "En réserve",
+    "Reserviert",
+    "Reservado"
+  ],
+  "В списке есть повторяющиеся коды": [
+    "The list contains duplicate codes",
+    "La lista contiene códigos duplicados",
+    "La liste contient des codes en double",
+    "Die Liste enthält doppelte Codes",
+    "A lista contém códigos duplicados"
+  ],
+  "В участии отказано": [
+    "Entry denied",
+    "Participación denegada",
+    "Participation refusée",
+    "Teilnahme abgelehnt",
+    "Participação negada"
+  ],
+  "В этой сессии используется другой источник участников": [
+    "This session uses a different participant source",
+    "Esta sesión usa otra fuente de participantes",
+    "Cette session utilise une autre source de participants",
+    "Diese Sitzung nutzt eine andere Teilnehmerquelle",
+    "Esta sessão usa outra fonte de participantes"
+  ],
+  "В эфире ·": [
+    "Live ·",
+    "En directo ·",
+    "En direct ·",
+    "Live ·",
+    "Ao vivo ·"
+  ],
+  "Вариант": [
+    "Option",
+    "Opción",
+    "Option",
+    "Option",
+    "Opção"
+  ],
+  "Варианты ответа": [
+    "Answer options",
+    "Opciones de respuesta",
+    "Choix de réponse",
+    "Antwortmöglichkeiten",
+    "Opções de resposta"
+  ],
+  "Вас вызывают": [
+    "It’s your turn",
+    "Es tu turno",
+    "C’est votre tour",
+    "Du bist dran",
+    "É a sua vez"
+  ],
+  "Вас вызывают · Подтвердить готовность": [
+    "It’s your turn · Confirm you’re ready",
+    "Es tu turno · Confirma que estás listo",
+    "C’est votre tour · Confirmer votre disponibilité",
+    "Du bist dran · Bereitschaft bestätigen",
+    "É a sua vez · Confirmar presença"
+  ],
+  "Ваш голос ·": [
+    "Your vote ·",
+    "Tu voto ·",
+    "Votre vote ·",
+    "Deine Stimme ·",
+    "Seu voto ·"
+  ],
+  "Ваш голос на проверке у модератора.": [
+    "A moderator is reviewing your vote.",
+    "Un moderador está revisando tu voto.",
+    "Un modérateur examine votre vote.",
+    "Deine Stimme wird von der Moderation geprüft.",
+    "Seu voto está em análise pela moderação."
+  ],
+  "Ваш код": [
+    "Your code",
+    "Tu código",
+    "Votre code",
+    "Dein Code",
+    "Seu código"
+  ],
+  "Ваша заявка ·": [
+    "Your entry ·",
+    "Tu inscripción ·",
+    "Votre inscription ·",
+    "Deine Anmeldung ·",
+    "Sua inscrição ·"
+  ],
+  "Ваша заявка принята": [
+    "Your entry has been accepted",
+    "Se ha aceptado tu inscripción",
+    "Votre inscription a été acceptée",
+    "Deine Anmeldung wurde angenommen",
+    "Sua inscrição foi aceita"
+  ],
+  "Ваше место в очереди": [
+    "Your place in the queue",
+    "Tu posición en la cola",
+    "Votre place dans la file",
+    "Dein Platz in der Warteschlange",
+    "Sua posição na fila"
+  ],
+  "Ваше участие завершено.": [
+    "Your participation has ended.",
+    "Tu participación ha finalizado.",
+    "Votre participation est terminée.",
+    "Deine Teilnahme ist beendet.",
+    "Sua participação terminou."
+  ],
+  "Введите вопрос": [
+    "Enter a question",
+    "Escribe una pregunta",
+    "Saisissez une question",
+    "Frage eingeben",
+    "Digite uma pergunta"
+  ],
+  "Введите название очереди": [
+    "Enter a queue name",
+    "Escribe un nombre para la cola",
+    "Donnez un nom à la file",
+    "Namen für die Warteschlange eingeben",
+    "Digite um nome para a fila"
+  ],
+  "Введите название пресета": [
+    "Enter a preset name",
+    "Escribe un nombre para el preajuste",
+    "Nommez le préréglage",
+    "Namen für die Vorlage eingeben",
+    "Digite um nome para a predefinição"
+  ],
+  "Вернуть в очередь": [
+    "Return to queue",
+    "Devolver a la cola",
+    "Remettre dans la file",
+    "Zurück in die Warteschlange",
+    "Devolver à fila"
+  ],
+  "Вернуть участника может модератор": [
+    "A moderator can return the participant to the queue",
+    "Un moderador puede devolver al participante a la cola",
+    "Un modérateur peut remettre la personne dans la file",
+    "Die Moderation kann die Person wieder in die Warteschlange aufnehmen",
+    "Um moderador pode devolver o participante à fila"
+  ],
+  "Вернуться в Backstage": [
+    "Return to Backstage",
+    "Volver a Backstage",
+    "Revenir à Backstage",
+    "Zurück zu Backstage",
+    "Voltar ao Backstage"
+  ],
+  "Визуальная рулетка": [
+    "Prize wheel",
+    "Ruleta",
+    "Roue de tirage",
+    "Glücksrad",
+    "Roleta"
+  ],
+  "Владелец": [
+    "Owner",
+    "Propietario",
+    "Propriétaire",
+    "Inhaber",
+    "Proprietário"
+  ],
+  "Внешняя проверка не проводилась": [
+    "No external verification performed",
+    "Sin verificación externa",
+    "Aucune vérification externe effectuée",
+    "Keine externe Prüfung durchgeführt",
+    "Nenhuma verificação externa realizada"
+  ],
+  "Во всех кампаниях": [
+    "Across all campaigns",
+    "En todas las campañas",
+    "Toutes campagnes confondues",
+    "In allen Kampagnen",
+    "Em todas as campanhas"
+  ],
+  "Во что играем дальше?": [
+    "What should we play next?",
+    "¿A qué jugamos ahora?",
+    "À quoi joue-t-on ensuite ?",
+    "Was spielen wir als Nächstes?",
+    "O que vamos jogar agora?"
+  ],
+  "Возобновить приём": [
+    "Reopen entries",
+    "Reabrir inscripciones",
+    "Rouvrir les inscriptions",
+    "Anmeldungen wieder öffnen",
+    "Reabrir inscrições"
+  ],
+  "Возраст Twitch-аккаунта недоступен при ручном добавлении": [
+    "Twitch account age is unavailable for manually added participants",
+    "No se puede comprobar la antigüedad de las cuentas de Twitch añadidas manualmente",
+    "L’ancienneté du compte Twitch est inconnue pour les ajouts manuels",
+    "Bei manueller Aufnahme ist das Alter des Twitch-Kontos nicht verfügbar",
+    "A idade da conta da Twitch não está disponível na inclusão manual"
+  ],
+  "Возраст Twitch-аккаунта от": [
+    "Minimum Twitch account age:",
+    "Antigüedad mínima de la cuenta de Twitch:",
+    "Ancienneté minimale du compte Twitch :",
+    "Mindestalter des Twitch-Kontos:",
+    "Idade mínima da conta da Twitch:"
+  ],
+  "Возраст аккаунта Twitch, дней": [
+    "Twitch account age, days",
+    "Antigüedad de la cuenta de Twitch en días",
+    "Ancienneté du compte Twitch en jours",
+    "Alter des Twitch-Kontos in Tagen",
+    "Idade da conta da Twitch em dias"
+  ],
+  "Возраст аккаунта меньше требуемого": [
+    "Account is too new to participate",
+    "La cuenta no tiene la antigüedad mínima",
+    "Le compte est trop récent pour participer",
+    "Das Konto erfüllt das Mindestalter nicht",
+    "A conta não tem a idade mínima exigida"
+  ],
+  "Войдите в аккаунт": [
+    "Sign in to your account",
+    "Inicia sesión en tu cuenta",
+    "Connectez-vous à votre compte",
+    "Melde dich bei deinem Konto an",
+    "Entre na sua conta"
+  ],
+  "Войдите в свой аккаунт": [
+    "Sign in to your account",
+    "Inicia sesión en tu cuenta",
+    "Connectez-vous à votre compte",
+    "Melde dich bei deinem Konto an",
+    "Entre na sua conta"
+  ],
+  "Войдите через Twitch": [
+    "Sign in with Twitch",
+    "Inicia sesión con Twitch",
+    "Connectez-vous avec Twitch",
+    "Melde dich mit Twitch an",
+    "Entre com a Twitch"
+  ],
+  "Войдите, чтобы продолжить.": [
+    "Sign in to continue.",
+    "Inicia sesión para continuar.",
+    "Connectez-vous pour continuer.",
+    "Melde dich an, um fortzufahren.",
+    "Entre para continuar."
+  ],
+  "Войти": [
+    "Sign in",
+    "Iniciar sesión",
+    "Se connecter",
+    "Anmelden",
+    "Entrar"
+  ],
+  "Войти в аккаунт": [
+    "Sign in",
+    "Iniciar sesión",
+    "Se connecter",
+    "Anmelden",
+    "Entrar na conta"
+  ],
+  "Войти и подписаться": [
+    "Sign in and follow",
+    "Iniciar sesión y seguir",
+    "Se connecter et suivre",
+    "Anmelden und folgen",
+    "Entrar e seguir"
+  ],
+  "Войти и участвовать": [
+    "Sign in and join",
+    "Iniciar sesión y participar",
+    "Se connecter et participer",
+    "Anmelden und teilnehmen",
+    "Entrar e participar"
+  ],
+  "Войти через Twitch": [
+    "Sign in with Twitch",
+    "Iniciar sesión con Twitch",
+    "Se connecter avec Twitch",
+    "Mit Twitch anmelden",
+    "Entrar com a Twitch"
+  ],
+  "Вопрос": [
+    "Question",
+    "Pregunta",
+    "Question",
+    "Frage",
+    "Pergunta"
+  ],
+  "Восстановить допуск": [
+    "Restore eligibility",
+    "Volver a permitir la participación",
+    "Autoriser à nouveau la participation",
+    "Teilnahme wieder zulassen",
+    "Restabelecer a participação"
+  ],
+  "Впервые в Backstage?": [
+    "New to Backstage?",
+    "¿Es tu primera vez en Backstage?",
+    "Vous découvrez Backstage ?",
+    "Neu bei Backstage?",
+    "É sua primeira vez no Backstage?"
+  ],
+  "Вращение": [
+    "Spin",
+    "Giro",
+    "Rotation",
+    "Drehung",
+    "Giro"
+  ],
+  "Вращение, секунд": [
+    "Spin duration, seconds",
+    "Duración del giro en segundos",
+    "Durée de rotation en secondes",
+    "Drehdauer in Sekunden",
+    "Duração do giro em segundos"
+  ],
+  "Время подтверждения истекло": [
+    "Confirmation time expired",
+    "Ha vencido el plazo de confirmación",
+    "Le délai de confirmation a expiré",
+    "Bestätigungsfrist abgelaufen",
+    "O prazo de confirmação expirou"
+  ],
+  "Все": [
+    "All",
+    "Todos",
+    "Tout",
+    "Alle",
+    "Todos"
+  ],
+  "Все авторы": [
+    "All creators",
+    "Todos los creadores",
+    "Tous les créateurs",
+    "Alle Creator",
+    "Todos os criadores"
+  ],
+  "Все активности": [
+    "All activities",
+    "Todas las actividades",
+    "Toutes les activités",
+    "Alle Aktivitäten",
+    "Todas as atividades"
+  ],
+  "Все выданные награды открыты": [
+    "All issued rewards have been opened",
+    "Se han abierto todas las recompensas entregadas",
+    "Toutes les récompenses distribuées ont été ouvertes",
+    "Alle ausgegebenen Belohnungen wurden geöffnet",
+    "Todas as recompensas entregues foram abertas"
+  ],
+  "Все зрители": [
+    "All viewers",
+    "Todos los espectadores",
+    "Tous les spectateurs",
+    "Alle Zuschauer",
+    "Todos os espectadores"
+  ],
+  "Все места вызова заняты": [
+    "All available spots have been called",
+    "Todas las plazas disponibles están ocupadas",
+    "Toutes les places disponibles sont occupées",
+    "Alle Aufrufplätze sind belegt",
+    "Todas as vagas de chamada estão ocupadas"
+  ],
+  "Все победители выбраны": [
+    "All winners have been selected",
+    "Ya se ha elegido a todos los ganadores",
+    "Tous les gagnants ont été sélectionnés",
+    "Alle Gewinner wurden ausgewählt",
+    "Todos os ganhadores foram escolhidos"
+  ],
+  "Все розыгрыши": [
+    "All giveaways",
+    "Todos los sorteos",
+    "Tous les tirages",
+    "Alle Verlosungen",
+    "Todos os sorteios"
+  ],
+  "Все состояния": [
+    "All statuses",
+    "Todos los estados",
+    "Tous les statuts",
+    "Alle Status",
+    "Todos os estados"
+  ],
+  "Все типы": [
+    "All types",
+    "Todos los tipos",
+    "Tous les types",
+    "Alle Typen",
+    "Todos os tipos"
+  ],
+  "Все участники": [
+    "All participants",
+    "Todos los participantes",
+    "Tous les participants",
+    "Alle Teilnehmenden",
+    "Todos os participantes"
+  ],
+  "Встать в очередь": [
+    "Join the queue",
+    "Unirme a la cola",
+    "Rejoindre la file",
+    "In die Warteschlange einreihen",
+    "Entrar na fila"
+  ],
+  "Вход Twitch временно недоступен": [
+    "Twitch sign-in is temporarily unavailable",
+    "El inicio de sesión con Twitch no está disponible temporalmente",
+    "La connexion avec Twitch est temporairement indisponible",
+    "Die Twitch-Anmeldung ist vorübergehend nicht verfügbar",
+    "O acesso pela Twitch está temporariamente indisponível"
+  ],
+  "Вход в Backstage": [
+    "Sign in to Backstage",
+    "Iniciar sesión en Backstage",
+    "Connexion à Backstage",
+    "Bei Backstage anmelden",
+    "Entrar no Backstage"
+  ],
+  "Вход через Twitch отменён.": [
+    "Twitch sign-in was cancelled.",
+    "Se ha cancelado el inicio de sesión con Twitch.",
+    "Connexion avec Twitch annulée.",
+    "Twitch-Anmeldung abgebrochen.",
+    "O acesso pela Twitch foi cancelado."
+  ],
+  "Вход через Twitch пока не настроен.": [
+    "Twitch sign-in hasn’t been set up yet.",
+    "El inicio de sesión con Twitch aún no está configurado.",
+    "La connexion avec Twitch n’est pas encore configurée.",
+    "Die Twitch-Anmeldung ist noch nicht eingerichtet.",
+    "O acesso pela Twitch ainda não foi configurado."
+  ],
+  "Вы выиграли": [
+    "You won",
+    "Has ganado",
+    "Vous avez gagné",
+    "Du hast gewonnen",
+    "Você ganhou"
+  ],
+  "Вы выиграли!": [
+    "You won!",
+    "¡Has ganado!",
+    "Vous avez gagné !",
+    "Du hast gewonnen!",
+    "Você ganhou!"
+  ],
+  "Вы вышли из очереди": [
+    "You left the queue",
+    "Has salido de la cola",
+    "Vous avez quitté la file",
+    "Du hast die Warteschlange verlassen",
+    "Você saiu da fila"
+  ],
+  "Вы вышли из очереди.": [
+    "You left the queue.",
+    "Has salido de la cola.",
+    "Vous avez quitté la file.",
+    "Du hast die Warteschlange verlassen.",
+    "Você saiu da fila."
+  ],
+  "Вы ещё не участвовали в розыгрышах": [
+    "You haven’t entered any giveaways yet",
+    "Aún no has participado en ningún sorteo",
+    "Vous n’avez participé à aucun tirage pour le moment",
+    "Du hast noch an keiner Verlosung teilgenommen",
+    "Você ainda não participou de nenhum sorteio"
+  ],
+  "Вы ещё ни на кого не подписаны": [
+    "You aren’t following anyone yet",
+    "Aún no sigues a nadie",
+    "Vous ne suivez encore personne",
+    "Du folgst noch niemandem",
+    "Você ainda não segue ninguém"
+  ],
+  "Вы не выиграли в этом розыгрыше": [
+    "You didn’t win this giveaway",
+    "No has ganado este sorteo",
+    "Vous n’avez pas gagné ce tirage",
+    "Du hast bei dieser Verlosung nicht gewonnen",
+    "Você não ganhou este sorteio"
+  ],
+  "Вы подтвердили готовность. Стример видит ваш ответ.": [
+    "You confirmed you’re ready. The streamer can see your response.",
+    "Has confirmado que estás listo. El streamer puede ver tu respuesta.",
+    "Votre disponibilité est confirmée. Le streamer voit votre réponse.",
+    "Du hast deine Bereitschaft bestätigt. Der Streamer sieht deine Antwort.",
+    "Você confirmou que está pronto. O streamer pode ver a resposta."
+  ],
+  "Вы участвуете": [
+    "You’re participating",
+    "Estás participando",
+    "Vous participez",
+    "Du nimmst teil",
+    "Você está participando"
+  ],
+  "Выберите будущее время запланированного запуска": [
+    "Choose a future start time",
+    "Elige una hora de inicio futura",
+    "Choisissez une date de lancement future",
+    "Wähle einen Startzeitpunkt in der Zukunft",
+    "Escolha um horário futuro para o início agendado"
+  ],
+  "Выберите варианты": [
+    "Select options",
+    "Selecciona opciones",
+    "Choisissez des options",
+    "Optionen auswählen",
+    "Selecione as opções"
+  ],
+  "Выберите время в будущем": [
+    "Choose a time in the future",
+    "Elige una hora futura",
+    "Choisissez une heure à venir",
+    "Wähle eine Uhrzeit in der Zukunft",
+    "Escolha um horário futuro"
+  ],
+  "Выберите допущенного участника": [
+    "Choose an eligible participant",
+    "Selecciona a un participante admitido",
+    "Choisissez un participant admis",
+    "Wähle eine zugelassene Person",
+    "Escolha um participante aprovado"
+  ],
+  "Выберите другого зарегистрированного пользователя": [
+    "Choose a different registered user",
+    "Selecciona a otro usuario registrado",
+    "Choisissez un autre utilisateur inscrit",
+    "Wähle einen anderen registrierten Nutzer",
+    "Escolha outro usuário cadastrado"
+  ],
+  "Выберите заявку и решение": [
+    "Choose an entry and a decision",
+    "Selecciona una inscripción y una decisión",
+    "Choisissez une inscription et une décision",
+    "Wähle eine Anmeldung und eine Entscheidung",
+    "Selecione uma inscrição e uma decisão"
+  ],
+  "Выберите никнейм": [
+    "Choose a nickname",
+    "Selecciona un alias",
+    "Choisissez un pseudo",
+    "Nickname auswählen",
+    "Escolha um apelido"
+  ],
+  "Выберите ответ": [
+    "Choose an answer",
+    "Selecciona una respuesta",
+    "Choisissez une réponse",
+    "Antwort auswählen",
+    "Escolha uma resposta"
+  ],
+  "Выберите пул": [
+    "Choose a reward pool",
+    "Selecciona un lote de recompensas",
+    "Choisissez un lot de récompenses",
+    "Belohnungspool auswählen",
+    "Escolha um lote de recompensas"
+  ],
+  "Выберите результат": [
+    "Choose a result",
+    "Selecciona un resultado",
+    "Choisissez un résultat",
+    "Ergebnis auswählen",
+    "Escolha um resultado"
+  ],
+  "Выбор": [
+    "Selection",
+    "Selección",
+    "Sélection",
+    "Auswahl",
+    "Seleção"
+  ],
+  "Выбор зрителей ·": [
+    "Audience choice ·",
+    "Elección del público ·",
+    "Choix du public ·",
+    "Publikumswahl ·",
+    "Escolha do público ·"
+  ],
+  "Выбор недоступен": [
+    "Selection unavailable",
+    "Selección no disponible",
+    "Sélection indisponible",
+    "Auswahl nicht verfügbar",
+    "Seleção indisponível"
+  ],
+  "Выбор стримером": [
+    "Streamer’s choice",
+    "Elección del streamer",
+    "Choix du streamer",
+    "Auswahl durch den Streamer",
+    "Escolha do streamer"
+  ],
+  "Выбор…": [
+    "Selecting…",
+    "Seleccionando…",
+    "Sélection…",
+    "Wird ausgewählt…",
+    "Selecionando…"
+  ],
+  "Выбрать победителя": [
+    "Select winner",
+    "Elegir ganador",
+    "Choisir le gagnant",
+    "Gewinner auswählen",
+    "Escolher ganhador"
+  ],
+  "Выбрать участника": [
+    "Select participant",
+    "Elegir participante",
+    "Choisir un participant",
+    "Teilnehmer auswählen",
+    "Escolher participante"
+  ],
+  "Выданных наград пока нет": [
+    "No rewards issued yet",
+    "Aún no se han entregado recompensas",
+    "Aucune récompense distribuée pour le moment",
+    "Noch keine Belohnungen ausgegeben",
+    "Nenhuma recompensa entregue ainda"
+  ],
+  "Выдано": [
+    "Issued",
+    "Entregadas",
+    "Distribuées",
+    "Ausgegeben",
+    "Entregues"
+  ],
+  "Выдано / открыто": [
+    "Issued / opened",
+    "Entregadas / abiertas",
+    "Distribuées / ouvertes",
+    "Ausgegeben / geöffnet",
+    "Entregues / abertas"
+  ],
+  "Выдано вручную": [
+    "Delivered manually",
+    "Entregada manualmente",
+    "Remise en main propre",
+    "Manuell ausgegeben",
+    "Entregue manualmente"
+  ],
+  "Выдача наград": [
+    "Reward delivery",
+    "Entrega de recompensas",
+    "Distribution des récompenses",
+    "Belohnungsausgabe",
+    "Entrega de recompensas"
+  ],
+  "Вызван": [
+    "Called",
+    "Convocado",
+    "Appelé",
+    "Aufgerufen",
+    "Chamado"
+  ],
+  "Вызвать следующего": [
+    "Call next",
+    "Llamar al siguiente",
+    "Appeler le suivant",
+    "Nächste Person aufrufen",
+    "Chamar o próximo"
+  ],
+  "Вызвать следующих": [
+    "Call next group",
+    "Llamar al siguiente grupo",
+    "Appeler le groupe suivant",
+    "Nächste Gruppe aufrufen",
+    "Chamar o próximo grupo"
+  ],
+  "Вызвать участников": [
+    "Call participants",
+    "Llamar a los participantes",
+    "Appeler les participants",
+    "Teilnehmende aufrufen",
+    "Chamar participantes"
+  ],
+  "Вызов пропущен": [
+    "Missed call",
+    "Turno perdido",
+    "Appel manqué",
+    "Aufruf verpasst",
+    "Chamada perdida"
+  ],
+  "Вызовите следующего ·": [
+    "Call next ·",
+    "Llamar al siguiente ·",
+    "Appelez le suivant ·",
+    "Nächste Person aufrufen ·",
+    "Chame o próximo ·"
+  ],
+  "Выигрыша для этого аккаунта пока нет": [
+    "No win for this account yet",
+    "Esta cuenta aún no ha ganado",
+    "Aucun gain pour ce compte pour le moment",
+    "Für dieses Konto gibt es noch keinen Gewinn",
+    "Ainda não há prêmio para esta conta"
+  ],
+  "Выйти": [
+    "Sign out",
+    "Cerrar sesión",
+    "Se déconnecter",
+    "Abmelden",
+    "Sair"
+  ],
+  "Выключен": [
+    "Off",
+    "Desactivado",
+    "Désactivé",
+    "Aus",
+    "Desativado"
+  ],
+  "Выключена": [
+    "Off",
+    "Desactivada",
+    "Désactivée",
+    "Aus",
+    "Desativada"
+  ],
+  "Высокая частота заявок требует проверки их контекста.": [
+    "The high entry rate needs a closer look.",
+    "La alta frecuencia de inscripciones requiere revisar su contexto.",
+    "Ces inscriptions rapprochées doivent être examinées dans leur contexte.",
+    "Die häufigen Anmeldungen müssen im Zusammenhang geprüft werden.",
+    "A alta frequência de inscrições exige uma análise do contexto."
+  ],
+  "Выше": [
+    "Move up",
+    "Subir",
+    "Monter",
+    "Nach oben",
+    "Subir"
+  ],
+  "Вышел": [
+    "Left",
+    "Se ha retirado",
+    "A quitté la file",
+    "Ausgetreten",
+    "Saiu"
+  ],
+  "Главная": [
+    "Home",
+    "Inicio",
+    "Accueil",
+    "Startseite",
+    "Início"
+  ],
+  "Голос зарегистрирован": [
+    "Vote registered",
+    "Voto registrado",
+    "Vote enregistré",
+    "Stimme registriert",
+    "Voto registrado"
+  ],
+  "Голос изменён": [
+    "Vote changed",
+    "Voto modificado",
+    "Vote modifié",
+    "Stimme geändert",
+    "Voto alterado"
+  ],
+  "Голос принят": [
+    "Vote accepted",
+    "Voto aceptado",
+    "Vote accepté",
+    "Stimme angenommen",
+    "Voto aceito"
+  ],
+  "Голос учтён": [
+    "Vote counted",
+    "Voto contabilizado",
+    "Vote comptabilisé",
+    "Stimme gezählt",
+    "Voto contabilizado"
+  ],
+  "Голос учтён. Ваш выбор —": [
+    "Vote counted. You chose",
+    "Voto contabilizado. Has elegido",
+    "Vote comptabilisé. Votre choix :",
+    "Stimme gezählt. Deine Wahl:",
+    "Voto contabilizado. Sua escolha:"
+  ],
+  "Голосов не поступило.": [
+    "No votes were cast.",
+    "No se han recibido votos.",
+    "Aucun vote reçu.",
+    "Es wurden keine Stimmen abgegeben.",
+    "Nenhum voto recebido."
+  ],
+  "Голосование": [
+    "Poll",
+    "Encuesta",
+    "Sondage",
+    "Umfrage",
+    "Enquete"
+  ],
+  "Голосование завершено ·": [
+    "Poll ended ·",
+    "Encuesta finalizada ·",
+    "Sondage terminé ·",
+    "Umfrage beendet ·",
+    "Enquete encerrada ·"
+  ],
+  "Голосования": [
+    "Polls",
+    "Encuestas",
+    "Sondages",
+    "Umfragen",
+    "Enquetes"
+  ],
+  "Голосования и очереди появятся здесь после создания в Live Console.": [
+    "Polls and queues will appear here once you create them in Live Console.",
+    "Las encuestas y las colas aparecerán aquí cuando las crees en Live Console.",
+    "Vos sondages et files apparaîtront ici après leur création dans la Live Console.",
+    "Hier erscheinen Umfragen und Warteschlangen, die du in der Live Console erstellst.",
+    "As enquetes e filas aparecerão aqui após a criação no Live Console."
+  ],
+  "Гость": [
+    "Guest",
+    "Invitado",
+    "Invité",
+    "Gast",
+    "Visitante"
+  ],
+  "Готов": [
+    "Ready",
+    "Listo",
+    "Disponible",
+    "Bereit",
+    "Pronto"
+  ],
+  "Готовность подтверждена": [
+    "Readiness confirmed",
+    "Disponibilidad confirmada",
+    "Disponibilité confirmée",
+    "Bereitschaft bestätigt",
+    "Presença confirmada"
+  ],
+  "Готово": [
+    "Done",
+    "Listo",
+    "Terminé",
+    "Fertig",
+    "Pronto"
+  ],
+  "Дальше": [
+    "Next",
+    "Siguiente",
+    "Suivant",
+    "Weiter",
+    "Avançar"
+  ],
+  "Действие не выполнено.": [
+    "Couldn’t complete the action.",
+    "No se ha podido completar la acción.",
+    "L’action a échoué.",
+    "Aktion fehlgeschlagen.",
+    "Não foi possível concluir a ação."
+  ],
+  "Действие недоступно": [
+    "Action unavailable",
+    "Acción no disponible",
+    "Action indisponible",
+    "Aktion nicht verfügbar",
+    "Ação indisponível"
+  ],
+  "Действий пока не требуется.": [
+    "Nothing needs your attention right now.",
+    "No hay nada que requiera tu atención por ahora.",
+    "Aucune intervention requise pour le moment.",
+    "Derzeit ist nichts zu tun.",
+    "Nenhuma ação necessária no momento."
+  ],
+  "Действия": [
+    "Actions",
+    "Acciones",
+    "Actions",
+    "Aktionen",
+    "Ações"
+  ],
+  "Демо-пространство": [
+    "Demo workspace",
+    "Espacio de demostración",
+    "Espace de démonstration",
+    "Demo-Bereich",
+    "Espaço de demonstração"
+  ],
+  "Демо-профиль": [
+    "Demo profile",
+    "Perfil de demostración",
+    "Profil de démonstration",
+    "Demo-Profil",
+    "Perfil de demonstração"
+  ],
+  "Длительность ·": [
+    "Duration ·",
+    "Duración ·",
+    "Durée ·",
+    "Dauer ·",
+    "Duração ·"
+  ],
+  "Для Twitch требуются credentials": [
+    "Twitch credentials required",
+    "Se necesitan credenciales de Twitch",
+    "Des identifiants Twitch sont requis",
+    "Twitch-Zugangsdaten erforderlich",
+    "As credenciais da Twitch são necessárias"
+  ],
+  "Для автоперевыбора нужен таймер и случайный выбор": [
+    "Automatic redraws require a timer and random selection",
+    "El resorteo automático requiere un temporizador y selección aleatoria",
+    "Un nouveau tirage automatique nécessite un minuteur et une sélection aléatoire",
+    "Für automatisches Neuauslosen sind ein Timer und eine Zufallsauswahl erforderlich",
+    "Um novo sorteio automático exige temporizador e seleção aleatória"
+  ],
+  "Для всех зрителей": [
+    "For all viewers",
+    "Para todos los espectadores",
+    "Pour tous les spectateurs",
+    "Für alle Zuschauer",
+    "Para todos os espectadores"
+  ],
+  "Для голосования подтвердите Twitch-аккаунт.": [
+    "Verify your Twitch account to vote.",
+    "Verifica tu cuenta de Twitch para votar.",
+    "Vérifiez votre compte Twitch pour voter.",
+    "Bestätige dein Twitch-Konto, um abzustimmen.",
+    "Verifique sua conta da Twitch para votar."
+  ],
+  "Для подключения необходимы права владельца или менеджера.": [
+    "Only owners and managers can connect an integration.",
+    "Solo los propietarios y gestores pueden conectar una integración.",
+    "Seuls les propriétaires et les gestionnaires peuvent connecter une intégration.",
+    "Nur Inhaber und Manager können die Integration verbinden.",
+    "Somente proprietários e gerentes podem conectar a integração."
+  ],
+  "Для приёма сообщений подключите чат в разделе «Интеграции».": [
+    "Connect chat under Integrations to receive messages.",
+    "Conecta el chat en Integraciones para recibir mensajes.",
+    "Connectez le chat dans « Intégrations » pour recevoir les messages.",
+    "Verbinde den Chat unter „Integrationen“, um Nachrichten zu empfangen.",
+    "Conecte o chat em Integrações para receber mensagens."
+  ],
+  "Для удаления персональных данных подтвердите пароль.": [
+    "Confirm your password to delete your personal data.",
+    "Confirma tu contraseña para eliminar tus datos personales.",
+    "Confirmez votre mot de passe pour supprimer vos données personnelles.",
+    "Bestätige dein Passwort, um deine personenbezogenen Daten zu löschen.",
+    "Confirme a senha para excluir seus dados pessoais."
+  ],
+  "Для участия подтвердите Twitch-аккаунт.": [
+    "Verify your Twitch account to participate.",
+    "Verifica tu cuenta de Twitch para participar.",
+    "Vérifiez votre compte Twitch pour participer.",
+    "Bestätige dein Twitch-Konto, um teilzunehmen.",
+    "Verifique sua conta da Twitch para participar."
+  ],
+  "Для участника из ручного списка используйте ручную выдачу": [
+    "Deliver the reward manually for a participant added by hand",
+    "Entrega la recompensa manualmente si añadiste al participante a mano",
+    "Remettez la récompense manuellement pour une inscription ajoutée à la main",
+    "Gib die Belohnung bei einer manuell hinzugefügten Person manuell aus",
+    "Entregue a recompensa manualmente a quem foi adicionado à lista manual"
+  ],
+  "Для чата нужен публичный HTTPS callback и секрет EventSub": [
+    "Chat requires a public HTTPS callback and an EventSub secret",
+    "El chat requiere una URL de retorno HTTPS pública y un secreto de EventSub",
+    "Le chat nécessite une URL de rappel HTTPS publique et un secret EventSub",
+    "Der Chat benötigt einen öffentlichen HTTPS-Callback und ein EventSub-Secret",
+    "O chat exige um callback HTTPS público e um segredo do EventSub"
+  ],
+  "Для чата нужны настройки Twitch и публичный HTTPS-адрес вебхука.": [
+    "Chat requires Twitch configuration and a public HTTPS webhook URL.",
+    "El chat requiere configurar Twitch y una URL HTTPS pública para el webhook.",
+    "Le chat nécessite la configuration de Twitch et une URL HTTPS publique pour le webhook.",
+    "Für den Chat sind eine Twitch-Konfiguration und eine öffentliche HTTPS-Webhook-URL erforderlich.",
+    "O chat exige a configuração da Twitch e uma URL HTTPS pública para o webhook."
+  ],
+  "Для чего очередь": [
+    "Queue purpose",
+    "Finalidad de la cola",
+    "Objet de la file",
+    "Zweck der Warteschlange",
+    "Finalidade da fila"
+  ],
+  "Для этой сессии используется другой способ участия": [
+    "This session uses a different entry method",
+    "Esta sesión usa otro método de inscripción",
+    "Cette session utilise un autre mode de participation",
+    "Diese Sitzung nutzt eine andere Teilnahmemethode",
+    "Esta sessão usa outra forma de participação"
+  ],
+  "До · МСК": [
+    "Until · MSK",
+    "Hasta · hora de Moscú",
+    "Jusqu’à · heure de Moscou",
+    "Bis · Moskauer Zeit",
+    "Até · hora de Moscou"
+  ],
+  "До закрытия ·": [
+    "Time left ·",
+    "Tiempo restante ·",
+    "Temps restant ·",
+    "Bis zum Ende ·",
+    "Tempo restante ·"
+  ],
+  "До остановки": [
+    "Until stopped",
+    "Hasta detenerlo",
+    "Jusqu’à l’arrêt",
+    "Bis zum Stopp",
+    "Até encerrar"
+  ],
+  "До ручного завершения": [
+    "End manually",
+    "Finalización manual",
+    "Fin manuelle",
+    "Manuell beenden",
+    "Encerramento manual"
+  ],
+  "До ручной остановки": [
+    "Until stopped manually",
+    "Hasta detenerlo manualmente",
+    "Jusqu’à l’arrêt manuel",
+    "Bis zum manuellen Stopp",
+    "Até encerrar manualmente"
+  ],
+  "Добавить": [
+    "Add",
+    "Añadir",
+    "Ajouter",
+    "Hinzufügen",
+    "Adicionar"
+  ],
+  "Добавить вариант": [
+    "Add option",
+    "Añadir opción",
+    "Ajouter une option",
+    "Option hinzufügen",
+    "Adicionar opção"
+  ],
+  "Добавить пул наград": [
+    "Add reward pool",
+    "Añadir lote de recompensas",
+    "Ajouter un lot de récompenses",
+    "Belohnungspool hinzufügen",
+    "Adicionar lote de recompensas"
+  ],
+  "Добавлен пул наград": [
+    "Reward pool added",
+    "Lote de recompensas añadido",
+    "Lot de récompenses ajouté",
+    "Belohnungspool hinzugefügt",
+    "Lote de recompensas adicionado"
+  ],
+  "Доли от всех выбранных вариантов.": [
+    "Percentages are based on all selected options.",
+    "Los porcentajes se calculan sobre el total de opciones seleccionadas.",
+    "Pourcentages calculés sur l’ensemble des options sélectionnées.",
+    "Prozentwerte beziehen sich auf alle ausgewählten Optionen.",
+    "Os percentuais consideram o total de opções selecionadas."
+  ],
+  "Дополнительные настройки": [
+    "Advanced settings",
+    "Ajustes avanzados",
+    "Paramètres avancés",
+    "Erweiterte Einstellungen",
+    "Configurações avançadas"
+  ],
+  "Допуск": [
+    "Eligibility",
+    "Admisión",
+    "Admissibilité",
+    "Zulassung",
+    "Admissão"
+  ],
+  "Допускается от 1 до 500 кодов, по одному на строку": [
+    "Enter 1 to 500 codes, one per line",
+    "Introduce entre 1 y 500 códigos, uno por línea",
+    "Saisissez entre 1 et 500 codes, un par ligne",
+    "Gib 1 bis 500 Codes ein, einen pro Zeile",
+    "Insira de 1 a 500 códigos, um por linha"
+  ],
+  "Допустить": [
+    "Approve",
+    "Admitir",
+    "Accepter",
+    "Zulassen",
+    "Aprovar"
+  ],
+  "Допущен": [
+    "Approved",
+    "Admitido",
+    "Admis",
+    "Zugelassen",
+    "Aprovado"
+  ],
+  "Допущены": [
+    "Approved",
+    "Admitidos",
+    "Admis",
+    "Zugelassen",
+    "Aprovados"
+  ],
+  "Достигнут край очереди": [
+    "You’ve reached the end of the queue",
+    "Has llegado al límite de la cola",
+    "Vous avez atteint la limite de la file",
+    "Das Ende der Warteschlange ist erreicht",
+    "Você chegou ao limite da fila"
+  ],
+  "Доступ Twitch отозван": [
+    "Twitch access revoked",
+    "Acceso a Twitch revocado",
+    "Accès Twitch révoqué",
+    "Twitch-Zugriff widerrufen",
+    "Acesso à Twitch revogado"
+  ],
+  "Доступ администратора платформы подтверждён.": [
+    "Platform administrator access confirmed.",
+    "Se ha confirmado el acceso de administrador de la plataforma.",
+    "L’accès administrateur à la plateforme est confirmé.",
+    "Administratorzugriff auf die Plattform bestätigt.",
+    "Acesso de administrador à plataforma confirmado."
+  ],
+  "Доступ восстановлен": [
+    "Access restored",
+    "Acceso restablecido",
+    "Accès rétabli",
+    "Zugriff wiederhergestellt",
+    "Acesso restabelecido"
+  ],
+  "Доступ закрыт": [
+    "Access denied",
+    "Acceso denegado",
+    "Accès refusé",
+    "Zugriff verweigert",
+    "Acesso negado"
+  ],
+  "Доступ к чату предоставлен. Статус приёма зависит от подтверждения подписки Twitch.": [
+    "Chat access granted. Messages can be received once Twitch confirms the subscription.",
+    "Acceso al chat concedido. Se podrán recibir mensajes cuando Twitch confirme la suscripción.",
+    "Accès au chat accordé. La réception des messages dépend de la confirmation de l’abonnement par Twitch.",
+    "Chat-Zugriff gewährt. Nachrichten können empfangen werden, sobald Twitch das Abonnement bestätigt.",
+    "Acesso ao chat concedido. As mensagens poderão ser recebidas assim que a Twitch confirmar a inscrição."
+  ],
+  "Доступ ограничен": [
+    "Access restricted",
+    "Acceso restringido",
+    "Accès restreint",
+    "Zugriff eingeschränkt",
+    "Acesso restrito"
+  ],
+  "Другая подписка": [
+    "Different subscription",
+    "Otra suscripción",
+    "Autre abonnement",
+    "Anderes Abonnement",
+    "Outra inscrição"
+  ],
+  "Другой канал": [
+    "Different channel",
+    "Otro canal",
+    "Autre chaîne",
+    "Anderer Kanal",
+    "Outro canal"
+  ],
+  "Единый аккаунт": [
+    "One account",
+    "Cuenta única",
+    "Compte unique",
+    "Ein gemeinsames Konto",
+    "Conta única"
+  ],
+  "Ещё нет опубликованных розыгрышей.": [
+    "No published giveaways yet.",
+    "Aún no se han publicado sorteos.",
+    "Aucun tirage publié pour le moment.",
+    "Noch keine Verlosungen veröffentlicht.",
+    "Nenhum sorteio publicado ainda."
+  ],
+  "Журнал событий": [
+    "Event log",
+    "Registro de eventos",
+    "Journal des événements",
+    "Ereignisprotokoll",
+    "Registro de eventos"
+  ],
+  "Завершение": [
+    "End",
+    "Fin",
+    "Fin",
+    "Ende",
+    "Encerramento"
+  ],
+  "Завершение, МСК": [
+    "End time, MSK",
+    "Hora de finalización, hora de Moscú",
+    "Fin, heure de Moscou",
+    "Ende, Moskauer Zeit",
+    "Encerramento, hora de Moscou"
+  ],
+  "Завершено": [
+    "Completed",
+    "Finalizado",
+    "Terminé",
+    "Abgeschlossen",
+    "Concluído"
+  ],
+  "Завершил участие": [
+    "Finished participating",
+    "Ha finalizado su participación",
+    "Participation terminée",
+    "Teilnahme abgeschlossen",
+    "Participação concluída"
+  ],
+  "Завершить активность?": [
+    "End this activity?",
+    "¿Finalizar esta actividad?",
+    "Terminer l’activité ?",
+    "Aktivität beenden?",
+    "Encerrar a atividade?"
+  ],
+  "Завершить и выдать награды": [
+    "Finish and issue rewards",
+    "Finalizar y entregar recompensas",
+    "Terminer et distribuer les récompenses",
+    "Beenden und Belohnungen ausgeben",
+    "Encerrar e entregar recompensas"
+  ],
+  "Завершить очередь": [
+    "End queue",
+    "Finalizar cola",
+    "Terminer la file",
+    "Warteschlange beenden",
+    "Encerrar fila"
+  ],
+  "Завершить приём заявок и выдать награды победителям? Отменить выдачу невозможно.": [
+    "Close entries and issue rewards to the winners? Rewards cannot be recalled after delivery.",
+    "¿Cerrar las inscripciones y entregar las recompensas a los ganadores? La entrega es irreversible.",
+    "Fermer les inscriptions et distribuer les récompenses aux gagnants ? La distribution est irréversible.",
+    "Anmeldung schließen und die Belohnungen an die Gewinner ausgeben? Die Ausgabe lässt sich nicht rückgängig machen.",
+    "Encerrar as inscrições e entregar as recompensas aos ganhadores? A entrega é definitiva."
+  ],
+  "Завершить участие": [
+    "Finish participation",
+    "Finalizar participación",
+    "Terminer la participation",
+    "Teilnahme beenden",
+    "Concluir participação"
+  ],
+  "Завершён": [
+    "Ended",
+    "Finalizado",
+    "Terminé",
+    "Beendet",
+    "Encerrado"
+  ],
+  "Завершённые": [
+    "Completed",
+    "Finalizadas",
+    "Terminées",
+    "Abgeschlossen",
+    "Encerradas"
+  ],
+  "Завершённые активности ·": [
+    "Completed activities ·",
+    "Actividades finalizadas ·",
+    "Activités terminées ·",
+    "Abgeschlossene Aktivitäten ·",
+    "Atividades encerradas ·"
+  ],
+  "Загружаем настройки…": [
+    "Loading settings…",
+    "Cargando ajustes…",
+    "Chargement des paramètres…",
+    "Einstellungen werden geladen…",
+    "Carregando configurações…"
+  ],
+  "Загружаем пространство…": [
+    "Loading workspace…",
+    "Cargando el espacio…",
+    "Chargement de l’espace…",
+    "Bereich wird geladen…",
+    "Carregando o espaço…"
+  ],
+  "Загружаем сессию…": [
+    "Loading session…",
+    "Cargando sesión…",
+    "Chargement de la session…",
+    "Sitzung wird geladen…",
+    "Carregando sessão…"
+  ],
+  "Загружаем список…": [
+    "Loading list…",
+    "Cargando lista…",
+    "Chargement de la liste…",
+    "Liste wird geladen…",
+    "Carregando lista…"
+  ],
+  "Загрузите от одного до 500 кодов, по одному для каждого победителя": [
+    "Upload 1 to 500 codes, one for each winner",
+    "Sube entre 1 y 500 códigos, uno por ganador",
+    "Importez de 1 à 500 codes, un par gagnant",
+    "Lade 1 bis 500 Codes hoch, einen pro Gewinner",
+    "Envie de 1 a 500 códigos, um por ganhador"
+  ],
+  "Загрузить TXT": [
+    "Upload TXT",
+    "Subir TXT",
+    "Importer un fichier TXT",
+    "TXT hochladen",
+    "Enviar TXT"
+  ],
+  "Загрузить из .txt": [
+    "Import from .txt",
+    "Importar desde .txt",
+    "Importer un fichier .txt",
+    "Aus .txt importieren",
+    "Importar de .txt"
+  ],
+  "Загрузить коды из текстового файла": [
+    "Upload codes from a text file",
+    "Subir códigos desde un archivo de texto",
+    "Importer des codes depuis un fichier texte",
+    "Codes aus einer Textdatei importieren",
+    "Importar códigos de um arquivo de texto"
+  ],
+  "Загрузка…": [
+    "Loading…",
+    "Cargando…",
+    "Chargement…",
+    "Wird geladen…",
+    "Carregando…"
+  ],
+  "Закрыть": [
+    "Close",
+    "Cerrar",
+    "Fermer",
+    "Schließen",
+    "Fechar"
+  ],
+  "Закрыть навигацию": [
+    "Close navigation",
+    "Cerrar navegación",
+    "Fermer la navigation",
+    "Navigation schließen",
+    "Fechar navegação"
+  ],
+  "Закрыть приём": [
+    "Close entries",
+    "Cerrar inscripciones",
+    "Fermer les inscriptions",
+    "Anmeldungen schließen",
+    "Encerrar inscrições"
+  ],
+  "Закрыть приём новых заявок?": [
+    "Close entries to new participants?",
+    "¿Cerrar las inscripciones a nuevos participantes?",
+    "Fermer les nouvelles inscriptions ?",
+    "Keine neuen Anmeldungen mehr zulassen?",
+    "Encerrar novas inscrições?"
+  ],
+  "Заменить победителя этого места?": [
+    "Replace the winner of this spot?",
+    "¿Reemplazar al ganador de esta plaza?",
+    "Remplacer le gagnant de cette place ?",
+    "Den Gewinner dieses Platzes ersetzen?",
+    "Substituir o ganhador desta vaga?"
+  ],
+  "Запись уже существует. Проверьте адрес сообщества и уникальность кодов.": [
+    "This record already exists. Check the community address and make sure each code is unique.",
+    "Este registro ya existe. Comprueba la dirección de la comunidad y que cada código sea único.",
+    "Cette entrée existe déjà. Vérifiez l’adresse de la communauté et assurez-vous que chaque code est unique.",
+    "Dieser Eintrag existiert bereits. Prüfe die Community-Adresse und ob jeder Code eindeutig ist.",
+    "Este registro já existe. Verifique o endereço da comunidade e se cada código é único."
+  ],
+  "Запланировать": [
+    "Schedule",
+    "Programar",
+    "Programmer",
+    "Planen",
+    "Agendar"
+  ],
+  "Запланировать кампанию": [
+    "Schedule campaign",
+    "Programar campaña",
+    "Programmer la campagne",
+    "Kampagne planen",
+    "Agendar campanha"
+  ],
+  "Заполните поля очереди": [
+    "Fill in the queue fields",
+    "Completa los campos de la cola",
+    "Remplissez les champs de la file",
+    "Fülle die Felder für die Warteschlange aus",
+    "Preencha os campos da fila"
+  ],
+  "Запрос не выполнен": [
+    "Request failed",
+    "La solicitud ha fallado",
+    "Échec de la requête",
+    "Anfrage fehlgeschlagen",
+    "Falha na solicitação"
+  ],
+  "Запрос не выполнен. Попробуйте ещё раз.": [
+    "Request failed. Please try again.",
+    "La solicitud ha fallado. Vuelve a intentarlo.",
+    "La requête a échoué. Réessayez.",
+    "Anfrage fehlgeschlagen. Versuche es erneut.",
+    "Falha na solicitação. Tente novamente."
+  ],
+  "Запрос устарел. Начните подключение ещё раз.": [
+    "This request has expired. Start the connection again.",
+    "Esta solicitud ha caducado. Vuelve a iniciar la conexión.",
+    "Cette requête a expiré. Recommencez la connexion.",
+    "Die Anfrage ist abgelaufen. Starte die Verbindung erneut.",
+    "A solicitação expirou. Inicie a conexão novamente."
+  ],
+  "Запуск запланирован": [
+    "Launch scheduled",
+    "Inicio programado",
+    "Lancement programmé",
+    "Start geplant",
+    "Início agendado"
+  ],
+  "Запуск недоступен": [
+    "Launch unavailable",
+    "No se puede iniciar",
+    "Lancement indisponible",
+    "Start nicht verfügbar",
+    "Início indisponível"
+  ],
+  "Запустить": [
+    "Start",
+    "Iniciar",
+    "Lancer",
+    "Starten",
+    "Iniciar"
+  ],
+  "Запустить розыгрыш": [
+    "Start giveaway",
+    "Iniciar sorteo",
+    "Lancer le tirage",
+    "Verlosung starten",
+    "Iniciar sorteio"
+  ],
+  "Запустить рулетку": [
+    "Start wheel",
+    "Iniciar ruleta",
+    "Lancer la roue",
+    "Glücksrad starten",
+    "Girar a roleta"
+  ],
+  "Запустить снова": [
+    "Start again",
+    "Volver a iniciar",
+    "Relancer",
+    "Erneut starten",
+    "Iniciar novamente"
+  ],
+  "Зарегистрироваться": [
+    "Register",
+    "Registrarse",
+    "S’inscrire",
+    "Registrieren",
+    "Criar conta"
+  ],
+  "Защита": [
+    "Protection",
+    "Protección",
+    "Protection",
+    "Schutz",
+    "Proteção"
+  ],
+  "Защита ·": [
+    "Protection ·",
+    "Protección ·",
+    "Protection ·",
+    "Schutz ·",
+    "Proteção ·"
+  ],
+  "Защита сообщества": [
+    "Community protection",
+    "Protección de la comunidad",
+    "Protection de la communauté",
+    "Community-Schutz",
+    "Proteção da comunidade"
+  ],
+  "Заявка возвращена": [
+    "Entry restored",
+    "Inscripción restablecida",
+    "Inscription rétablie",
+    "Anmeldung wiederhergestellt",
+    "Inscrição restabelecida"
+  ],
+  "Заявка возвращена в очередь": [
+    "Entry returned to queue",
+    "Inscripción devuelta a la cola",
+    "Inscription remise dans la file",
+    "Anmeldung wieder in der Warteschlange",
+    "Inscrição devolvida à fila"
+  ],
+  "Заявка допущена": [
+    "Entry approved",
+    "Inscripción admitida",
+    "Inscription admise",
+    "Anmeldung zugelassen",
+    "Inscrição aprovada"
+  ],
+  "Заявка на дополнительной проверке": [
+    "Entry needs further review",
+    "La inscripción requiere una revisión adicional",
+    "Inscription en cours de vérification complémentaire",
+    "Anmeldung wird zusätzlich geprüft",
+    "Inscrição em análise adicional"
+  ],
+  "Заявка на проверке": [
+    "Entry under review",
+    "Inscripción en revisión",
+    "Inscription en cours de vérification",
+    "Anmeldung wird geprüft",
+    "Inscrição em análise"
+  ],
+  "Заявка на розыгрыш": [
+    "Giveaway entry",
+    "Inscripción en el sorteo",
+    "Inscription au tirage",
+    "Anmeldung zur Verlosung",
+    "Inscrição no sorteio"
+  ],
+  "Заявка на участие": [
+    "Entry request",
+    "Solicitud de participación",
+    "Demande de participation",
+    "Teilnahmeantrag",
+    "Pedido de participação"
+  ],
+  "Заявка не найдена": [
+    "Entry not found",
+    "No se ha encontrado la inscripción",
+    "Inscription introuvable",
+    "Anmeldung nicht gefunden",
+    "Inscrição não encontrada"
+  ],
+  "Заявка не найдена или результат уже объявлен": [
+    "Entry not found or result already announced",
+    "No se ha encontrado la inscripción o ya se ha anunciado el resultado",
+    "Inscription introuvable ou résultat déjà annoncé",
+    "Anmeldung nicht gefunden oder Ergebnis bereits bekannt gegeben",
+    "Inscrição não encontrada ou resultado já anunciado"
+  ],
+  "Заявка ограничена модератором": [
+    "Entry restricted by a moderator",
+    "Inscripción restringida por un moderador",
+    "Inscription restreinte par un modérateur",
+    "Anmeldung von der Moderation eingeschränkt",
+    "Inscrição restringida pela moderação"
+  ],
+  "Заявка отклонена": [
+    "Entry rejected",
+    "Inscripción rechazada",
+    "Inscription refusée",
+    "Anmeldung abgelehnt",
+    "Inscrição rejeitada"
+  ],
+  "Заявка отклонена модератором": [
+    "Entry rejected by a moderator",
+    "Inscripción rechazada por un moderador",
+    "Inscription refusée par un modérateur",
+    "Anmeldung von der Moderation abgelehnt",
+    "Inscrição rejeitada pela moderação"
+  ],
+  "Заявка отправлена на проверку": [
+    "Entry sent for review",
+    "Inscripción enviada a revisión",
+    "Inscription envoyée pour vérification",
+    "Anmeldung zur Prüfung eingereicht",
+    "Inscrição enviada para análise"
+  ],
+  "Заявка принята": [
+    "Entry accepted",
+    "Inscripción aceptada",
+    "Inscription acceptée",
+    "Anmeldung angenommen",
+    "Inscrição aceita"
+  ],
+  "Заявка снята": [
+    "Entry withdrawn",
+    "Inscripción retirada",
+    "Inscription retirée",
+    "Anmeldung zurückgezogen",
+    "Inscrição retirada"
+  ],
+  "Заявка сохранена": [
+    "Entry saved",
+    "Inscripción guardada",
+    "Inscription enregistrée",
+    "Anmeldung gespeichert",
+    "Inscrição salva"
+  ],
+  "Заявка учтена.": [
+    "Your entry has been recorded.",
+    "Se ha registrado tu inscripción.",
+    "Votre inscription a été prise en compte.",
+    "Deine Anmeldung wurde erfasst.",
+    "Sua inscrição foi registrada."
+  ],
+  "Заявки": [
+    "Entries",
+    "Inscripciones",
+    "Inscriptions",
+    "Anmeldungen",
+    "Inscrições"
+  ],
+  "Заявки / награды": [
+    "Entries / rewards",
+    "Inscripciones / recompensas",
+    "Inscriptions / récompenses",
+    "Anmeldungen / Belohnungen",
+    "Inscrições / recompensas"
+  ],
+  "Заявки в": [
+    "Entries in",
+    "Inscripciones en",
+    "Inscriptions à",
+    "Anmeldungen für",
+    "Inscrições em"
+  ],
+  "Заявки до": [
+    "Entries close",
+    "Cierre de inscripciones",
+    "Inscriptions jusqu’au",
+    "Anmeldung bis",
+    "Inscrições até"
+  ],
+  "Заявки зрителей": [
+    "Viewer entries",
+    "Inscripciones de espectadores",
+    "Inscriptions des spectateurs",
+    "Anmeldungen von Zuschauern",
+    "Inscrições de espectadores"
+  ],
+  "Заявки на проверку ·": [
+    "Entries to review ·",
+    "Inscripciones por revisar ·",
+    "Inscriptions à vérifier ·",
+    "Anmeldungen zur Prüfung ·",
+    "Inscrições para análise ·"
+  ],
+  "Заявки проверяет Backstage Protect.": [
+    "Backstage Protect checks entries.",
+    "Backstage Protect revisa las inscripciones.",
+    "Backstage Protect vérifie les inscriptions.",
+    "Backstage Protect prüft die Anmeldungen.",
+    "O Backstage Protect verifica as inscrições."
+  ],
+  "Заявку переместили выше": [
+    "Entry moved up",
+    "La inscripción ha subido de posición",
+    "L’inscription a été remontée",
+    "Anmeldung nach oben verschoben",
+    "A inscrição subiu na fila"
+  ],
+  "Заявку переместили ниже": [
+    "Entry moved down",
+    "La inscripción ha bajado de posición",
+    "L’inscription a été descendue",
+    "Anmeldung nach unten verschoben",
+    "A inscrição desceu na fila"
+  ],
+  "Заявку проверяет модератор.": [
+    "A moderator is reviewing your entry.",
+    "Un moderador está revisando tu inscripción.",
+    "Un modérateur examine votre inscription.",
+    "Die Moderation prüft deine Anmeldung.",
+    "Um moderador está analisando sua inscrição."
+  ],
+  "Заявок в этом списке пока нет.": [
+    "No entries in this list yet.",
+    "Aún no hay inscripciones en esta lista.",
+    "Aucune inscription dans cette liste pour le moment.",
+    "Diese Liste enthält noch keine Anmeldungen.",
+    "Ainda não há inscrições nesta lista."
+  ],
+  "Заявок пока нет": [
+    "No entries yet",
+    "Aún no hay inscripciones",
+    "Aucune inscription pour le moment",
+    "Noch keine Anmeldungen",
+    "Ainda não há inscrições"
+  ],
+  "Заявок пока нет.": [
+    "No entries yet.",
+    "Aún no hay inscripciones.",
+    "Aucune inscription pour le moment.",
+    "Noch keine Anmeldungen.",
+    "Ainda não há inscrições."
+  ],
+  "Заявок:": [
+    "Entries:",
+    "Inscripciones:",
+    "Inscriptions :",
+    "Anmeldungen:",
+    "Inscrições:"
+  ],
+  "Здесь вы сможете оформить страницу сообщества и запустить первый розыгрыш.": [
+    "Set up your community page and launch your first giveaway here.",
+    "Aquí podrás configurar la página de tu comunidad e iniciar tu primer sorteo.",
+    "Vous pourrez personnaliser la page de votre communauté et lancer votre premier tirage ici.",
+    "Hier kannst du deine Community-Seite gestalten und deine erste Verlosung starten.",
+    "Aqui você pode personalizar a página da sua comunidade e iniciar o primeiro sorteio."
+  ],
+  "Здесь появятся выигранные награды и ваши коды.": [
+    "Your rewards and codes will appear here.",
+    "Tus recompensas y códigos aparecerán aquí.",
+    "Vous retrouverez ici vos récompenses et vos codes.",
+    "Hier findest du deine gewonnenen Belohnungen und Codes.",
+    "Suas recompensas e seus códigos aparecerão aqui."
+  ],
+  "Здесь появятся зрители, которые взаимодействуют с сообществом.": [
+    "Viewers who interact with your community will appear here.",
+    "Aquí aparecerán los espectadores que interactúen con tu comunidad.",
+    "Les spectateurs qui interagissent avec votre communauté apparaîtront ici.",
+    "Hier siehst du Zuschauer, die sich in deiner Community beteiligen.",
+    "Os espectadores que interagem com a sua comunidade aparecerão aqui."
+  ],
+  "Здесь появятся новые активности сообщества.": [
+    "New community activities will appear here.",
+    "Aquí aparecerán las nuevas actividades de la comunidad.",
+    "Les nouvelles activités de la communauté apparaîtront ici.",
+    "Hier erscheinen neue Aktivitäten der Community.",
+    "As novas atividades da comunidade aparecerão aqui."
+  ],
+  "Здесь появятся первые действия сообщества.": [
+    "The community’s first actions will appear here.",
+    "Aquí aparecerán las primeras acciones de la comunidad.",
+    "Les premières actions de la communauté apparaîtront ici.",
+    "Hier erscheinen die ersten Aktionen der Community.",
+    "As primeiras ações da comunidade aparecerão aqui."
+  ],
+  "Здесь сохраняются сессии и результаты каждого раунда.": [
+    "Sessions and the results of each round are saved here.",
+    "Aquí se guardan las sesiones y los resultados de cada ronda.",
+    "Les sessions et les résultats de chaque manche sont enregistrés ici.",
+    "Hier werden die Sitzungen und Ergebnisse jeder Runde gespeichert.",
+    "As sessões e os resultados de cada rodada ficam salvos aqui."
+  ],
+  "Зрители ·": [
+    "Viewers ·",
+    "Espectadores ·",
+    "Spectateurs ·",
+    "Zuschauer ·",
+    "Espectadores ·"
+  ],
+  "Зритель": [
+    "Viewer",
+    "Espectador",
+    "Spectateur",
+    "Zuschauer",
+    "Espectador"
+  ],
+  "Зритель встал в очередь": [
+    "Viewer joined the queue",
+    "Un espectador se ha unido a la cola",
+    "Un spectateur a rejoint la file",
+    "Ein Zuschauer hat sich eingereiht",
+    "Um espectador entrou na fila"
+  ],
+  "Зритель вышел из очереди": [
+    "Viewer left the queue",
+    "Un espectador ha salido de la cola",
+    "Un spectateur a quitté la file",
+    "Ein Zuschauer hat die Warteschlange verlassen",
+    "Um espectador saiu da fila"
+  ],
+  "Зритель подтвердил готовность": [
+    "Viewer confirmed readiness",
+    "Un espectador ha confirmado que está listo",
+    "Le spectateur a confirmé sa disponibilité",
+    "Ein Zuschauer hat seine Bereitschaft bestätigt",
+    "Um espectador confirmou presença"
+  ],
+  "Игровой ключ": [
+    "Game key",
+    "Clave de juego",
+    "Clé de jeu",
+    "Spielschlüssel",
+    "Chave de jogo"
+  ],
+  "Игровой ник Регион": [
+    "In-game nickname, region",
+    "Alias en el juego, región",
+    "Pseudo en jeu, région",
+    "Spielname, Region",
+    "Apelido no jogo, região"
+  ],
+  "Победитель выбран": [
+    "Winner selected",
+    "Ganador seleccionado",
+    "Gagnant sélectionné",
+    "Gewinner ausgewählt",
+    "Vencedor selecionado"
+  ],
+  "Розыгрыш повторён": [
+    "Giveaway repeated",
+    "Sorteo repetido",
+    "Tirage relancé",
+    "Verlosung wiederholt",
+    "Sorteio repetido"
+  ],
+  "Приём заявок завершён": [
+    "Entries closed",
+    "Inscripciones cerradas",
+    "Inscriptions closes",
+    "Anmeldung geschlossen",
+    "Inscrições encerradas"
+  ],
+  "Участник добавлен": [
+    "Participant added",
+    "Participante añadido",
+    "Participant ajouté",
+    "Teilnehmer hinzugefügt",
+    "Participante adicionado"
+  ],
+  "Приём продлён": [
+    "Entry period extended",
+    "Plazo de inscripción ampliado",
+    "Inscriptions prolongées",
+    "Anmeldefrist verlängert",
+    "Prazo de inscrição prorrogado"
+  ]
+}

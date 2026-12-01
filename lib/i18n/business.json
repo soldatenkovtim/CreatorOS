@@ -1,0 +1,933 @@
+{
+  "Центр аккаунта": [
+    "Account center",
+    "Centro de cuenta",
+    "Espace compte",
+    "Kontocenter",
+    "Central da conta"
+  ],
+  "Обзор": [
+    "Overview",
+    "Resumen",
+    "Vue d’ensemble",
+    "Übersicht",
+    "Visão geral"
+  ],
+  "Продуктовая аналитика": [
+    "Product analytics",
+    "Analítica de producto",
+    "Analyse produit",
+    "Produktanalyse",
+    "Análise de produto"
+  ],
+  "Пользователи": [
+    "Users",
+    "Usuarios",
+    "Utilisateurs",
+    "Nutzer",
+    "Usuários"
+  ],
+  "Рабочие пространства": [
+    "Workspaces",
+    "Espacios de trabajo",
+    "Espaces de travail",
+    "Arbeitsbereiche",
+    "Espaços de trabalho"
+  ],
+  "Привлечение": [
+    "Acquisition",
+    "Adquisición",
+    "Acquisition",
+    "Akquise",
+    "Aquisição"
+  ],
+  "Тестовые подписки": [
+    "Test subscriptions",
+    "Suscripciones de prueba",
+    "Abonnements de test",
+    "Testabonnements",
+    "Assinaturas de teste"
+  ],
+  "Обжалования": [
+    "Appeals",
+    "Apelaciones",
+    "Recours",
+    "Einsprüche",
+    "Recursos"
+  ],
+  "Поддержка": [
+    "Support",
+    "Soporte",
+    "Assistance",
+    "Support",
+    "Suporte"
+  ],
+  "Журнал сотрудников": [
+    "Staff audit log",
+    "Registro del personal",
+    "Journal du personnel",
+    "Mitarbeiterprotokoll",
+    "Registro da equipe"
+  ],
+  "Сотрудники": [
+    "Staff",
+    "Personal",
+    "Personnel",
+    "Personal",
+    "Equipe"
+  ],
+  "Доставка объявлений Twitch": [
+    "Twitch announcement delivery",
+    "Entrega de anuncios de Twitch",
+    "Envoi des annonces Twitch",
+    "Zustellung von Twitch-Mitteilungen",
+    "Entrega de anúncios da Twitch"
+  ],
+  "Активированные авторы": [
+    "Activated creators",
+    "Creadores activados",
+    "Créateurs activés",
+    "Aktivierte Creator",
+    "Criadores ativados"
+  ],
+  "Активированные зрители": [
+    "Activated viewers",
+    "Espectadores activados",
+    "Spectateurs activés",
+    "Aktivierte Zuschauer",
+    "Espectadores ativados"
+  ],
+  "Пары автор — зритель за 7 дней": [
+    "Creator–viewer pairs over 7 days",
+    "Pares creador–espectador en 7 días",
+    "Paires créateur–spectateur sur 7 jours",
+    "Creator-Zuschauer-Paare in 7 Tagen",
+    "Pares criador–espectador em 7 dias"
+  ],
+  "Аккаунты": [
+    "Accounts",
+    "Cuentas",
+    "Comptes",
+    "Konten",
+    "Contas"
+  ],
+  "Участники команды": [
+    "Team members",
+    "Miembros del equipo",
+    "Membres de l’équipe",
+    "Teammitglieder",
+    "Membros da equipe"
+  ],
+  "Активности": [
+    "Activities",
+    "Actividades",
+    "Activités",
+    "Aktivitäten",
+    "Atividades"
+  ],
+  "Приглашения": [
+    "Referrals",
+    "Invitaciones",
+    "Parrainages",
+    "Empfehlungen",
+    "Indicações"
+  ],
+  "Подписки": [
+    "Subscriptions",
+    "Suscripciones",
+    "Abonnements",
+    "Abonnements",
+    "Assinaturas"
+  ],
+  "Пока нет данных": [
+    "No data yet",
+    "Aún no hay datos",
+    "Pas encore de données",
+    "Noch keine Daten",
+    "Ainda sem dados"
+  ],
+  "Тариф": [
+    "Plan",
+    "Plan",
+    "Offre",
+    "Tarif",
+    "Plano"
+  ],
+  "Валюта": [
+    "Currency",
+    "Moneda",
+    "Devise",
+    "Währung",
+    "Moeda"
+  ],
+  "Показатель": [
+    "Metric",
+    "Métrica",
+    "Indicateur",
+    "Kennzahl",
+    "Métrica"
+  ],
+  "Значение": [
+    "Value",
+    "Valor",
+    "Valeur",
+    "Wert",
+    "Valor"
+  ],
+  "Дата": [
+    "Date",
+    "Fecha",
+    "Date",
+    "Datum",
+    "Data"
+  ],
+  "Название": [
+    "Name",
+    "Nombre",
+    "Nom",
+    "Name",
+    "Nome"
+  ],
+  "Сообщение": [
+    "Message",
+    "Mensaje",
+    "Message",
+    "Nachricht",
+    "Mensagem"
+  ],
+  "Статус": [
+    "Status",
+    "Estado",
+    "Statut",
+    "Status",
+    "Status"
+  ],
+  "Роль": [
+    "Role",
+    "Rol",
+    "Rôle",
+    "Rolle",
+    "Função"
+  ],
+  "Ответственный": [
+    "Assignee",
+    "Responsable",
+    "Responsable",
+    "Zuständig",
+    "Responsável"
+  ],
+  "Сотрудник": [
+    "Staff member",
+    "Empleado",
+    "Agent",
+    "Mitarbeiter",
+    "Funcionário"
+  ],
+  "Действие": [
+    "Action",
+    "Acción",
+    "Action",
+    "Aktion",
+    "Ação"
+  ],
+  "Объект": [
+    "Target",
+    "Objeto",
+    "Objet",
+    "Ziel",
+    "Objeto"
+  ],
+  "Когорта активации (UTC)": [
+    "Activation cohort (UTC)",
+    "Cohorte de activación (UTC)",
+    "Cohorte d’activation (UTC)",
+    "Aktivierungskohorte (UTC)",
+    "Coorte de ativação (UTC)"
+  ],
+  "Размер когорты": [
+    "Cohort size",
+    "Tamaño de cohorte",
+    "Taille de la cohorte",
+    "Kohortengröße",
+    "Tamanho da coorte"
+  ],
+  "Первые шаги": [
+    "Getting started",
+    "Primeros pasos",
+    "Premiers pas",
+    "Erste Schritte",
+    "Primeiros passos"
+  ],
+  "Создать пространство": [
+    "Create a workspace",
+    "Crear un espacio",
+    "Créer un espace",
+    "Arbeitsbereich erstellen",
+    "Criar um espaço"
+  ],
+  "Запустить активность": [
+    "Launch an activity",
+    "Lanzar una actividad",
+    "Lancer une activité",
+    "Aktivität starten",
+    "Iniciar uma atividade"
+  ],
+  "Получить первое участие зрителя": [
+    "Receive your first viewer interaction",
+    "Recibir la primera participación",
+    "Obtenir une première participation",
+    "Erste Zuschauerinteraktion erhalten",
+    "Receber a primeira participação"
+  ],
+  "Принять участие в активности": [
+    "Join an activity",
+    "Participar en una actividad",
+    "Participer à une activité",
+    "An einer Aktivität teilnehmen",
+    "Participar de uma atividade"
+  ],
+  "Создать ссылку приглашения": [
+    "Create invitation link",
+    "Crear enlace de invitación",
+    "Créer un lien d’invitation",
+    "Einladungslink erstellen",
+    "Criar link de convite"
+  ],
+  "Центр конфиденциальности": [
+    "Privacy center",
+    "Centro de privacidad",
+    "Espace confidentialité",
+    "Datenschutzcenter",
+    "Central de privacidade"
+  ],
+  "Разрешить приглашения к исследованиям продукта": [
+    "Allow invitations to product research",
+    "Permitir invitaciones a estudios de producto",
+    "Autoriser les invitations aux études produit",
+    "Einladungen zur Produktforschung erlauben",
+    "Permitir convites para pesquisas de produto"
+  ],
+  "Сохранить": [
+    "Save",
+    "Guardar",
+    "Enregistrer",
+    "Speichern",
+    "Salvar"
+  ],
+  "Скачать мои данные": [
+    "Download my data",
+    "Descargar mis datos",
+    "Télécharger mes données",
+    "Meine Daten herunterladen",
+    "Baixar meus dados"
+  ],
+  "Настройки профиля и удаление аккаунта": [
+    "Profile settings and account deletion",
+    "Perfil y eliminación de cuenta",
+    "Profil et suppression du compte",
+    "Profil und Kontolöschung",
+    "Perfil e exclusão da conta"
+  ],
+  "Обжалование": [
+    "Appeal",
+    "Apelación",
+    "Recours",
+    "Einspruch",
+    "Recurso"
+  ],
+  "Отправить": [
+    "Send",
+    "Enviar",
+    "Envoyer",
+    "Senden",
+    "Enviar"
+  ],
+  "Внутренний комментарий": [
+    "Internal note",
+    "Nota interna",
+    "Note interne",
+    "Interne Notiz",
+    "Nota interna"
+  ],
+  "Тариф и оплата": [
+    "Plan and billing",
+    "Plan y facturación",
+    "Offre et facturation",
+    "Tarif und Abrechnung",
+    "Plano e cobrança"
+  ],
+  "Оформить тестовую подписку": [
+    "Start test subscription",
+    "Iniciar suscripción de prueba",
+    "Souscrire en mode test",
+    "Testabonnement starten",
+    "Iniciar assinatura de teste"
+  ],
+  "Отменить продление": [
+    "Cancel renewal",
+    "Cancelar renovación",
+    "Annuler le renouvellement",
+    "Verlängerung kündigen",
+    "Cancelar renovação"
+  ],
+  "Поиск": [
+    "Search",
+    "Buscar",
+    "Rechercher",
+    "Suchen",
+    "Pesquisar"
+  ],
+  "Вернуться в Backstage": [
+    "Back to Backstage",
+    "Volver a Backstage",
+    "Retour à Backstage",
+    "Zurück zu Backstage",
+    "Voltar ao Backstage"
+  ],
+  "Открыто": [
+    "Open",
+    "Abierto",
+    "Ouvert",
+    "Offen",
+    "Aberto"
+  ],
+  "В работе": [
+    "In progress",
+    "En curso",
+    "En cours",
+    "In Bearbeitung",
+    "Em andamento"
+  ],
+  "Ожидает ответа": [
+    "Waiting for user",
+    "Esperando respuesta",
+    "En attente de réponse",
+    "Wartet auf Antwort",
+    "Aguardando resposta"
+  ],
+  "Решено": [
+    "Resolved",
+    "Resuelto",
+    "Résolu",
+    "Gelöst",
+    "Resolvido"
+  ],
+  "Закрыто": [
+    "Closed",
+    "Cerrado",
+    "Fermé",
+    "Geschlossen",
+    "Fechado"
+  ],
+  "Расширенный отчёт по участию": [
+    "Advanced participation report",
+    "Informe avanzado de participación",
+    "Rapport avancé de participation",
+    "Erweiterter Teilnahmebericht",
+    "Relatório avançado de participação"
+  ],
+  "Доступно на тарифах Pro, Studio и Enterprise": [
+    "Available on Pro, Studio and Enterprise",
+    "Disponible en Pro, Studio y Enterprise",
+    "Disponible avec Pro, Studio et Enterprise",
+    "Verfügbar mit Pro, Studio und Enterprise",
+    "Disponível nos planos Pro, Studio e Enterprise"
+  ],
+  "Управление функциями": [
+    "Feature flags",
+    "Control de funciones",
+    "Déploiement des fonctionnalités",
+    "Funktionsfreigaben",
+    "Controle de recursos"
+  ],
+  "Доля включения, %": [
+    "Rollout, %",
+    "Despliegue, %",
+    "Déploiement, %",
+    "Freigabe, %",
+    "Distribuição, %"
+  ],
+  "Включено": [
+    "Enabled",
+    "Habilitado",
+    "Activé",
+    "Aktiviert",
+    "Ativado"
+  ],
+  "Функция": [
+    "Feature",
+    "Función",
+    "Fonctionnalité",
+    "Funktion",
+    "Recurso"
+  ],
+  "Снять ограничение": [
+    "Lift restriction",
+    "Retirar restricción",
+    "Lever la restriction",
+    "Einschränkung aufheben",
+    "Remover restrição"
+  ],
+  "Ограничить на 24 часа": [
+    "Restrict for 24 hours",
+    "Restringir durante 24 horas",
+    "Restreindre pendant 24 heures",
+    "Für 24 Stunden einschränken",
+    "Restringir por 24 horas"
+  ],
+  "Функция временно недоступна": [
+    "Feature temporarily unavailable",
+    "Función temporalmente no disponible",
+    "Fonction temporairement indisponible",
+    "Funktion vorübergehend nicht verfügbar",
+    "Recurso temporariamente indisponível"
+  ],
+  "Расширенный отчёт доступен на платных тарифах": [
+    "The advanced report requires a paid plan",
+    "El informe avanzado requiere un plan de pago",
+    "Le rapport avancé nécessite une offre payante",
+    "Der erweiterte Bericht erfordert einen kostenpflichtigen Tarif",
+    "O relatório avançado requer um plano pago"
+  ],
+  "Воронка активации автора": [
+    "Creator activation funnel",
+    "Embudo de activación de creadores",
+    "Entonnoir d’activation des créateurs",
+    "Aktivierungstrichter für Creator",
+    "Funil de ativação de criadores"
+  ],
+  "Создана первая активность": [
+    "First activity created",
+    "Primera actividad creada",
+    "Première activité créée",
+    "Erste Aktivität erstellt",
+    "Primeira atividade criada"
+  ],
+  "Тестовый MRR": [
+    "Sandbox MRR",
+    "MRR de prueba",
+    "MRR de test",
+    "Test-MRR",
+    "MRR de teste"
+  ],
+  "Тестовый ARR": [
+    "Sandbox ARR",
+    "ARR de prueba",
+    "ARR de test",
+    "Test-ARR",
+    "ARR de teste"
+  ],
+  "Отозвать роль": [
+    "Revoke role",
+    "Revocar rol",
+    "Révoquer le rôle",
+    "Rolle entziehen",
+    "Revogar função"
+  ],
+  "Согласие на исследования": [
+    "Research consent",
+    "Consentimiento de investigación",
+    "Consentement aux études",
+    "Einwilligung zur Forschung",
+    "Consentimento para pesquisa"
+  ],
+  "Кампания": [
+    "Campaign",
+    "Campaña",
+    "Campagne",
+    "Kampagne",
+    "Campanha"
+  ],
+  "Розыгрыш": [
+    "Giveaway",
+    "Sorteo",
+    "Tirage au sort",
+    "Verlosung",
+    "Sorteio"
+  ],
+  "Очередь": [
+    "Queue",
+    "Cola",
+    "File d’attente",
+    "Warteschlange",
+    "Fila"
+  ],
+  "Опрос": [
+    "Poll",
+    "Encuesta",
+    "Sondage",
+    "Umfrage",
+    "Enquete"
+  ],
+  "В месяц": [
+    "Per month",
+    "Al mes",
+    "Par mois",
+    "Pro Monat",
+    "Por mês"
+  ],
+  "Фоновые задания": [
+    "Background jobs",
+    "Tareas en segundo plano",
+    "Tâches de fond",
+    "Hintergrundaufträge",
+    "Tarefas em segundo plano"
+  ],
+  "Задание": [
+    "Job",
+    "Tarea",
+    "Tâche",
+    "Auftrag",
+    "Tarefa"
+  ],
+  "Начало": [
+    "Started",
+    "Inicio",
+    "Début",
+    "Beginn",
+    "Início"
+  ],
+  "Завершение": [
+    "Finished",
+    "Fin",
+    "Fin",
+    "Ende",
+    "Fim"
+  ],
+  "Лимит тарифа исчерпан": [
+    "Plan limit reached",
+    "Límite del plan alcanzado",
+    "Limite de l’offre atteinte",
+    "Tarifgrenze erreicht",
+    "Limite do plano atingido"
+  ],
+  "Участия за 7 дней": [
+    "Participations over 7 days",
+    "Participaciones en 7 días",
+    "Participations sur 7 jours",
+    "Teilnahmen in 7 Tagen",
+    "Participações em 7 dias"
+  ],
+  "Зрители двух и более авторов за 30 дней, %": [
+    "Viewers across multiple creators in 30 days, %",
+    "Espectadores de varios creadores en 30 días, %",
+    "Spectateurs de plusieurs créateurs sur 30 jours, %",
+    "Zuschauer mehrerer Creator in 30 Tagen, %",
+    "Espectadores de vários criadores em 30 dias, %"
+  ],
+  "Возврат авторов": [
+    "Creator retention",
+    "Retención de creadores",
+    "Rétention des créateurs",
+    "Creator-Bindung",
+    "Retenção de criadores"
+  ],
+  "Возврат зрителей": [
+    "Viewer retention",
+    "Retención de espectadores",
+    "Rétention des spectateurs",
+    "Zuschauerbindung",
+    "Retenção de espectadores"
+  ],
+  "Период": [
+    "Period",
+    "Período",
+    "Période",
+    "Zeitraum",
+    "Período"
+  ],
+  "Достигли срока": [
+    "Eligible for observation",
+    "Con período completo",
+    "Période écoulée",
+    "Beobachtungsreif",
+    "Com período completo"
+  ],
+  "Вернулись": [
+    "Returned",
+    "Regresaron",
+    "De retour",
+    "Zurückgekehrt",
+    "Retornaram"
+  ],
+  "Доля возврата, %": [
+    "Retention, %",
+    "Retención, %",
+    "Rétention, %",
+    "Bindung, %",
+    "Retenção, %"
+  ],
+  "Платёжный сервис не подключён": [
+    "Payments are not connected",
+    "Los pagos no están conectados",
+    "Le service de paiement est déconnecté",
+    "Zahlungsdienst nicht verbunden",
+    "Serviço de pagamento desconectado"
+  ],
+  "Доступ до": [
+    "Access until",
+    "Acceso hasta",
+    "Accès jusqu’au",
+    "Zugriff bis",
+    "Acesso até"
+  ],
+  "Продление отменено": [
+    "Renewal cancelled",
+    "Renovación cancelada",
+    "Renouvellement annulé",
+    "Verlängerung gekündigt",
+    "Renovação cancelada"
+  ],
+  "Активности за месяц UTC": [
+    "Activities this month (UTC)",
+    "Actividades este mes (UTC)",
+    "Activités ce mois-ci (UTC)",
+    "Aktivitäten diesen Monat (UTC)",
+    "Atividades neste mês (UTC)"
+  ],
+  "Подключить Twitch": [
+    "Connect Twitch",
+    "Conectar Twitch",
+    "Connecter Twitch",
+    "Twitch verbinden",
+    "Conectar Twitch"
+  ],
+  "Сохранить источник перехода для статистики регистрации?": [
+    "Save the source of this visit for signup statistics?",
+    "¿Guardar el origen de esta visita para las estadísticas de registro?",
+    "Enregistrer la provenance de cette visite pour les statistiques d’inscription ?",
+    "Besuchsquelle für die Registrierungsstatistik speichern?",
+    "Salvar a origem desta visita para as estatísticas de cadastro?"
+  ],
+  "Разрешить": [
+    "Allow",
+    "Permitir",
+    "Autoriser",
+    "Erlauben",
+    "Permitir"
+  ],
+  "Пропустить": [
+    "Skip",
+    "Omitir",
+    "Ignorer",
+    "Überspringen",
+    "Pular"
+  ],
+  "Удалить данные рекламного перехода": [
+    "Delete campaign attribution",
+    "Eliminar atribución de campaña",
+    "Supprimer l’attribution de campagne",
+    "Kampagnenzuordnung löschen",
+    "Excluir atribuição da campanha"
+  ],
+  "Переходы по ссылке": [
+    "Link visits",
+    "Visitas al enlace",
+    "Visites du lien",
+    "Linkaufrufe",
+    "Visitas ao link"
+  ],
+  "Источники регистрации": [
+    "Signup sources",
+    "Fuentes de registro",
+    "Sources d’inscription",
+    "Registrierungsquellen",
+    "Fontes de cadastro"
+  ],
+  "Источник": [
+    "Source",
+    "Fuente",
+    "Source",
+    "Quelle",
+    "Origem"
+  ],
+  "Источник не указан": [
+    "Source unknown",
+    "Origen desconocido",
+    "Source inconnue",
+    "Quelle unbekannt",
+    "Origem desconhecida"
+  ],
+  "Публичная активность": [
+    "Public activity",
+    "Actividad pública",
+    "Activité publique",
+    "Öffentliche Aktivität",
+    "Atividade pública"
+  ],
+  "Сообщество": [
+    "Community",
+    "Comunidad",
+    "Communauté",
+    "Community",
+    "Comunidade"
+  ],
+  "Приглашение": [
+    "Invitation",
+    "Invitación",
+    "Invitation",
+    "Einladung",
+    "Convite"
+  ],
+  "Ошибка": [
+    "Failed",
+    "Error",
+    "Échec",
+    "Fehlgeschlagen",
+    "Falha"
+  ],
+  "Завершено": [
+    "Completed",
+    "Completado",
+    "Terminé",
+    "Abgeschlossen",
+    "Concluído"
+  ],
+  "Выполняется": [
+    "Running",
+    "En curso",
+    "En cours",
+    "Läuft",
+    "Em execução"
+  ],
+  "Доставлено": [
+    "Delivered",
+    "Entregado",
+    "Livré",
+    "Zugestellt",
+    "Entregue"
+  ],
+  "Отправляется": [
+    "Sending",
+    "Enviando",
+    "Envoi en cours",
+    "Wird gesendet",
+    "Enviando"
+  ],
+  "Результат неизвестен": [
+    "Outcome unknown",
+    "Resultado desconocido",
+    "Résultat inconnu",
+    "Ergebnis unbekannt",
+    "Resultado desconhecido"
+  ],
+  "Обработка активностей и наград": [
+    "Activity and reward processing",
+    "Procesamiento de actividades y premios",
+    "Traitement des activités et récompenses",
+    "Verarbeitung von Aktivitäten und Prämien",
+    "Processamento de atividades e prêmios"
+  ],
+  "Приоритет": [
+    "Priority",
+    "Prioridad",
+    "Priorité",
+    "Priorität",
+    "Prioridade"
+  ],
+  "Низкий": [
+    "Low",
+    "Baja",
+    "Basse",
+    "Niedrig",
+    "Baixa"
+  ],
+  "Обычный": [
+    "Normal",
+    "Normal",
+    "Normale",
+    "Normal",
+    "Normal"
+  ],
+  "Высокий": [
+    "High",
+    "Alta",
+    "Élevée",
+    "Hoch",
+    "Alta"
+  ],
+  "Тестовые счета": [
+    "Test invoices",
+    "Facturas de prueba",
+    "Factures de test",
+    "Testrechnungen",
+    "Faturas de teste"
+  ],
+  "Активен": [
+    "Active",
+    "Activo",
+    "Actif",
+    "Aktiv",
+    "Ativo"
+  ],
+  "Ограничен": [
+    "Restricted",
+    "Restringido",
+    "Restreint",
+    "Eingeschränkt",
+    "Restrito"
+  ],
+  "Все роли": [
+    "All roles",
+    "Todos los roles",
+    "Tous les rôles",
+    "Alle Rollen",
+    "Todas as funções"
+  ],
+  "Все статусы": [
+    "All statuses",
+    "Todos los estados",
+    "Tous les statuts",
+    "Alle Status",
+    "Todos os status"
+  ],
+  "Последнее участие": [
+    "Latest interaction",
+    "Última participación",
+    "Dernière participation",
+    "Letzte Teilnahme",
+    "Última participação"
+  ],
+  "Открытые обращения": [
+    "Open tickets",
+    "Solicitudes abiertas",
+    "Demandes ouvertes",
+    "Offene Anfragen",
+    "Chamados abertos"
+  ],
+  "Владелец": [
+    "Owner",
+    "Propietario",
+    "Propriétaire",
+    "Inhaber",
+    "Proprietário"
+  ],
+  "Автор": [
+    "Creator",
+    "Creador",
+    "Créateur",
+    "Creator",
+    "Criador"
+  ],
+  "Менеджер": [
+    "Manager",
+    "Gestor",
+    "Gestionnaire",
+    "Manager",
+    "Gerente"
+  ],
+  "Модератор": [
+    "Moderator",
+    "Moderador",
+    "Modérateur",
+    "Moderator",
+    "Moderador"
+  ],
+  "Зритель": [
+    "Viewer",
+    "Espectador",
+    "Spectateur",
+    "Zuschauer",
+    "Espectador"
+  ]
+}

@@ -1,0 +1,648 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model account {
+  id                                                  String                @id
+  name                                                String
+  email                                               String?               @unique
+  password                                            String?
+  avatar                                              String                @default("")
+  private_profile                                     Boolean               @default(false)
+  administrator                                       Boolean               @default(false)
+  created                                             DateTime              @default(now()) @db.Timestamptz(6)
+  account_restriction                                 account_restriction?
+  acquisition                                         acquisition?
+  acquisition_touch                                   acquisition_touch?
+  activity_entries                                    activity_entry[]
+  activity_events                                     activity_event[]
+  activity_requests                                   activity_request[]
+  behavioral_event_account_id_rows                    behavioral_event[]    @relation("behavioral_event_account_id")
+  consent_choice                                      consent_choice[]
+  entry_account_id_rows                               entry[]               @relation("entry_account_id")
+  following_account_id_rows                           following[]           @relation("following_account_id")
+  live_entries                                        live_entry[]
+  live_manual_receipt                                 live_manual_receipt[]
+  live_requests                                       live_request[]
+  membership_account_id_rows                          membership[]          @relation("membership_account_id")
+  moderation_decision_reviewer_rows                   moderation_decision[] @relation("moderation_decision_reviewer")
+  moderation_decision_subject_rows                    moderation_decision[] @relation("moderation_decision_subject")
+  platform_audit                                      platform_audit[]
+  platform_staff                                      platform_staff?
+  prize_account_id_rows                               prize[]               @relation("prize_account_id")
+  product_event                                       product_event[]
+  referral_link                                       referral_link?
+  referral_signup_referral_signup_account_idToaccount referral_signup?      @relation("referral_signup_account_idToaccount")
+  referral_signup_referral_signup_inviter_idToaccount referral_signup[]     @relation("referral_signup_inviter_idToaccount")
+  review_case_account_id_rows                         review_case[]         @relation("review_case_account_id")
+  session_record_account_id_rows                      session_record[]      @relation("session_record_account_id")
+  support_ticket_support_ticket_account_idToaccount   support_ticket[]      @relation("support_ticket_account_idToaccount")
+  support_ticket_support_ticket_assigneeToaccount     support_ticket[]      @relation("support_ticket_assigneeToaccount")
+  twitch_identity                                     twitch_identity?
+  workspace_owner_id_rows                             workspace?            @relation("workspace_owner_id")
+}
+
+model session_record {
+  digest                          String                @id
+  account_id                      String
+  expires                         DateTime              @db.Timestamptz(6)
+  oauth_state_session_digest_rows oauth_state[]         @relation("oauth_state_session_digest")
+  account_id_record               account               @relation("session_record_account_id", fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  twitch_viewer_oauth             twitch_viewer_oauth[]
+
+  @@index([expires], map: "session_record_expiration")
+}
+
+model workspace {
+  id                                    String                  @id
+  owner_id                              String                  @unique
+  slug                                  String                  @unique
+  name                                  String
+  description                           String                  @default("")
+  avatar                                String                  @default("")
+  cover                                 String                  @default("")
+  url                                   String                  @default("")
+  acquisition                           acquisition[]
+  bulletin                              activity_announcement?
+  activity_events                       activity_event[]
+  activity_presets                      activity_preset[]
+  activity_sessions                     activity_session[]
+  behavioral_event_workspace_id_rows    behavioral_event[]      @relation("behavioral_event_workspace_id")
+  following_workspace_id_rows           following[]             @relation("following_workspace_id")
+  integration_workspace_id_rows         integration[]           @relation("integration_workspace_id")
+  chat_receipts                         live_chat_receipt[]
+  live_pool                             live_pool[]
+  live_presets                          live_preset[]
+  live_sessions                         live_session[]
+  membership_workspace_id_rows          membership[]            @relation("membership_workspace_id")
+  moderation_decision_workspace_id_rows moderation_decision[]   @relation("moderation_decision_workspace_id")
+  oauth_state_workspace_id_rows         oauth_state[]           @relation("oauth_state_workspace_id")
+  product_event                         product_event[]
+  review_case_workspace_id_rows         review_case[]           @relation("review_case_workspace_id")
+  reward_workspace_id_rows              reward[]                @relation("reward_workspace_id")
+  sandbox_payment_event                 sandbox_payment_event[]
+  sandbox_subscription                  sandbox_subscription?
+  twitch_announcement                   twitch_announcement[]
+  owner_id_record                       account                 @relation("workspace_owner_id", fields: [owner_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model membership {
+  workspace_id        String
+  account_id          String
+  role                String
+  account_id_record   account   @relation("membership_account_id", fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  workspace_id_record workspace @relation("membership_workspace_id", fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([workspace_id, account_id])
+}
+
+model following {
+  workspace_id        String
+  account_id          String
+  account_id_record   account   @relation("following_account_id", fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  workspace_id_record workspace @relation("following_workspace_id", fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([workspace_id, account_id])
+}
+
+model reward {
+  id                   String    @id
+  workspace_id         String
+  title                String
+  description          String
+  kind                 String
+  winners              Int
+  starts               DateTime  @db.Timestamptz(6)
+  ends                 DateTime  @db.Timestamptz(6)
+  follow_required      Boolean
+  min_age              Int
+  status               String    @default("draft")
+  entry_reward_id_rows entry[]   @relation("entry_reward_id")
+  prize_reward_id_rows prize[]   @relation("prize_reward_id")
+  workspace_id_record  workspace @relation("reward_workspace_id", fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model entry {
+  reward_id         String
+  account_id        String
+  created           DateTime @default(now()) @db.Timestamptz(6)
+  account_id_record account  @relation("entry_account_id", fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  reward_id_record  reward   @relation("entry_reward_id", fields: [reward_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([reward_id, account_id])
+}
+
+model prize {
+  id                String          @id
+  reward_id         String?
+  ciphertext        String
+  fingerprint       String          @unique
+  account_id        String?
+  awarded           DateTime?       @db.Timestamptz(6)
+  claimed           DateTime?       @db.Timestamptz(6)
+  original_title    String?
+  original_kind     String?
+  live_delivery     live_delivery?
+  live_pool_item    live_pool_item?
+  account_id_record account?        @relation("prize_account_id", fields: [account_id], references: [id], onUpdate: NoAction)
+  reward_id_record  reward?         @relation("prize_reward_id", fields: [reward_id], references: [id], onUpdate: NoAction)
+
+  @@unique([reward_id, account_id])
+}
+
+model behavioral_event {
+  id                  String     @id
+  workspace_id        String?
+  account_id          String?
+  action              String
+  detail              String
+  created             DateTime   @default(now()) @db.Timestamptz(6)
+  account_id_record   account?   @relation("behavioral_event_account_id", fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  workspace_id_record workspace? @relation("behavioral_event_workspace_id", fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([workspace_id, created(sort: Desc)], map: "event_workspace_idx")
+  @@index([account_id, created(sort: Desc)], map: "event_user_idx")
+}
+
+model review_case {
+  workspace_id        String
+  account_id          String
+  blocked             Boolean   @default(false)
+  account_id_record   account   @relation("review_case_account_id", fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  workspace_id_record workspace @relation("review_case_workspace_id", fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([workspace_id, account_id])
+}
+
+model moderation_decision {
+  id                  String    @id
+  workspace_id        String
+  subject             String
+  reviewer            String?
+  blocked             Boolean
+  rule_version        String
+  created             DateTime  @default(now()) @db.Timestamptz(6)
+  reviewer_record     account?  @relation("moderation_decision_reviewer", fields: [reviewer], references: [id], onUpdate: NoAction)
+  subject_record      account   @relation("moderation_decision_subject", fields: [subject], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  workspace_id_record workspace @relation("moderation_decision_workspace_id", fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model rate_window {
+  bucket  String   @id
+  count   Int
+  expires DateTime @db.Timestamptz(6)
+
+  @@index([expires], map: "rate_window_expiration")
+}
+
+model integration {
+  workspace_id             String
+  provider                 String
+  external_id              String
+  token_ciphertext         String
+  scopes                   String[]
+  consented                DateTime                  @db.Timestamptz(6)
+  validated_at             DateTime                  @default(now()) @db.Timestamptz(6)
+  workspace_id_record      workspace                 @relation("integration_workspace_id", fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  twitch_chat_subscription twitch_chat_subscription[]
+
+  @@id([workspace_id, provider])
+}
+
+model oauth_state {
+  state_hash            String         @id
+  session_digest        String
+  workspace_id          String
+  expires               DateTime       @db.Timestamptz(6)
+  purpose               String         @default("channel")
+  session_digest_record session_record @relation("oauth_state_session_digest", fields: [session_digest], references: [digest], onDelete: Cascade, onUpdate: NoAction)
+  workspace_id_record   workspace      @relation("oauth_state_workspace_id", fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model live_session {
+  id           String        @id
+  workspace_id String
+  title        String
+  status       String
+  settings     Json
+  created      DateTime      @default(now()) @db.Timestamptz(6)
+  ends         DateTime?     @db.Timestamptz(6)
+  entries      live_entry[]
+  results      live_result[]
+  studio       workspace     @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([workspace_id, created(sort: Desc)], map: "live_session_workspace")
+}
+
+model live_entry {
+  id           String        @id
+  session_id   String
+  identity_key String
+  account_id   String?
+  name         String
+  status       String
+  reason       String        @default("")
+  created      DateTime      @default(now()) @db.Timestamptz(6)
+  viewer       account?      @relation(fields: [account_id], references: [id], onUpdate: NoAction)
+  session      live_session  @relation(fields: [session_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  results      live_result[]
+
+  @@unique([session_id, identity_key])
+  @@index([session_id, created(sort: Desc), id], map: "live_entry_control_list")
+  @@index([identity_key, created(sort: Desc)], map: "live_entry_recent")
+}
+
+model live_result {
+  id            String         @id
+  session_id    String
+  entry_id      String
+  slot          Int
+  created       DateTime       @default(now()) @db.Timestamptz(6)
+  reveal_at     DateTime       @db.Timestamptz(6)
+  expires       DateTime?      @db.Timestamptz(6)
+  status        String
+  live_delivery live_delivery?
+  entry         live_entry     @relation(fields: [entry_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  session       live_session   @relation(fields: [session_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([session_id, entry_id])
+}
+
+model live_preset {
+  id           String    @id
+  workspace_id String
+  name         String
+  settings     Json
+  studio       workspace @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([workspace_id, name])
+}
+
+model live_request {
+  account_id  String
+  operation   String
+  request_id  String
+  response_id String
+  actor       account @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([account_id, operation, request_id])
+}
+
+model live_chat_receipt {
+  workspace_id String
+  event_id     String
+  created      DateTime  @default(now()) @db.Timestamptz(6)
+  studio       workspace @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([workspace_id, event_id])
+}
+
+model live_pool {
+  id             String           @id
+  workspace_id   String
+  name           String
+  kind           String
+  created        DateTime         @default(now()) @db.Timestamptz(6)
+  workspace      workspace        @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  live_pool_item live_pool_item[]
+
+  @@index([workspace_id], map: "live_pool_workspace")
+}
+
+model live_pool_item {
+  prize_id  String    @id
+  pool_id   String
+  live_pool live_pool @relation(fields: [pool_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  prize     prize     @relation(fields: [prize_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([pool_id], map: "live_pool_stock")
+}
+
+model live_delivery {
+  result_id   String      @id
+  prize_id    String?     @unique
+  manual      Boolean     @default(false)
+  delivered   DateTime?   @db.Timestamptz(6)
+  prize       prize?      @relation(fields: [prize_id], references: [id], onUpdate: NoAction)
+  live_result live_result @relation(fields: [result_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model twitch_identity {
+  account_id   String   @id
+  twitch_id    String   @unique
+  display_name String
+  created_at   DateTime @db.Timestamptz(6)
+  account      account  @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model twitch_viewer_oauth {
+  state_hash     String          @id
+  browser_hash   String
+  session_digest String?
+  return_path    String
+  delete_account Boolean         @default(false)
+  expires        DateTime        @db.Timestamptz(6)
+  session_record session_record? @relation(fields: [session_digest], references: [digest], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([expires], map: "twitch_viewer_oauth_expiry")
+}
+
+model twitch_chat_subscription {
+  workspace_id String      @id
+  provider     String      @default("twitch")
+  binding      String      @unique
+  remote_id    String?
+  status       String      @default("pending")
+  updated_at   DateTime    @default(now()) @db.Timestamptz(6)
+  integration  integration @relation(fields: [workspace_id, provider], references: [workspace_id, provider], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model twitch_announcement {
+  result_id    String    @id
+  workspace_id String
+  state        String
+  attempts     Int       @default(1)
+  retry_at     DateTime  @default(now()) @db.Timestamptz(6)
+  workspace    workspace @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model live_manual_receipt {
+  id         String   @id
+  account_id String
+  title      String
+  community  String
+  created    DateTime @default(now()) @db.Timestamptz(6)
+  account    account  @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model activity_session {
+  id           String           @id
+  workspace_id String
+  kind         String
+  title        String
+  config       Json
+  status       String
+  starts       DateTime?        @db.Timestamptz(6)
+  ends         DateTime?        @db.Timestamptz(6)
+  created      DateTime         @default(now()) @db.Timestamptz(6)
+  entries      activity_entry[]
+  studio       workspace        @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([workspace_id, created(sort: Desc)], map: "activity_workspace_recent")
+  @@index([status, ends, starts], map: "activity_deadlines")
+}
+
+model activity_entry {
+  id          String           @id
+  session_id  String
+  account_id  String
+  status      String
+  choices     Json             @default("[]")
+  fields      Json             @default("{}")
+  rank        BigInt
+  deadline    DateTime?        @db.Timestamptz(6)
+  created     DateTime         @default(now()) @db.Timestamptz(6)
+  participant account          @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  session     activity_session @relation(fields: [session_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([session_id, account_id])
+  @@index([session_id, status, rank], map: "activity_entry_order")
+}
+
+model activity_event {
+  id           String    @id @default(dbgenerated("(gen_random_uuid())::text"))
+  workspace_id String
+  activity_id  String
+  actor_id     String?
+  type         String
+  source       String
+  version      Int       @default(1)
+  payload      Json      @default("{}")
+  created      DateTime  @default(now()) @db.Timestamptz(6)
+  actor        account?  @relation(fields: [actor_id], references: [id], onUpdate: NoAction)
+  studio       workspace @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([activity_id, created(sort: Desc)], map: "activity_events_timeline")
+}
+
+model activity_preset {
+  id           String    @id
+  workspace_id String
+  name         String
+  kind         String
+  title        String
+  config       Json
+  studio       workspace @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([workspace_id, name])
+}
+
+model activity_request {
+  account_id String
+  request_id String
+  operation  String
+  resource   String
+  result_id  String
+  delivery   String?
+  actor      account @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([account_id, request_id])
+}
+
+model activity_announcement {
+  workspace_id String    @id
+  id           String    @unique
+  body         String
+  ends         DateTime? @db.Timestamptz(6)
+  studio       workspace @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model account_restriction {
+  account_id String   @id
+  expires    DateTime @db.Timestamptz(6)
+  account    account  @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model acquisition {
+  account_id   String     @id
+  source       String
+  workspace_id String?
+  activity_id  String?
+  created      DateTime   @default(now()) @db.Timestamptz(6)
+  account      account    @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  workspace    workspace? @relation(fields: [workspace_id], references: [id], onUpdate: NoAction)
+}
+
+model acquisition_touch {
+  account_id      String  @id
+  first_touch     Json
+  last_touch      Json
+  consent_version Int     @default(1)
+  account         account @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model business_flag {
+  key     String  @id
+  enabled Boolean
+  rollout Int
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model business_plan {
+  code                   String                  @id
+  version                Int                     @default(1)
+  advanced_reports       Boolean
+  sandbox_monthly_cents  Int?
+  currency               String                  @default("USD")
+  monthly_activity_limit Int?
+  team_limit             Int?
+  sandbox_payment_event  sandbox_payment_event[]
+  sandbox_subscription   sandbox_subscription[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model consent_choice {
+  account_id String
+  purpose    String
+  version    Int
+  allowed    Boolean
+  created    DateTime @default(now()) @db.Timestamptz(6)
+  id         BigInt   @id @default(autoincrement())
+  account    account  @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([account_id, purpose, id(sort: Desc)], map: "consent_choice_owner")
+}
+
+model platform_audit {
+  id      BigInt   @id @default(autoincrement())
+  actor   String?
+  action  String
+  target  String?
+  created DateTime @default(now()) @db.Timestamptz(6)
+  account account? @relation(fields: [actor], references: [id], onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model platform_staff {
+  account_id String  @id
+  role       String
+  account    account @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model product_event {
+  id           BigInt     @id @default(autoincrement())
+  name         String
+  version      Int        @default(1)
+  actor        String?
+  workspace_id String?
+  activity_id  String?
+  source_id    String
+  created      DateTime   @default(now()) @db.Timestamptz(6)
+  account      account?   @relation(fields: [actor], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  workspace    workspace? @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([name, source_id])
+  @@index([name, created], map: "product_event_time")
+  @@index([workspace_id, name, created], map: "product_event_usage")
+}
+
+model referral_link {
+  code     String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  owner_id String  @unique
+  visits   Int     @default(0)
+  account  account @relation(fields: [owner_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model referral_signup {
+  account_id                                  String   @id
+  inviter_id                                  String
+  created                                     DateTime @default(now()) @db.Timestamptz(6)
+  account_referral_signup_account_idToaccount account  @relation("referral_signup_account_idToaccount", fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  account_referral_signup_inviter_idToaccount account  @relation("referral_signup_inviter_idToaccount", fields: [inviter_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model sandbox_invoice {
+  event_id              String                @id @db.Uuid
+  monthly_cents         Int
+  currency              String
+  period_start          DateTime              @db.Timestamptz(6)
+  period_end            DateTime              @db.Timestamptz(6)
+  sandbox_payment_event sandbox_payment_event @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model sandbox_payment_event {
+  id              String           @id @db.Uuid
+  workspace_id    String
+  plan            String
+  action          String
+  created         DateTime         @default(now()) @db.Timestamptz(6)
+  sandbox_invoice sandbox_invoice?
+  business_plan   business_plan    @relation(fields: [plan], references: [code], onDelete: NoAction, onUpdate: NoAction)
+  workspace       workspace        @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model sandbox_subscription {
+  workspace_id  String        @id
+  plan          String
+  started       DateTime      @default(now()) @db.Timestamptz(6)
+  expires       DateTime      @db.Timestamptz(6)
+  cancelled     Boolean       @default(false)
+  monthly_cents Int
+  currency      String
+  plan_version  Int
+  business_plan business_plan @relation(fields: [plan], references: [code], onDelete: NoAction, onUpdate: NoAction)
+  workspace     workspace     @relation(fields: [workspace_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model support_reply {
+  id             BigInt         @id @default(autoincrement())
+  ticket_id      String         @db.Uuid
+  body           String
+  internal       Boolean
+  created        DateTime       @default(now()) @db.Timestamptz(6)
+  from_user      Boolean        @default(false)
+  support_ticket support_ticket @relation(fields: [ticket_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([ticket_id, id], map: "support_reply_ticket")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model support_ticket {
+  id                                         String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  account_id                                 String
+  topic                                      String
+  body                                       String
+  status                                     String          @default("open")
+  assignee                                   String?
+  created                                    DateTime        @default(now()) @db.Timestamptz(6)
+  priority                                   String          @default("normal")
+  support_reply                              support_reply[]
+  account_support_ticket_account_idToaccount account         @relation("support_ticket_account_idToaccount", fields: [account_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  account_support_ticket_assigneeToaccount   account?        @relation("support_ticket_assigneeToaccount", fields: [assignee], references: [id], onUpdate: NoAction)
+
+  @@index([account_id, created(sort: Desc)], map: "support_ticket_account")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model worker_run {
+  id       String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  job      String
+  started  DateTime  @default(now()) @db.Timestamptz(6)
+  finished DateTime? @db.Timestamptz(6)
+  status   String
+
+  @@index([started(sort: Desc)], map: "worker_run_started")
+}
+
+
