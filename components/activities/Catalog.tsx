@@ -95,7 +95,7 @@ export function Catalog({
     <article className="act-catalog">
       <header className="act-cat-head">
         <div>
-          <p>{demo ? "Демо-пространство" : "Студия автора"}</p>
+          {demo && <p>Демо-пространство</p>}
           <h1>Активности</h1>
         </div>
         <Link className="act-cat-cta" href="/creator/live">
@@ -142,7 +142,7 @@ export function Catalog({
               key={i.id}
               href={"/creator/activities/" + i.id}
             >
-              <Mark name={symbols[i.kind]} size={23} />
+
               <div className="act-cat-info">
                 <small>{typeNames[i.kind]}</small>
                 <strong>{i.title}</strong>
@@ -192,7 +192,7 @@ function FeedList({ title, items }: { title: string; items: FeedItem[] }) {
             key={i.kind + "-" + i.id}
             href={feedHref(i)}
           >
-            <Mark name={symbols[i.kind] || "activity"} size={21} />
+
             <div className="act-cat-info">
               <small>
                 {i.community} · {typeNames[i.kind] || "Активность"}

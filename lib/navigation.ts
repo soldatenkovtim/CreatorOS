@@ -5,7 +5,8 @@ export const creatorNav = {
   rewards: "Розыгрыши",
   audience: "Аудитория",
   protect: "Защита",
-  community: "Сообщество",
+  community: "Creator Studio",
+  overlays:"Overlay Studio",
   integrations: "Интеграции",
   settings: "Настройки",
 };

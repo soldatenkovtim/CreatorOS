@@ -1,3 +1,8 @@
+import Diagnostics from "@/lib/experience/Diagnostics";
+import { PublicDraw } from "./screens/viewer";
+import Studio from "./studio/Studio";
+import { readStudio } from "@/lib/studio/service";
+import { database } from "@/lib/server/database";
 import { PublicAnnouncement } from "@/components/activities/Announcement";
 import { readAnnouncement } from "@/lib/activities/announcements";
 import ActivityScreen from "@/components/activities/ActivityScreen";
@@ -10,7 +15,7 @@ import {
   activityFeed,
 } from "@/lib/activities/read";
 import { SessionScreen } from "@/components/live/SessionScreen";
-import { liveState, liveWorkspace } from "@/lib/live/engine";
+import { liveState } from "@/lib/live/engine";
 import { ServiceError } from "@/lib/server/model";
 import { dashboard } from "@/lib/live/dashboard";
 import { twitchChatStatus } from "@/lib/integrations/twitch-chat";
@@ -37,6 +42,9 @@ export default async function Page({ params, searchParams }: Args) {
     area === "creator" && section === "rewards" && segments.length === 3;
   const liveControl =
     area === "creator" && section === "live" && segments.length === 3;
+  const allowDemo =
+    process.env.BACKSTAGE_DEMO_MODE === "preview" &&
+    ["local", "test", "staging"].includes(process.env.BACKSTAGE_ENV || "");
   const token = (await cookies()).get("bs_session")?.value;
   const stateForViewer = (slug?: string) =>
     readState(token, slug, {
@@ -149,19 +157,6 @@ export default async function Page({ params, searchParams }: Args) {
       </Shell>
     );
   }
-  if (area === "auth") {
-    if (!["login", "register"].includes(section)) notFound();
-    return (
-      <main className="standalone auth">
-        <Screen
-          space="auth"
-          section={section}
-          query={query}
-          data={demoState()}
-        />
-      </main>
-    );
-  }
   if (area === "admin") {
     const state = await stateForViewer();
     if (state.user?.role !== "admin") notFound();
@@ -176,7 +171,10 @@ export default async function Page({ params, searchParams }: Args) {
   if (area === "c") {
     const state = await stateForViewer(section);
     const demo =
-      !state.publicSpace && section === "orbit-studio" && !state.user;
+      allowDemo &&
+      !state.publicSpace &&
+      section === "orbit-studio" &&
+      !state.user;
     if (!state.publicSpace && !demo) notFound();
     return (
       <main className="standalone">
@@ -207,14 +205,25 @@ export default async function Page({ params, searchParams }: Args) {
   )
     notFound();
   let data = await stateForViewer();
-  const demo = !data.user && (!viewer || data.communities.length === 0);
+  const demo =
+    allowDemo && !data.user && (!viewer || data.communities.length === 0);
   if (demo) data = demoState();
+  if (!viewer && !data.user && !demo)
+    redirect("/auth/login?next=/creator/" + section);
   if (!data.user && !demo && viewer && !["home", "discover"].includes(section))
     redirect("/auth/login?next=/viewer/" + section);
   const newWorkspaceScreen =
     !viewer && ["live", "activities"].includes(section);
   if (newWorkspaceScreen && data.user && !data.workspace)
     redirect("/creator/overview");
+  const studio =
+    !viewer &&
+    section === "community" &&
+    !demo &&
+    data.workspace &&
+    ["creator", "manager"].includes(data.user?.role || "")
+      ? await readStudio(await database(), token)
+      : null;
   const consoleData = newWorkspaceScreen
     ? demo
       ? emptyConsole
@@ -225,9 +234,7 @@ export default async function Page({ params, searchParams }: Args) {
       ? await activityFeed(token)
       : [];
   const twitch =
-    section === "integrations" ||
-    section === "overview" ||
-    section === "profile"
+    section === "integrations" || section === "profile"
       ? await twitchStatus(data.user?.id)
       : { available: false, connected: false };
   const liveDashboard =
@@ -239,12 +246,10 @@ export default async function Page({ params, searchParams }: Args) {
     !query.new
       ? await dashboard(token)
       : undefined;
-  const activeLive =
-    !viewer && section === "overview" && data.user && data.workspace
-      ? (await liveWorkspace(token)).sessions.find((s) =>
-          ["open", "closed", "drawing"].includes(s.status),
-        )
-      : undefined;
+  const operations =
+    !viewer && section === "overview" && data.user && data.workspace && !demo
+      ? await consoleState(token)
+      : null;
   const chat =
     section === "integrations" && data.workspace && !demo
       ? await twitchChatStatus(data.workspace.id)
@@ -265,19 +270,33 @@ export default async function Page({ params, searchParams }: Args) {
         }}
         demo={demo}
       >
-        {consoleData ? (
+        {studio && data.workspace ? (
+          <Studio
+            workspace={data.workspace}
+            state={studio}
+            activities={data.rewards
+              .filter(
+                (r) =>
+                  r.workspaceId === data.workspace?.id &&
+                  r.status === "published",
+              )
+              .map((r) => (
+                <PublicDraw
+                  key={r.id}
+                  r={r}
+                  signed={false}
+                  login="/auth/login"
+                />
+              ))}
+          />
+        ) : consoleData ? (
           section === "live" ? (
-            <Console initial={consoleData} />
+            <Console initial={consoleData} launch={query.launch} />
           ) : (
             <Catalog items={consoleData.items} demo={demo} />
           )
         ) : !viewer && section === "overview" && data.workspace ? (
-          <Overview
-            activeLive={activeLive}
-            data={data}
-            demo={demo}
-            connected={twitch.connected}
-          />
+          <Overview operations={operations} data={data} demo={demo} />
         ) : (
           <Screen
             space={viewer ? "viewer" : "creator"}
@@ -294,6 +313,7 @@ export default async function Page({ params, searchParams }: Args) {
             }}
           />
         )}
+        {!viewer&&section==='integrations'&&data.workspace&&!demo&&['creator','manager'].includes(data.user?.role||'')&&<Diagnostics workspace={data.workspace.id}/>}
       </Shell>
     </>
   );

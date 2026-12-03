@@ -1,9 +1,12 @@
+import {requestLanguage} from "@/lib/i18n/request";
+import { returnPath } from "@/lib/auth/return";
 import { browserLanguage } from "@/lib/i18n/locale";
 import { message } from "@/lib/i18n/messages";
 import { sameOrigin } from "@/lib/server/origin";
 import { timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import {
+  configuration,
   beginTwitch,
   disconnectTwitch,
   finishTwitch,
@@ -68,17 +71,14 @@ async function startViewer(req: NextRequest, remove = false) {
     });
     return response;
   } catch (e) {
-    return NextResponse.json(
-      {
-        error: message(
-          browserLanguage(req.headers.get("accept-language")),
-          e instanceof ServiceError
-            ? e.message
-            : "Вход Twitch временно недоступен",
-        ),
-      },
-      { status: e instanceof ServiceError ? e.status : 503, headers },
+    const url = new URL("/auth/login", req.url);
+    url.searchParams.set(
+      "twitch",
+      e instanceof ServiceError && e.status === 429 ? "busy" : "unavailable",
     );
+    const next = returnPath(req.nextUrl.searchParams.get("next"));
+    if (next) url.searchParams.set("next", next);
+    return NextResponse.redirect(url, { status: 303, headers });
   }
 }
 async function receive(req: NextRequest) {
@@ -168,8 +168,9 @@ export async function GET(req: NextRequest, { params }: Context) {
         req.cookies.get("bs_acq_choice")?.value === "yes"
           ? req.cookies.get("bs_acq")?.value
           : undefined,
+        await requestLanguage(),
       );
-      const response = NextResponse.redirect(new URL(outcome.next, req.url), {
+      const response = NextResponse.redirect(new URL(outcome.next, configuration()!.redirect), {
         status: 303,
         headers,
       });
@@ -199,6 +200,11 @@ export async function GET(req: NextRequest, { params }: Context) {
     );
     return result(req, status);
   } catch (error) {
+    if (req.nextUrl.searchParams.get("state")?.startsWith("v_"))
+      return NextResponse.redirect(
+        new URL("/auth/login?twitch=invalid", configuration()?.redirect ?? req.url),
+        { status: 303, headers },
+      );
     return failure(req, error);
   }
 }

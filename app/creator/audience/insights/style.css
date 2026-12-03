@@ -1,0 +1,35 @@
+.audience-insights nav,
+.audience-insights form {
+  margin: 1.25rem 0;
+}
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.8rem;
+}
+.audience-grid div {
+  background: #211d25;
+  border: 1px solid #49414f;
+  border-radius: 0.6rem;
+  padding: 1rem;
+}
+.audience-grid dt,
+.audience-insights footer {
+  color: #c3b9c9;
+}
+.audience-grid dd {
+  font-size: 1.55rem;
+  margin: 0.45rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.audience-insights .audience-grid{gap:0;border-top:1px solid #49414f}
+.audience-insights .audience-grid div{background:none;border:0;border-radius:0;padding:12px 14px 12px 0}
+.audience-distribution div,.audience-distribution dd{display:flex;align-items:center;gap:10px}
+.audience-distribution div{justify-content:space-between;border-top:1px solid #49414f;padding:9px 0}
+.audience-distribution dd{width:50%;margin:0;justify-content:flex-end;font-variant-numeric:tabular-nums}
+.audience-distribution meter{width:75%;accent-color:#ab6bff}
+.audience-insights .audience-segments{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.audience-segments th[scope=row]{font-weight:450;text-align:left}
+.audience-segments td,.audience-segments th:last-child{text-align:right}
+.report-period{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.report-period summary{cursor:pointer;color:var(--muted);padding:.5rem 0}.audience-insights .report-period nav{margin:.75rem 0}

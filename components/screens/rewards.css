@@ -633,3 +633,18 @@
     grid-template-columns: 1fr;
   }
 }
+.rw-thumb:empty,
+.rw-full-art:empty {
+  display: none;
+}
+.rw-manifest:has(.rw-full-art:empty) {
+  display: block;
+  background: none;
+  clip-path: none;
+}
+.rw-full-art:empty + .rw-print {
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding-inline: 0;
+  max-width: 46rem;
+}

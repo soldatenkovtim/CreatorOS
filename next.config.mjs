@@ -34,6 +34,8 @@ export default async (phase) => {
             },
           ],
         },
+        {source:"/source/:token",headers:[{key:"X-Frame-Options",value:"SAMEORIGIN"},{key:"Cache-Control",value:"private, no-store"},{key:"Referrer-Policy",value:"no-referrer"}]},
+        {source:"/sw.js",headers:[{key:"Cache-Control",value:"no-cache"}]},
       ];
     },
   };

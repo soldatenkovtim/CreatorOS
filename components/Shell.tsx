@@ -1,4 +1,5 @@
 "use client";
+import {CommandMenu} from "./CommandMenu";
 import { Launcher } from "./live/Launcher";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -123,7 +124,11 @@ export default function Shell({
         aria-label="Навигация пространства"
       >
         <div className="rail-brand">
-          <Link href="/" className="brand" aria-label="Backstage">
+          <Link
+            href={viewer ? "/viewer/home" : "/creator/overview"}
+            className="brand"
+            aria-label="Backstage"
+          >
             <img src="/brand.svg" alt="" width="34" height="32" />
             <b>Backstage</b>
           </Link>
@@ -139,39 +144,23 @@ export default function Shell({
             <X size={17} />
           </button>
         </div>
-        <div className="studio">
-          <span className="studio-monogram">
-            {(space?.name || "Backstage")
-              .split(/\s+/)
-              .slice(0, 2)
-              .map((n) => n[0])
-              .join("")
-              .toUpperCase()}
-          </span>
-          <div>
-            <strong>{space?.name || "Backstage"}</strong>
-            <small>
-              {demo
-                ? "Демо-пространство"
-                : viewer
-                  ? "Пространство зрителя"
-                  : "Студия автора"}
-            </small>
-          </div>
-        </div>
+        {demo && <p className="rail-preview">Демо-пространство</p>}
         <nav aria-label="Разделы">
           <div className="rail-group">
             {group(
               viewer
                 ? ["home", "discover", "following", "inventory", "activity"]
-                : ["overview", "live", "activities", "rewards", "audience", "protect"],
+                : ["overview", "live", "activities", "rewards"],
             )}
           </div>
           <div className="rail-group">
-            {group(
-              viewer ? ["profile"] : ["community", "integrations", "settings"],
-            )}
+            {group(viewer ? ["profile"] : ["community", "audience", "protect"])}
           </div>
+          {!viewer && (
+            <div className="rail-group">
+              {group(data.user&&["creator","manager"].includes(data.user.role)?["overlays","integrations","settings"]:["integrations","settings"])}
+            </div>
+          )}
         </nav>
         <div className="rail-bottom">
           {space && (
@@ -198,16 +187,6 @@ export default function Shell({
             )}
             <span>Свернуть меню</span>
           </button>
-          <Link className="rail-account" title={name} href={profile}>
-            <span className="avatar">
-              {(data.user?.name || "OS").slice(0, 2).toUpperCase()}
-            </span>
-            <div>
-              <strong>{name}</strong>
-              <small>{data.user ? "Мой профиль" : "Войти в аккаунт"}</small>
-            </div>
-            <ChevronRight size={14} />
-          </Link>
         </div>
       </aside>
       <div className="main-col">
@@ -221,33 +200,42 @@ export default function Shell({
           >
             <Menu size={19} />
           </button>
-          <div className="breadcrumb">
-            <span>{viewer ? "Viewer Hub" : "Creator Workspace"}</span>
-            <b>/</b>
-            {map[section]}
-          </div>
+          {viewer ? (
+            <Link href="/viewer/home" className="viewer-wordmark">
+              <img src="/brand.svg" alt="" width="26" height="24" />
+              Backstage
+            </Link>
+          ) : (
+            <div className="shell-context">
+              <strong>{space?.name || "Creator Workspace"}</strong>
+              <span>{map[section]}</span>
+            </div>
+          )}
+          {viewer && (
+            <nav className="viewer-strip" aria-label="Разделы">
+              {group([
+                "home",
+                "discover",
+                "following",
+                "inventory",
+                "activity",
+              ])}
+            </nav>
+          )}
           <div className="tools">
+            {data.user&&<CommandMenu account={data.user.id} manager={["creator","manager"].includes(data.user.role)} viewer={viewer}/>}
             {!viewer &&
               space &&
               (demo ||
                 data.user?.role === "creator" ||
                 data.user?.role === "manager") && <Launcher demo={demo} />}
-            <nav className="mode-tabs" aria-label="Режим пространства">
-              <Link
-                href="/creator/overview"
-                aria-current={!viewer ? "page" : undefined}
-              >
-                <Mark size={14} name="overview" />
-                Автор
-              </Link>
-              <Link
-                href="/viewer/home"
-                aria-current={viewer ? "page" : undefined}
-              >
-                <Mark size={14} name="discover" />
-                Зритель
-              </Link>
-            </nav>
+            <Link
+              className="role-jump"
+              href={viewer ? "/creator/overview" : "/viewer/home"}
+            >
+              {viewer ? "Creator Workspace" : "Viewer Hub"}{" "}
+              <ArrowUpRight size={14} />
+            </Link>
             <div className="tool-wrap" data-pop>
               <button
                 className="iconbtn"
@@ -273,7 +261,7 @@ export default function Shell({
               <button
                 className="profilebtn"
                 aria-expanded={panel === "account"}
-                aria-label="Меню профиля"
+                aria-label={"Меню профиля" + " · " + (data.user?.name || "OS").slice(0, 2).toUpperCase()}
                 onClick={() => setPanel(panel === "account" ? "" : "account")}
               >
                 <span className="avatar mini">
@@ -283,8 +271,11 @@ export default function Shell({
               </button>
               {panel === "account" && (
                 <div className="popup">
+                  <strong>{name}</strong>
                   <Link href={profile}>{data.user ? "Профиль" : "Войти"}</Link>
-                  {data.user && <Link href="/account/center">Центр аккаунта</Link>}
+                  {data.user && (
+                    <Link href="/account/center">Центр аккаунта</Link>
+                  )}
                   {!data.user && (
                     <Link href="/auth/register">Создать аккаунт</Link>
                   )}
@@ -293,6 +284,11 @@ export default function Shell({
             </div>
           </div>
         </header>
+        {viewer && (
+          <nav className="viewer-bottom" aria-label="Разделы">
+            {group(["home", "discover", "inventory", "profile"])}
+          </nav>
+        )}
         <main className="content" id="main">
           {children}
         </main>

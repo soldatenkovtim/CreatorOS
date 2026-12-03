@@ -1,3 +1,7 @@
+import {queueSecurityMail} from "../auth/mail";
+import type {Language} from "../i18n/locale";
+import { returnPath } from "../auth/return";
+import { authEvent } from "../auth/events";
 import {
   attributeSignup,
   attributeCampaign,
@@ -6,14 +10,12 @@ import {
 import { randomBytes, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { database } from "../server/database";
-import { check, identity } from "../server/model";
+import { check, identity, ServiceError } from "../server/model";
 import { hash } from "../server/security";
 import { session as issueSession } from "../server/service";
 import { config, configuration, exchange, validate } from "./twitch";
 export const viewerOAuthAvailable = () => Boolean(configuration());
 const nonce = () => randomBytes(32).toString("base64url");
-const validPath =
-  /^\/(?:(?:r|a|claim)\/[a-zA-Z0-9_-]{1,100}|viewer\/(?:home|inventory|activity|profile|discover|following)|account\/center|creator\/overview|c\/[a-z0-9-]{1,48})$/;
 export async function beginViewer(
   next: string,
   token?: string,
@@ -22,7 +24,7 @@ export async function beginViewer(
 ) {
   const settings = config();
   check(
-    remove ? next === "/viewer/profile" : validPath.test(next),
+    remove ? next === "/viewer/profile" : returnPath(next),
     "Некорректная ссылка",
   );
   const browser = nonce(),
@@ -50,6 +52,14 @@ export async function beginViewer(
       remove,
     ],
   );
+  await authEvent(db, "auth.started", "twitch", user?.id ?? null, next);
+  await authEvent(
+    db,
+    "auth.provider_selected",
+    "twitch",
+    user?.id ?? null,
+    next,
+  );
   const url = new URL("https://id.twitch.tv/oauth2/authorize");
   url.search = new URLSearchParams({
     response_type: "code",
@@ -73,6 +83,7 @@ export async function finishViewer(
   session?: string,
   referral?: string,
   attribution?: string,
+  lang:Language="ru",
 ) {
   const db = await database(),
     settings = config();
@@ -87,11 +98,19 @@ export async function finishViewer(
   );
   check(pending, "Истёк вход через Twitch", 410);
   const failed = (status: string) => ({
-    next: pending.return_path + "?twitch=" + status,
+    next: pending.return_path.startsWith("/account/security")
+      ? "/account/security?twitch=" + status
+      : "/auth/login?twitch=" +
+        status +
+        "&next=" +
+        encodeURIComponent(pending.return_path),
     token: undefined,
     removed: false,
   });
-  if (!code) return failed("cancelled");
+  if (!code) {
+    await authEvent(db, "auth.failed", "twitch", null, pending.return_path);
+    return failed("cancelled");
+  }
   if (code.length > 1024) return failed("failed");
   try {
     const token = await exchange({
@@ -138,6 +157,9 @@ export async function finishViewer(
         "Изменилась сессия входа",
         403,
       );
+      await tx.rows("SELECT 1 FROM pg_advisory_xact_lock(hashtext($1))", [
+        "twitch:" + profile.id,
+      ]);
       const [linked] = await tx.rows<{ account_id: string }>(
         "SELECT account_id FROM twitch_identity WHERE twitch_id=$1 FOR UPDATE",
         [profile.id],
@@ -158,6 +180,13 @@ export async function finishViewer(
         "Профиль связан с другим аккаунтом",
         409,
       );
+      if (current?.email && !linked) {
+        const verified = await tx.rows(
+          "SELECT 1 FROM account WHERE id=$1 AND email_verified_at IS NOT NULL FOR UPDATE",
+          [current.id],
+        );
+        check(verified.length, "unverified", 403);
+      }
       let accountId = linked?.account_id || current?.id;
       if (!accountId) {
         accountId = randomUUID();
@@ -174,8 +203,17 @@ export async function finishViewer(
       }
       // Never replace an existing provider identity by logging in as a different Twitch user.
       const saved = await tx.rows(
-        "INSERT INTO twitch_identity VALUES($1,$2,$3,$4::timestamptz) ON CONFLICT(account_id) DO UPDATE SET display_name=excluded.display_name WHERE twitch_identity.twitch_id=excluded.twitch_id RETURNING account_id",
-        [accountId, profile.id, profile.display_name, profile.created_at],
+        "INSERT INTO twitch_identity(account_id,twitch_id,display_name,created_at,login,avatar) VALUES($1,$2,$3,$4::timestamptz,$5,$6) ON CONFLICT(account_id) DO UPDATE SET display_name=excluded.display_name,login=excluded.login,avatar=excluded.avatar WHERE twitch_identity.twitch_id=excluded.twitch_id RETURNING account_id",
+        [
+          accountId,
+          profile.id,
+          profile.display_name,
+          profile.created_at,
+          details.login ?? null,
+          profile.profile_image_url.startsWith("https://")
+            ? profile.profile_image_url
+            : null,
+        ],
       );
       check(saved.length, "У аккаунта уже есть другая привязка Twitch", 409);
       await tx.rows(
@@ -187,13 +225,39 @@ export async function finishViewer(
          ON CONFLICT(id) DO NOTHING`,
         [accountId, profile.id],
       );
+      if(!linked&&current)await queueSecurityMail(tx,accountId,"link",lang);
+      if (!linked)
+        await authEvent(
+          tx,
+          "identity.linked",
+          "twitch",
+          accountId,
+          pending.return_path,
+        );
+      await authEvent(
+        tx,
+        "auth.completed",
+        "twitch",
+        accountId,
+        pending.return_path,
+      );
       return {
-        next: pending.return_path,
+        next:
+          !linked && !current && pending.return_path === "/auth/continue"
+            ? "/auth/welcome"
+            : pending.return_path,
         ...(await issueSession(tx, accountId)),
         removed: false,
       };
     });
-  } catch {
-    return failed("failed");
+  } catch (e) {
+    await authEvent(db, "auth.failed", "twitch", null, pending.return_path);
+    return failed(
+      e instanceof ServiceError && e.status === 409
+        ? "conflict"
+        : e instanceof ServiceError && e.message === "unverified"
+          ? "unverified"
+          : "failed",
+    );
   }
 }

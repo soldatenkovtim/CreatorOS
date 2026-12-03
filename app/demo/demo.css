@@ -1,0 +1,142 @@
+.demo-stage {
+  max-width: 1180px;
+  margin: auto;
+  padding: 20px clamp(16px, 5vw, 64px) 60px;
+}
+.demo-stage header,
+.demo-intro,
+.demo-stage header a,
+.demo-switch,
+.demo-track,
+.demo-ballot button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.demo-stage header,
+.demo-intro,
+.demo-ballot button {
+  justify-content: space-between;
+}
+.demo-stage header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+.demo-stage header a:first-child {
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+}
+.demo-intro {
+  margin: clamp(35px, 8vw, 95px) 0 32px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.demo-intro p,
+.demo-state {
+  color: var(--muted);
+  font-size: 14px;
+}
+.demo-intro h1 {
+  font-size: clamp(46px, 7vw, 92px);
+  letter-spacing: -0.08em;
+  line-height: 1;
+}
+.demo-switch,
+.demo-track {
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.demo-track button,
+.demo-switch button {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.demo-stage [aria-pressed="true"] {
+  background: #34283e;
+  color: #ead6ff;
+}
+.demo-desk {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  border-top: 1px solid var(--line);
+}
+.demo-instrument,
+.demo-desk aside {
+  padding: 24px 0;
+}
+.demo-instrument {
+  padding-right: clamp(16px, 3vw, 40px);
+}
+.demo-state {
+  margin: 32px 0 8px;
+}
+.demo-stage h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  line-height: 1.05;
+}
+.demo-ballot button {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.demo-ballot button:disabled {
+  opacity: 1;
+}
+.demo-ballot i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #40304e;
+  z-index: -1;
+}
+.demo-desk aside {
+  border-left: 1px solid var(--line);
+  padding-left: 22px;
+}
+.demo-desk aside button {
+  padding: 12px;
+  background: #dcc3ff;
+  color: #261c2f;
+  border-radius: 4px;
+  margin-top: 14px;
+}
+.demo-desk aside button:disabled {
+  opacity: 0.55;
+}
+.demo-stage label,
+.demo-stage label input {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+.demo-stage input {
+  padding: 10px;
+  background: #201e22;
+  border: 1px solid var(--line);
+}
+.demo-stage li {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 650px) {
+  .demo-desk {
+    display: flex;
+    flex-direction: column;
+  }
+  .demo-desk aside {
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding: 16px 0;
+  }
+  .demo-instrument {
+    padding-right: 0;
+  }
+}

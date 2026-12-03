@@ -2,6 +2,7 @@
 // the application still performs its complete state, cookie and identity checks.
 const assert = require("node:assert/strict");
 const profiles = {
+  studio: { id: "9987003", display_name: "studio.live" },
   nova: { id: "9987001", display_name: "nova.wav" },
   lumen: { id: "9987002", display_name: "lumen.art" },
 };

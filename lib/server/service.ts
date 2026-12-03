@@ -1,8 +1,10 @@
+import { authEvent } from "../auth/events";
 import {
   attributeSignup,
   attributeCampaign,
   checkCapacity,
 } from "../business/core";
+import { saveStudio } from "../studio/service";
 import { randomUUID, randomBytes, randomInt } from "node:crypto";
 import { z } from "zod";
 import { database, type Connection } from "./database";
@@ -127,6 +129,8 @@ export async function mutate(
       "reveal",
       "review",
       "community",
+      "studioDraft",
+      "studioPublish",
       "team",
       "createReward",
       "end",
@@ -146,6 +150,10 @@ export async function mutate(
     "Слишком много запросов. Повторите через минуту.",
     429,
   );
+  if (auth) {
+    await authEvent(db, "auth.started", "email");
+    await authEvent(db, "auth.provider_selected", "email");
+  }
   try {
     return await db.transaction(async (tx) => {
       if (action === "register") {
@@ -155,7 +163,11 @@ export async function mutate(
           "INSERT INTO account(id,name,email,password) VALUES($1,$2,$3,$4) ON CONFLICT(email) DO NOTHING RETURNING id",
           [id, input.name, input.email, await encryptPassword(input.password)],
         );
-        check(created.length, "Адрес уже используется", 409);
+        check(
+          created.length,
+          "Не удалось выполнить действие. Повторите попытку.",
+          409,
+        );
         await attributeSignup(tx, id, referral);
         await attributeCampaign(tx, id, attribution);
         return session(tx, id);
@@ -163,7 +175,7 @@ export async function mutate(
       if (action === "login") {
         const input = credentials.parse(payload);
         const [user] = await tx.rows<{ id: string; password: string }>(
-          "SELECT id,password FROM account WHERE email=$1",
+          "SELECT id,password FROM account WHERE email=$1 FOR UPDATE",
           [input.email],
         );
         check(
@@ -189,13 +201,30 @@ export async function mutate(
         const input = z
           .object({
             name,
-            slug: z.string().regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/),
+            slug: z
+              .union([
+                z.literal(""),
+                z.string().regex(/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/),
+              ])
+              .optional(),
           })
           .parse(payload);
         const id = randomUUID();
         await tx.rows(
           "INSERT INTO workspace(id,owner_id,name,slug) VALUES($1,$2,$3,$4)",
-          [id, user.id, input.name, input.slug],
+          [
+            id,
+            user.id,
+            input.name,
+            input.slug ||
+              (input.name
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .slice(0, 30)
+                .replace(/^-|-$/g, "") || "club") +
+                "-" +
+                id.slice(0, 8),
+          ],
         );
         await tx.rows("INSERT INTO membership VALUES($1,$2,'creator')", [
           id,
@@ -359,6 +388,10 @@ export async function mutate(
         return {};
       }
       staff(user.role);
+      if (action === "studioDraft" || action === "studioPublish") {
+        check(ws, "Недостаточно прав", 403);
+        return saveStudio(tx, ws, user.id, action, payload);
+      }
       if (action === "community") {
         const input = z
           .object({
@@ -370,7 +403,7 @@ export async function mutate(
           })
           .parse(payload);
         await tx.rows(
-          "UPDATE workspace SET name=$2,description=$3,avatar=$4,cover=$5,url=$6 WHERE id=$1",
+          "UPDATE workspace SET name=$2,description=$3,avatar=$4,cover=$5,url=$6,page_revision=page_revision+1 WHERE id=$1",
           [
             ws,
             input.name,

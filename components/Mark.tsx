@@ -3,6 +3,7 @@ import type { SVGProps } from "react";
 /** Cut corners and stepped counters echo the folds of a laminated stage pass. */
 const silhouettes = {
   live: "M2 5h20v13H2z M5 8v7h14V8z M7 11h2l2-2 2 4 2-2h3v2h-2l-3 3-2-4-1 1H7z M8 20h8v2H8z",
+  overlays:"M2 3h20v14H2z M5 6v8h14V6z M7 19h10v2H7z",
   activities: "M3 4h15v3H3z M6 10h15v3H6z M3 16h15v3H3z",
   overview: "M3 4h9v7H3z M14 4h7v3l-3 3h-4z M3 13h9v7H3z M14 12h7v8h-7z",
   rewards:

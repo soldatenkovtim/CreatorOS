@@ -1,4 +1,5 @@
 "use client";
+import { ShareActivity } from "@/components/ShareActivity";
 import { systemLabel } from "@/components/system-copy";
 import { Select } from "@/components/Select";
 import {
@@ -360,6 +361,7 @@ function PublicView({
       <div className="ls-public-foot">
         <span>Победителей · {s.settings.winners}</span>
         <span>Защита · {protects[s.settings.protect]}</span>
+        <ShareActivity path={"/r/" + s.id} title={s.title} className="ls-btn ls-secondary" />
       </div>
       {s.results.some(
         (r) => Date.parse(r.revealAt) <= now && r.status !== "replaced",
@@ -748,8 +750,8 @@ function Control({
           <People s={s} run={run} busy={busy} />
         </div>
         <aside className="ls-sider">
-          <section>
-            <h2>Условия сессии</h2>
+          <details>
+            <summary>Условия сессии</summary>
             <dl>
               <dt>Источник</dt>
               <dd>{sourceLabel[source]}</dd>
@@ -768,7 +770,7 @@ function Control({
               <dt>Чат Twitch</dt>
               <dd>{chatConnected ? "Подключён" : "Не подключён"}</dd>
             </dl>
-          </section>
+          </details>
           <section>
             <h2>Публичная ссылка</h2>
             <a href={publicURL} target="_blank" rel="noreferrer">

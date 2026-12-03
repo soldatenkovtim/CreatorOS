@@ -1,3 +1,4 @@
+import Register from "./mobile/Register";
 import { Suspense } from "react";
 import { AcquisitionPreference } from "./AcquisitionPreference";
 import { attributionWindow } from "@/lib/business/attribution";
@@ -9,6 +10,7 @@ import "./globals.css";
 export async function generateMetadata(): Promise<Metadata> {
   const language = await requestLanguage();
   return {
+    robots: {index:false,follow:false},
     title: message(language, "Backstage — пространство автора"),
     description: message(
       language,
@@ -25,6 +27,7 @@ export default async function Layout({
   return (
     <html lang={language}>
       <body>
+        <Register/>
         <Suspense fallback={null}>
           <AcquisitionPreference
             days={attributionWindow()}

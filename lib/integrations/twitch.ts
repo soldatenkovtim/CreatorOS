@@ -19,6 +19,10 @@ const tokenSchema = z.object({
 const validationSchema = z.object({
   client_id: z.string(),
   user_id: z.string().min(1),
+  login: z
+    .string()
+    .regex(/^[A-Za-z0-9_]{1,25}$/)
+    .optional(),
   scopes: z.array(z.string()).nullable(),
 });
 type Credentials = { access: string; refresh: string; expiresAt: number };
@@ -186,14 +190,15 @@ export async function finishTwitch(
       403,
     );
     const added = await tx.rows(
-      `INSERT INTO integration(workspace_id,provider,external_id,token_ciphertext,scopes,consented,validated_at)
-      VALUES($1,'twitch',$2,$3,$4::text[],now(),now()) ON CONFLICT(workspace_id,provider) DO UPDATE SET token_ciphertext=excluded.token_ciphertext,scopes=excluded.scopes,consented=now(),validated_at=now() WHERE $5::boolean AND integration.external_id=excluded.external_id RETURNING provider`,
+      `INSERT INTO integration(workspace_id,provider,external_id,token_ciphertext,scopes,consented,validated_at,profile_login)
+      VALUES($1,'twitch',$2,$3,$4::text[],now(),now(),$6) ON CONFLICT(workspace_id,provider) DO UPDATE SET token_ciphertext=excluded.token_ciphertext,scopes=excluded.scopes,profile_login=excluded.profile_login,consented=now(),validated_at=now() WHERE $5::boolean AND integration.external_id=excluded.external_id RETURNING provider`,
       [
         user.workspace,
         details.user_id,
         sealed.ciphertext,
         details.scopes ?? [],
         chat,
+        details.login ?? null,
       ],
     );
     check(added.length, "Сначала отключите прежний Twitch-аккаунт", 409);
@@ -215,7 +220,7 @@ export async function finishTwitch(
   return "connected";
 }
 
-async function checkIntegration(workspace: string) {
+async function checkIntegration(workspace: string, force = false) {
   const db = await database();
   return db.transaction(async (tx) => {
     // Refresh can rotate the refresh token. Serialize it with disconnect and other workers.
@@ -224,7 +229,7 @@ async function checkIntegration(workspace: string) {
       [workspace],
     );
     if (!row) return false;
-    if (row.fresh) return true;
+    if (row.fresh && !force) return true;
     let tokens: Credentials | null = JSON.parse(await unseal(row.ciphertext));
     if (tokens && tokens.expiresAt <= Date.now() + 3600000) {
       tokens = await exchange({
@@ -242,8 +247,13 @@ async function checkIntegration(workspace: string) {
     }
     const sealed = await seal(JSON.stringify(tokens));
     await tx.rows(
-      "UPDATE integration SET token_ciphertext=$2,scopes=$3::text[],validated_at=now() WHERE workspace_id=$1 AND provider='twitch'",
-      [workspace, sealed.ciphertext, details.scopes ?? []],
+      "UPDATE integration SET token_ciphertext=$2,scopes=$3::text[],profile_login=coalesce($4,profile_login),validated_at=now() WHERE workspace_id=$1 AND provider='twitch'",
+      [
+        workspace,
+        sealed.ciphertext,
+        details.scopes ?? [],
+        details.login ?? null,
+      ],
     );
     return true;
   });
@@ -297,7 +307,7 @@ export async function disconnectTwitch(session: string) {
     );
   });
 }
-export async function validateConnections() {
+export async function validateConnections(force = false) {
   config();
   const db = await database();
   let cursor = "",
@@ -306,14 +316,14 @@ export async function validateConnections() {
   for (;;) {
     const rows = await db.rows<Integration>(
       selectIntegration +
-        " AND workspace_id>$1 AND validated_at<=now()-interval '50 minutes' ORDER BY workspace_id LIMIT 20",
-      [cursor],
+        " AND workspace_id>$1 AND ($2::boolean OR validated_at<=now()-interval '50 minutes') ORDER BY workspace_id LIMIT 20",
+      [cursor, force],
     );
     if (!rows.length) break;
     for (const row of rows) {
       cursor = row.workspace;
       try {
-        await checkIntegration(row.workspace);
+        await checkIntegration(row.workspace, force);
         checked++;
       } catch {
         failed++;

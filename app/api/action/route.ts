@@ -1,13 +1,18 @@
-import { browserLanguage } from "@/lib/i18n/locale";
+import { requestLanguage } from "@/lib/i18n/request";
+import { authEvent } from "@/lib/auth/events";
+import { deliver, mailReady } from "@/lib/auth/mail";
+import { returnPath } from "@/lib/auth/return";
+import { database } from "@/lib/server/database";
+import { identity } from "@/lib/server/model";
 import { message } from "@/lib/i18n/messages";
 import { readBody } from "@/lib/server/request-body";
 import { sameOrigin } from "@/lib/server/origin";
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { mutate, ServiceError } from "@/lib/server/service";
 export const runtime = "nodejs";
 export async function POST(req: NextRequest) {
-  const language = browserLanguage(req.headers.get("accept-language"));
+  const language = await requestLanguage();
   function json(
     body: { error?: string; ok?: boolean; id?: unknown; code?: unknown },
     status = 200,
@@ -30,6 +35,9 @@ export async function POST(req: NextRequest) {
     const client = process.env.VERCEL
       ? req.headers.get("x-vercel-forwarded-for") || "vercel"
       : "local";
+    const isAuth = input.action === "register" || input.action === "login";
+    const context =
+      returnPath(typeof input.next === "string" ? input.next : null) || "";
     const result = await mutate(
       input.action,
       input.payload,
@@ -39,7 +47,32 @@ export async function POST(req: NextRequest) {
       req.cookies.get("bs_acq_choice")?.value === "yes"
         ? req.cookies.get("bs_acq")?.value
         : undefined,
-    );
+    ).catch(async (e) => {
+      if (isAuth && e instanceof ServiceError && e.status !== 429)
+        await authEvent(
+          await database(),
+          "auth.failed",
+          "email",
+          null,
+          context,
+        );
+      throw e;
+    });
+    if (isAuth && result.token) {
+      const db = await database(),
+        user = await identity(db, result.token);
+      await authEvent(db, "auth.completed", "email", user?.id ?? null, context);
+      if (input.action === "register" && user?.email && mailReady()) {
+        const { id, email } = user;
+        after(async () => {
+          try {
+            await deliver(id, email!, "verify", language);
+          } catch {
+            console.error("Verification delivery failed");
+          }
+        });
+      }
+    }
     const response = json({ ok: true, id: result.id, code: result.code });
     if (result.token || result.clearSession)
       response.cookies.set("bs_session", result.token || "", {

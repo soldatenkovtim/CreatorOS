@@ -8,6 +8,7 @@ export interface User {
   role: Role;
 }
 export interface Workspace {
+  layout?: import("./studio/types").PageLayout | null;
   id: string;
   slug: string;
   name: string;

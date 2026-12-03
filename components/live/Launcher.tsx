@@ -248,6 +248,7 @@ export function Launcher({ demo }: { demo: boolean }) {
                 </Select>
               </label>
             </div>
+            <details><summary>Дополнительные настройки</summary>
             <label>
               Backstage Protect
               <Select
@@ -261,10 +262,6 @@ export function Launcher({ demo }: { demo: boolean }) {
                 <option value="off">Выключен</option>
               </Select>
             </label>
-            <details>
-              <summary>
-                Дополнительные настройки
-              </summary>
               <label>
                 Название <small>необязательно</small>
                 <input
