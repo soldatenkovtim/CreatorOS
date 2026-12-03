@@ -701,3 +701,5 @@ body:has(.ls-overlay) {
     width: 35%;
   }
 }
+.ls-control .ls-mast h1{font-size:clamp(28px,3vw,48px)}
+.ls-sider>details>summary{cursor:pointer;padding:8px 0}

@@ -1,4 +1,5 @@
 "use client";
+import { ShareActivity } from "@/components/ShareActivity";
 import {
   useCallback,
   useEffect,
@@ -566,6 +567,7 @@ function ViewerPage({
         <h1>{s.title}</h1>
         {s.config.purpose && s.kind === "queue" && <p>{s.config.purpose}</p>}
         <StateLine s={s} now={now} />
+        <ShareActivity path={"/a/" + s.id} title={s.title} className="act-btn" />
       </div>
       <section className="act-public-body">
         {outcome && (

@@ -1,0 +1,206 @@
+.os-viewport {
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+}
+.os-scene {
+  height: 100%;
+  width: 100%;
+  padding: var(--os-pad);
+  display: flex;
+  align-items: flex-start;
+  color: #fcf4ff;
+  overflow: hidden;
+}
+.os-scene[data-position="center"] {
+  align-items: center;
+  justify-content: center;
+}
+.os-scene[data-position="bottom"] {
+  align-items: flex-end;
+}
+.os-graphic {
+  flex: 0 1 66%;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  background: color-mix(in srgb, #17141a var(--os-opacity), transparent);
+  border-inline-start: 0.5cqw solid var(--os-accent);
+  padding: 1.75cqw 2.4cqw;
+  font:
+    500 calc(2cqw * var(--os-size))/1.18 Arial,
+    sans-serif;
+  animation: os-enter var(--os-motion) ease-out;
+}
+.os-graphic[data-font="serif"] {
+  font-family: Georgia, serif;
+}
+.os-graphic[data-font="mono"] {
+  font-family: ui-monospace, monospace;
+}
+.os-graphic h2 {
+  color: inherit;
+  font: inherit;
+  font-weight: 720;
+  font-size: 1.55em;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  margin: 0.27em 0 0.45em;
+}
+.os-graphic header,
+.os-graphic footer,
+.os-bars > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+.os-graphic header {
+  font-size: 0.77em;
+}
+.os-graphic header span {
+  flex: 1;
+}
+.os-graphic header img {
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+}
+.os-graphic header b {
+  color: var(--os-accent);
+}
+.os-graphic footer {
+  margin: 0.65em 0 0;
+  font-size: 0.81em;
+}
+.os-graphic time {
+  font-variant-numeric: tabular-nums;
+}
+.os-bars > div {
+  position: relative;
+  padding: 0.45em 0 0.55em;
+}
+.os-bars i {
+  position: absolute;
+  height: 0.16em;
+  bottom: 0;
+  left: 0;
+  background: var(--os-accent);
+  transition: width var(--os-motion);
+}
+.os-graphic .live-wheel {
+  width: 30%;
+  margin: 0.2em auto;
+}
+.os-graphic .live-wheel svg {
+  width: 100%;
+  display: block;
+}
+.os-strip {
+  display: flex;
+  gap: 0.38em;
+  overflow: hidden;
+}
+.os-strip span {
+  padding: 0.35em;
+  white-space: nowrap;
+  border-bottom: 1px solid currentColor;
+}
+.os-strip [data-winner="true"] {
+  color: var(--os-accent);
+}
+.os-strip[data-running="true"] span {
+  animation: os-strip 1.35s ease-in-out infinite alternate;
+}
+.os-names {
+  padding-left: 1em;
+}
+.os-winners {
+  margin-top: 0.4em;
+  display: grid;
+  gap: 0.15em;
+}
+.os-winners small {
+  color: var(--os-accent);
+}
+.os-graphic[data-theme="minimal"] {
+  border: 0;
+  background: transparent;
+  text-shadow: 0 1px 5px #000;
+}
+.os-graphic[data-theme="minimal"] header b {
+  display: none;
+}
+.os-graphic[data-theme="broadcast"] {
+  border: 0;
+  border-bottom: 0.65cqw solid var(--os-accent);
+  flex-basis: 82%;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 0.4em 1em;
+}
+.os-graphic[data-theme="broadcast"] > header,
+.os-graphic[data-theme="broadcast"] > footer {
+  grid-column: 1/-1;
+}
+.os-graphic[data-theme="arcade"] {
+  border: 0.45cqw solid var(--os-accent);
+  box-shadow: 0.8cqw 0.8cqw 0 #0009;
+  letter-spacing: 0.025em;
+}
+.os-graphic[data-theme="arcade"] h2 {
+  text-transform: uppercase;
+}
+.os-graphic[data-theme="editorial"] {
+  border: 0;
+  border-block-start: 1px solid currentColor;
+  font-family: Georgia, serif;
+}
+.os-graphic[data-theme="editorial"] h2 {
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2em;
+}
+.os-idle {
+  margin: auto;
+  color: #fcf4ff;
+  background: #1a171d;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+html:has(.os-live),
+body:has(.os-live) {
+  background: transparent !important;
+  margin: 0;
+  overflow: hidden;
+}
+.os-live {
+  width: 100vw;
+  height: 100dvh;
+  background: transparent;
+}
+@keyframes os-enter {
+  from {
+    opacity: 0;
+    translate: 0 0.4em;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes os-strip {
+  to {
+    transform: translateX(-1em);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .os-graphic,
+  .os-strip[data-running="true"] span {
+    animation: none;
+  }
+  .os-bars i {
+    transition: none;
+  }
+}

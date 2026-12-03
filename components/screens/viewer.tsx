@@ -1,8 +1,10 @@
+import { Channel } from "../studio/Channel";
+import { defaultLayout } from "@/lib/studio/types";
 import { systemLabel } from "@/components/system-copy";
 import { Feed } from "@/components/activities/Catalog";
 import { Select } from "@/components/Select";
 import Link from "next/link";
-import { ArrowUpRight, ChevronRight, ExternalLink, Search } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Search } from "lucide-react";
 import type { ReactNode } from "react";
 import { Mark } from "@/components/Mark";
 import { RewardArt } from "@/components/RewardArt";
@@ -14,12 +16,6 @@ import "./viewer.css";
 const shortDate = new Intl.DateTimeFormat("ru-RU", {
   day: "numeric",
   month: "short",
-  timeZone: "Europe/Moscow",
-});
-const fullDate = new Intl.DateTimeFormat("ru-RU", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
   timeZone: "Europe/Moscow",
 });
 const short = (s: string) => shortDate.format(new Date(s));
@@ -103,8 +99,14 @@ function CommunityList({ items }: { items: Workspace[] }) {
   return (
     <div className="vh-communities">
       {items.map((w) => (
-        <Link href={"/c/" + w.slug} key={w.id} className="vh-community">
-          <div className="vh-community-back" style={imageStyle(w.cover)} />
+        <Link
+          href={"/c/" + w.slug}
+          key={w.id}
+          className={"vh-community" + (w.cover ? "" : " no-cover")}
+        >
+          {w.cover && (
+            <div className="vh-community-back" style={imageStyle(w.cover)} />
+          )}
           <div className="vh-community-id">
             <Avatar name={w.name} src={w.avatar} />
             <span>@{w.slug}</span>
@@ -140,48 +142,6 @@ function DrawRow({ r }: { r: Reward }) {
     </Link>
   );
 }
-function Feature({ reward: r }: { reward: Reward }) {
-  return (
-    <article className="vh-feature">
-      <div className="vh-poster">
-        <div className="vh-feature-art">
-          <RewardArt reward={r} variant="wide" />
-        </div>
-        <Link className="vh-poster-owner" href={"/c/" + r.slug}>
-          <Mark name="community" size={19} />
-          {r.community}
-        </Link>
-        <div className="vh-poster-caption">
-          <span className="vh-kicker">{systemLabel(r.kind)}</span>
-          <h2>{r.title}</h2>
-          <Link className="vh-cta" href={drawPath(r)}>
-            Открыть розыгрыш
-            <ArrowUpRight size={16} />
-          </Link>
-        </div>
-      </div>
-      <div className="vh-stub">
-        <span className="vh-stub-kind">
-          <Mark name="rewards" size={22} />
-          Розыгрыш
-        </span>
-        <dl>
-          <div>
-            <dt>Победителей</dt>
-            <dd>{r.winners}</dd>
-          </div>
-          <div>
-            <dt>Заявки до</dt>
-            <dd>{short(r.ends)}</dd>
-          </div>
-        </dl>
-        <span className="vh-stub-status">
-          {r.joined ? "Вы участвуете" : "Приём открыт"}
-        </span>
-      </div>
-    </article>
-  );
-}
 function PersonalShelf({
   items,
   recentEntry,
@@ -213,7 +173,7 @@ function PersonalShelf({
     </aside>
   );
 }
-function PublicDraw({
+export function PublicDraw({
   r,
   signed,
   login,
@@ -296,58 +256,44 @@ export function Public({ data, demo }: Props) {
   const signed = Boolean(data.user && !demo);
   return (
     <div className="vh-public">
-      <header className="vh-channel">
-        <div className="vh-channel-cover" style={imageStyle(w.cover)} />
-        <div className="vh-channel-copy">
-          <div className="vh-channel-id">
-            <Avatar name={w.name} src={w.avatar} />
-            <span>@{w.slug}</span>
-          </div>
-          <h1>{w.name}</h1>
-          {w.description && <p>{w.description}</p>}
-        </div>
-      </header>
-      <div className="vh-channel-bar">
-        <span>
-          <Mark name="community" size={20} />
-          Сообщество Backstage
-        </span>
-        <div>
-          {safeUrl(w.url) && (
-            <a
-              className="vh-textlink"
-              href={safeUrl(w.url)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Канал автора
-              <ExternalLink size={15} />
-            </a>
-          )}
-          {signed ? (
-            <ActionForm
-              action="follow"
-              values={{ id: w.id, following: !w.following }}
-              secondary={w.following}
-              label={w.following ? "Отписаться" : "Подписаться"}
-            />
-          ) : (
-            <ButtonLink href={login}>Войти и подписаться</ButtonLink>
-          )}
-        </div>
-      </div>
-      <Section title="Розыгрыши сообщества">
-        {items.length ? (
-          items.map((r) => (
-            <PublicDraw key={r.id} r={r} login={login} signed={signed} />
-          ))
-        ) : (
-          <EmptyState
-            title="Пока нет опубликованных розыгрышей"
-            desc="Здесь появятся новые активности сообщества."
-          />
-        )}
-      </Section>
+      <Channel
+        page={{
+          ...w,
+          ...(w.layout ?? defaultLayout),
+          url: safeUrl(w.url) || "",
+          avatar: safeUrl(w.avatar) || "",
+          cover: safeUrl(w.cover) || "",
+        }}
+        slug={w.slug}
+        actions={
+          <>
+            {signed ? (
+              <ActionForm
+                action="follow"
+                values={{ id: w.id, following: !w.following }}
+                secondary={w.following}
+                label={w.following ? "Отписаться" : "Подписаться"}
+              />
+            ) : (
+              <ButtonLink href={login}>Войти и подписаться</ButtonLink>
+            )}
+          </>
+        }
+        activities={
+          <>
+            {items.length ? (
+              items.map((r) => (
+                <PublicDraw key={r.id} r={r} login={login} signed={signed} />
+              ))
+            ) : (
+              <EmptyState
+                title="Пока нет опубликованных розыгрышей"
+                desc="Здесь появятся новые активности сообщества."
+              />
+            )}
+          </>
+        }
+      />
     </div>
   );
 }
@@ -441,7 +387,9 @@ export function Viewer({
               </option>
             ))}
             {[...new Set(feed.map((r) => r.kind))].map((k) => (
-              <option key={k} value={k}>{systemLabel(k)}</option>
+              <option key={k} value={k}>
+                {systemLabel(k)}
+              </option>
             ))}
           </Select>
           <button className="bs-btn bs-btn-alt">Найти</button>
@@ -488,7 +436,7 @@ export function Viewer({
       </div>
     );
   }
-  if (!user && !demo)
+  if (!user && !demo && section !== "home")
     return (
       <div className="vh">
         <Heading title="Кабинет зрителя" />
@@ -571,9 +519,6 @@ export function Viewer({
           </div>
         ) : (
           <div className="vh-wallet-empty">
-            <div className="vh-empty-emblem">
-              <Mark name="inventory" size={64} />
-            </div>
             <EmptyState
               title="Пока нет наград"
               desc="Когда вы выиграете в розыгрыше, награда появится здесь."
@@ -760,70 +705,111 @@ export function Viewer({
         </div>
       </div>
     );
-  const personal = feed.filter((r) =>
-    following.some((w) => w.id === r.workspaceId),
+  const available = activityFeed.filter((i) => i.status === "open" && !i.mine);
+  const feature = available.find((i) => i.followed) ?? available[0];
+  const host = feature && communities.find((w) => w.slug === feature.slug);
+  const featureReward = feature && feed.find((r) => r.id === feature.id);
+  const upcoming = activityFeed.filter(
+    (i) => i.status === "scheduled" && !i.followed && !i.mine,
   );
-  const active = personal.filter((r) => status(r) === "Идёт приём");
-  const followingLive = activityFeed.some(
-    (i) => i.followed && i.status === "open",
-  );
-  const feature =
-    active[0] ||
-    (!followingLive ? feed.find((r) => status(r) === "Идёт приём") : undefined);
-  const upcoming = feed
-    .filter((r) => status(r) === "Предстоит")
-    .sort((a, b) => a.starts.localeCompare(b.starts))
-    .slice(0, 3);
-  const rest = active.filter((r) => r.id !== feature?.id);
-  const featureFeed = activityFeed.filter(
-    (i) => i.kind !== "campaign" || i.id !== feature?.id,
-  );
-  const recentEntry = history.find((e) => e.action === "join");
+  const people = following.length ? following : communities;
+  const href =
+    feature &&
+    (feature.kind === "campaign"
+      ? "/c/" + feature.slug + "#reward-" + feature.id
+      : ["poll", "queue"].includes(feature.kind)
+        ? "/a/" + feature.id
+        : "/r/" + feature.id);
   return (
-    <div className="vh">
-      <Heading title="Моя афиша">
-        <span className="vh-heading-meta">{fullDate.format(new Date())}</span>
+    <div className="vh viewer-program">
+      <Heading title="Афиша">
+        <TextLink href="/viewer/discover">Открыть каталог</TextLink>
       </Heading>
-      {feature && <Feature reward={feature} />}
-      <div className="vh-feed-layout">
-        <div>
-          <Feed items={featureFeed} section="home" />
-          {!activityFeed.length && rest.length > 0 && (
-            <Section
-              title="От ваших сообществ"
-              aside={<TextLink href="/viewer/following">Подписки</TextLink>}
+      {feature && href && (
+        <article className="vp-feature">
+          <div className="vp-art">
+            {host?.cover ? (
+              <img src={safeUrl(host.cover)} alt="" />
+            ) : (
+              <RewardArt reward={feature} variant="wide" />
+            )}
+          </div>
+          <div className="vp-feature-copy">
+            <Link className="vp-byline" href={"/c/" + feature.slug}>
+              {feature.community} ↗
+            </Link>
+            <h2>{feature.title}</h2>
+            {featureReward && (
+              <p className="vp-deadline">
+                <span>Приём заявок, МСК</span> · {date(featureReward.ends)}
+              </p>
+            )}
+            <Link className="bs-btn" href={href}>
+              {feature.kind === "poll"
+                ? "Голосовать"
+                : feature.kind === "queue"
+                  ? "Открыть очередь"
+                  : "Открыть розыгрыш"}{" "}
+              <ArrowUpRight size={17} />
+            </Link>
+          </div>
+        </article>
+      )}
+      {people.length > 0 && (
+        <nav className="vp-people" aria-label="Сообщества">
+          {people.slice(0, 10).map((w) => (
+            <Link key={w.id} href={"/c/" + w.slug}>
+              <Avatar name={w.name} src={w.avatar} />
+              <span>{w.name}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
+      {!feature && !activityFeed.length && (
+        <EmptyState
+          title="Сейчас нет открытых активностей"
+          desc="Здесь появятся голосования, очереди и розыгрыши сообществ."
+        >
+          {!user && (
+            <TextLink href="/auth/login?next=/viewer/home">
+              Войти в аккаунт
+            </TextLink>
+          )}
+        </EmptyState>
+      )}
+      <Feed
+        items={activityFeed.filter((i) => i.id !== feature?.id)}
+        section="home"
+      />
+      {upcoming.length > 0 && (
+        <Section title="Скоро начнутся">
+          {upcoming.map((i) => (
+            <Link
+              className="vp-coming"
+              key={i.id}
+              href={
+                i.kind === "campaign"
+                  ? "/c/" + i.slug + "#reward-" + i.id
+                  : ["poll", "queue"].includes(i.kind)
+                    ? "/a/" + i.id
+                    : "/r/" + i.id
+              }
             >
-              {rest.map((r) => (
-                <DrawRow r={r} key={r.id} />
-              ))}
-            </Section>
-          )}
-          {!personal.length && !followingLive && (
-            <EmptyState title="В подписках пока нет розыгрышей">
-              <TextLink href="/viewer/discover">Найти авторов</TextLink>
-            </EmptyState>
-          )}
-          {!activityFeed.length && upcoming.length > 0 && (
-            <Section title="Скоро начнутся">
-              {upcoming.map((r) => (
-                <DrawRow r={r} key={r.id} />
-              ))}
-            </Section>
-          )}
-          {following.length > 0 && (
-            <Section title="Мои сообщества">
-              <CommunityList items={following} />
-            </Section>
-          )}
-        </div>
+              <strong>{i.title}</strong>
+              <span>{i.community}</span>
+              {i.starts && (
+                <time dateTime={i.starts}>{date(i.starts)} МСК</time>
+              )}
+            </Link>
+          ))}
+        </Section>
+      )}
+      {inventory.length > 0 && (
         <PersonalShelf
           items={inventory}
-          recentEntry={
-            recentEntry &&
-            recentEntry.detail + " · " + date(recentEntry.created) + " МСК"
-          }
+          recentEntry={history.find((e) => e.action === "join")?.detail}
         />
-      </div>
+      )}
     </div>
   );
 }

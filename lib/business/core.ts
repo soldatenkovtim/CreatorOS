@@ -113,7 +113,11 @@ export async function metrics(db: Connection) {
 }
 export async function exportAccount(db: Connection, id: string) {
   const [profile] = await db.rows(
-    "SELECT id,name,email,avatar,private_profile,created FROM account WHERE id=$1",
+    "SELECT id,name,email,email_verified_at,avatar,private_profile,created FROM account WHERE id=$1",
+    [id],
+  );
+  const identities = await db.rows(
+    "SELECT twitch_id,display_name,login,avatar FROM twitch_identity WHERE account_id=$1",
     [id],
   );
   const participation = await db.rows(
@@ -170,6 +174,7 @@ export async function exportAccount(db: Connection, id: string) {
   );
   return {
     version: 1,
+    identities,
     profile,
     acquisition,
     campaign: await db.rows(
@@ -190,7 +195,7 @@ export async function exportAccount(db: Connection, id: string) {
     memberships,
   };
 }
-export async function advancedReport(
+export async function requireAdvancedReports(
   db: Connection,
   user: string,
   workspace: string,
@@ -210,6 +215,13 @@ export async function advancedReport(
     [workspace],
   );
   check(flag, "Функция временно недоступна", 403);
+}
+export async function advancedReport(
+  db: Connection,
+  user: string,
+  workspace: string,
+) {
+  await requireAdvancedReports(db, user, workspace);
   return db.rows<{ kind: string; n: number }>(
     "SELECT kind,count(*)::int AS n FROM business_confirmed WHERE workspace_id=$1 GROUP BY kind ORDER BY kind",
     [workspace],

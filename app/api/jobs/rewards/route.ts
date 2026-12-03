@@ -1,3 +1,5 @@
+import {flushMail} from "@/lib/auth/mail";
+import {flushPush} from "@/lib/notifications/push";
 import { renewSandbox } from "@/lib/business/billing";
 import { database } from "@/lib/server/database";
 import { advanceActivities } from "@/lib/activities/engine";
@@ -28,6 +30,8 @@ export async function GET(req: NextRequest) {
     await settleDue();
     await advanceLiveSessions();
     await advanceActivities();
+    await flushPush();
+    await flushMail();
     const chat = await sweepWinnerAnnouncements();
     await db.transaction(async (tx) => {
       await renewSandbox(tx);

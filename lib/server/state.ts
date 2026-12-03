@@ -21,7 +21,7 @@ export async function readState(
   const me = user?.id ?? null,
     ws = user?.workspaceId ?? null;
   const communities = await db.rows<Workspace>(
-    `SELECT id,slug,name,description,avatar,cover,url,EXISTS(SELECT 1 FROM following f WHERE f.workspace_id=w.id AND f.account_id=$1) AS following FROM workspace w ORDER BY name,id`,
+    `SELECT id,slug,name,description,avatar,cover,url,page_layout AS layout,EXISTS(SELECT 1 FROM following f WHERE f.workspace_id=w.id AND f.account_id=$1) AS following FROM workspace w ORDER BY name,id`,
     [me],
   );
   const rewards = await db.rows<Reward>(

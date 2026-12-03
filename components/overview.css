@@ -715,3 +715,117 @@
     transition: none !important;
   }
 }
+.op-shift .op-mast {
+  border-bottom: 1px solid var(--op-rule);
+  padding-bottom: 22px;
+}
+.op-shift .op-main > section {
+  margin-bottom: 34px;
+}
+.op-shift .op-heading {
+  margin-bottom: 12px;
+}
+.shift-live .op-heading > span {
+  font: 13px var(--op-type);
+  color: var(--op-quiet);
+}
+.shift-run {
+  display: grid;
+  grid-template-columns: minmax(70px, 0.4fr) minmax(0, 1.4fr) auto 16px;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 0;
+  border-top: 1px solid var(--op-rule);
+}
+.shift-run span,
+.shift-task small,
+.shift-channel small,
+.shift-run small {
+  color: var(--op-quiet);
+  font-size: 12px;
+}
+.shift-run strong,
+.shift-task strong {
+  overflow-wrap: anywhere;
+}
+.shift-launch,
+.shift-channel a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.shift-launch {
+  background: #d6b6ff;
+  color: #201329;
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin-top: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.shift-task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--op-rule);
+  padding: 11px 0;
+}
+.shift-task small,
+.shift-task strong {
+  display: block;
+}
+.shift-channel {
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+  margin-bottom: 32px;
+}
+.shift-channel h2 {
+  margin: 0.4em 0;
+  font-size: 20px;
+}
+.shift-channel a {
+  margin: 6px 12px 0 0;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 650px) {
+  .op-shift .op-mast {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .shift-run {
+    grid-template-columns: minmax(0, 1fr) auto 16px;
+    gap: 4px 8px;
+  }
+  .shift-run > span {
+    grid-column: 1/-1;
+  }
+  .op-shift .op-mast h1 {
+    overflow-wrap: anywhere;
+  }
+}
+.shift-end {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+}
+.shift-end time {
+  white-space: nowrap;
+}
+.op-shift .op-mast h1 {
+  font-size: clamp(30px, 3vw, 48px);
+}
+.shift-history {
+  margin-top: 24px;
+}
+.shift-history > summary {
+  cursor: pointer;
+  color: var(--muted);
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.shift-history .op-journal .op-heading {
+  display: none;
+}

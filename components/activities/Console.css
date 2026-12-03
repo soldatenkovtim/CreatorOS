@@ -440,3 +440,54 @@ a.lc-notice:hover {
     padding-inline: 13px;
   }
 }
+.live-console .lc-heading h1 {
+  font-size: clamp(30px, 3vw, 46px);
+}
+.live-console .lc-grid {
+  margin-top: 22px;
+}
+.lc-side .lc-launch {
+  margin: 0 0 24px;
+}
+.lc-side .lc-launchers {
+  display: flex;
+  flex-direction: column;
+  background: none;
+  border: 0;
+}
+.lc-side .lc-card-action {
+  width: 100%;
+  padding: 10px 0;
+  min-height: 40px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+.lc-side .lc-card-action:hover {
+  background: var(--surface2);
+}
+@container (max-width:650px) {
+  .live-console .lc-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .lc-grid .lc-side {
+    width: 100%;
+  }
+  .lc-side .lc-launchers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+}
+@container (max-width: 650px) {
+  .live-console .lc-grid > div:first-child,
+  .live-console .lc-grid .lc-side {
+    display: contents;
+  }
+  .live-console .lc-side .lc-launch {
+    order: -1;
+    margin: 0;
+  }
+}

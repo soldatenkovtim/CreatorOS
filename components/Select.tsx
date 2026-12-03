@@ -13,6 +13,7 @@ import { Check, ChevronDown } from "lucide-react";
 
 type Props = Pick<
   SelectHTMLAttributes<HTMLSelectElement>,
+  | "className"
   | "value"
   | "defaultValue"
   | "name"
@@ -153,10 +154,17 @@ export function Select(props: Props) {
             e.key.toLocaleLowerCase(),
           time: now,
         };
-        next = Array.from(field.options).findIndex((o) =>
-          o.label.toLocaleLowerCase().startsWith(search.current.text),
+        next = Array.from(field.options).findIndex(
+          (o) =>
+            !o.disabled &&
+            o.label.toLocaleLowerCase().startsWith(search.current.text),
         );
         if (next < 0) return;
+    }
+    if (field.options[next]?.disabled) {
+      const step = e.key === "ArrowUp" || e.key === "End" ? -1 : 1;
+      while (field.options[next]?.disabled) next += step;
+      if (!field.options[next]) return;
     }
     e.preventDefault();
     setOpen(true);
@@ -168,7 +176,7 @@ export function Select(props: Props) {
         ref={trigger}
         hidden={!ready}
         type="button"
-        className="bs-choice"
+        className={["bs-choice", props.className].filter(Boolean).join(" ")}
         disabled={props.disabled}
         role="combobox"
         aria-label={props["aria-label"]}
@@ -202,10 +210,12 @@ export function Select(props: Props) {
                 key={option.value}
                 id={listId + "-" + i}
                 role="option"
+                aria-disabled={option.disabled || undefined}
                 aria-selected={option.selected}
                 data-active={active === i}
                 onPointerMove={(e) => {
-                  if (e.pointerType === "mouse") setActive(i);
+                  if (e.pointerType === "mouse" && !option.disabled)
+                    setActive(i);
                 }}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={(e) => {

@@ -1,11 +1,11 @@
-import { systemLabel } from "@/components/system-copy";
+import { assessRecentEntries } from "@/lib/server/trust";
+import { attentionLabel, systemLabel } from "@/components/system-copy";
 import { LaunchButton } from "./live/Launcher";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight, Plus } from "lucide-react";
-import { RewardArt } from "@/components/RewardArt";
-import { Mark } from "./Mark";
+
 import type { AppState, EventItem, Reward } from "@/lib/contract";
-import { assessRecentEntries } from "@/lib/server/trust";
+
 import "./overview.css";
 
 const moscow = "Europe/Moscow";
@@ -61,86 +61,12 @@ function phase(r: Reward, now: number) {
   if (r.status !== "published" || Date.parse(r.ends) <= now) return "closed";
   return Date.parse(r.starts) > now ? "scheduled" : "active";
 }
-const phaseNames = {
-  draft: "Черновик",
-  closed: "Завершён",
-  active: "Идёт приём",
-  scheduled: "По плану",
-};
 function TimeLabel({ at }: { at: string }) {
   const d = new Date(at);
   return (
     <time dateTime={at}>
       {calendarDate.format(d)} <span>·</span> {clock.format(d)}
     </time>
-  );
-}
-function Focus({
-  reward,
-  now,
-  manage,
-}: {
-  reward?: Reward;
-  now: number;
-  manage: boolean;
-}) {
-  if (!reward) {
-    return (
-      <section className="op-empty-focus">
-        <Mark name="rewards" />
-        <div>
-          <h2>Очередь свободна</h2>
-          <p>
-            {manage
-              ? "Новый розыгрыш появится здесь после создания."
-              : "Активных и запланированных кампаний пока нет."}
-          </p>
-        </div>
-      </section>
-    );
-  }
-  const state = phase(reward, now),
-    upcoming = state === "scheduled",
-    draft = state === "draft";
-  return (
-    <article className="op-pass">
-      <div className="op-pass-face">
-        <div className="op-pass-copy">
-          <div className="op-pass-label">
-            <span className={"op-beacon " + state} />
-            {draft
-              ? "Ожидает публикации"
-              : upcoming
-                ? "Ближайший старт"
-                : "Ближайшее завершение"}
-          </div>
-          <h2>{reward.title}</h2>
-          <p>{systemLabel(reward.kind)}</p>
-          <Link href={detail(reward.id)} className="op-manage">
-            {manage ? "Управлять" : "Открыть"} <ArrowUpRight size={14} />
-          </Link>
-        </div>
-        <div className="op-pass-image">
-          <RewardArt reward={reward} variant="wide" />
-        </div>
-      </div>
-      <dl className="op-pass-foot">
-        <div>
-          <dt>{upcoming ? "Старт · МСК" : "Финиш · МСК"}</dt>
-          <dd>
-            <TimeLabel at={upcoming ? reward.starts : reward.ends} />
-          </dd>
-        </div>
-        <div>
-          <dt>Заявки</dt>
-          <dd>{reward.participants}</dd>
-        </div>
-        <div>
-          <dt>Награды</dt>
-          <dd>{reward.winners}</dd>
-        </div>
-      </dl>
-    </article>
   );
 }
 function Journal({ events, now }: { events: EventItem[]; now: number }) {
@@ -205,193 +131,165 @@ function Journal({ events, now }: { events: EventItem[]; now: number }) {
 export default function Overview({
   data,
   demo,
-  connected,
-  activeLive,
+  operations,
 }: {
   data: AppState;
   demo: boolean;
-  connected: boolean;
-  activeLive?: import("@/lib/live/types").LiveSummary;
+  operations: import("@/lib/activities/types").ConsoleData | null;
 }) {
   const now = Date.now(),
-    manage =
-      demo || data.user?.role === "creator" || data.user?.role === "manager";
-  const rewards = data.rewards.filter(
-    (r) => r.workspaceId === data.workspace?.id,
-  );
-  const schedule = rewards
-    .filter((r) => ["active", "scheduled"].includes(phase(r, now)))
-    .map((r) => ({
-      reward: r,
-      start: phase(r, now) === "scheduled",
-      at: phase(r, now) === "scheduled" ? r.starts : r.ends,
-    }))
-    .sort((a, b) => a.at.localeCompare(b.at));
+    w = data.workspace!;
+  const rewards = data.rewards.filter((r) => r.workspaceId === w.id);
+  const scheduled = rewards.filter((r) => phase(r, now) === "scheduled");
+  const active = rewards.filter((r) => phase(r, now) === "active");
   const drafts = rewards.filter((r) => r.status === "draft");
-  const featured = schedule[0]?.reward ?? drafts[0];
-  const pending = rewards.reduce(
-    (total, r) => total + r.awarded - r.claimed,
-    0,
-  );
-  const issued = rewards.reduce((total, r) => total + r.awarded, 0);
+  const pending = rewards.reduce((n, r) => n + r.awarded - r.claimed, 0);
+  const manage = demo || ["creator", "manager"].includes(data.user?.role || "");
   const flagged = data.audience.filter(
     (m) =>
       !m.blocked && assessRecentEntries(m.recentEntries).status === "review",
   ).length;
-  const queue = [
-    ...schedule.map((row) => row.reward),
-    ...drafts,
-    ...rewards.filter((r) => phase(r, now) === "closed"),
-  ].slice(0, 4);
+  const tasks = [
+    ...(flagged
+      ? [
+          {
+            href: "/creator/protect?status=signal",
+            label: "Проверка заявок",
+            note: String(flagged),
+          },
+        ]
+      : []),
+    ...(operations?.attention ?? []).map((t) => ({
+      ...t,
+      label: attentionLabel(t.label),
+      note: "Live Console",
+    })),
+    ...drafts.map((r) => ({
+      href: detail(r.id),
+      label: r.title,
+      note: "Ожидает публикации",
+    })),
+    ...(pending
+      ? [
+          {
+            href: "/creator/rewards?status=ended",
+            label: "Выдача наград",
+            note: String(pending),
+          },
+        ]
+      : []),
+  ];
+  const onAir = [
+    ...(operations?.items ?? [])
+      .filter((i) => ["open", "paused", "closed"].includes(i.status))
+      .map((i) => ({
+        href: "/creator/activities/" + i.id,
+        title: i.title,
+        kind: i.kind === "poll" ? "Голосование" : "Очередь",
+        count: i.count,
+        ends: i.ends,
+      })),
+    ...(operations?.legacy ?? []).map((i) => ({
+      href: "/creator/live/" + i.id,
+      title: i.title,
+      kind: "Розыгрыш",
+      count: i.count,
+      ends: i.ends,
+    })),
+    ...active.map((r) => ({
+      href: detail(r.id),
+      title: r.title,
+      kind: systemLabel(r.kind),
+      count: r.participants,
+      ends: r.ends,
+    })),
+  ];
   return (
-    <div className="op-desk">
+    <div className="op-desk op-shift">
       <header className="op-mast">
         <div>
-          <p className="op-dateline">
-            <span>{data.workspace?.name}</span>
-            <b>/</b>
-            <time dateTime={new Date(now).toISOString()}>
-              {fullDate.format(now)}
-            </time>
-          </p>
-          <h1>Пульт автора</h1>
+          <p className="op-dateline">{fullDate.format(now)}</p>
+          <h1>{w.name}</h1>
         </div>
-        {manage && (
-          <LaunchButton className="op-new">
-            <Plus size={16} />
-            Запустить розыгрыш
-          </LaunchButton>
-        )}
+        <Link className="op-manage" href="/creator/live">
+          Live Console <ArrowUpRight size={16} />
+        </Link>
       </header>
       <div className="op-body">
         <div className="op-main">
-          {activeLive && (
+          <section className="shift-live">
             <div className="op-heading">
-              <h2>{activeLive.title}</h2>
-              <Link href={"/creator/live/" + activeLive.id}>
-                К текущему розыгрышу <ChevronRight size={14} />
-              </Link>
+              <h2>Текущие активности</h2>
+              <span>{onAir.length}</span>
             </div>
-          )}
-          <Focus reward={featured} now={now} manage={manage} />
-          <section className="op-queue">
-            <div className="op-heading">
-              <h2>
-                Розыгрыши <sup>{rewards.length}</sup>
-              </h2>
-              <Link href="/creator/rewards">
-                Все розыгрыши <ChevronRight size={14} />
-              </Link>
-            </div>
-            {queue.length ? (
-              <div className="op-queue-table">
-                <div className="op-columns" aria-hidden="true">
-                  <span>Кампания</span>
-                  <span>Заявки</span>
-                  <span>Статус</span>
+            {onAir.map((i) => (
+              <Link className="shift-run" href={i.href} key={i.href}>
+                <span>{i.kind}</span>
+                <div>
+                  <strong>{i.title}</strong>
+                  {i.ends && (
+                    <small className="shift-end">
+                      Финиш · МСК <TimeLabel at={i.ends} />
+                    </small>
+                  )}
                 </div>
-                {queue.map((r) => (
-                  <Link className="op-draw" key={r.id} href={detail(r.id)}>
-                    <div className="op-draw-name">
-                      <span className="op-thumb">
-                        <RewardArt reward={r} />
-                      </span>
-                      <div>
-                        <strong>{r.title}</strong>
-                        <small>{systemLabel(r.kind)}</small>
-                      </div>
-                    </div>
-                    <span
-                      className="op-draw-count"
-                      aria-label={"Заявок: " + r.participants}
-                    >
-                      {r.participants}
-                    </span>
-                    <span className={"op-state " + phase(r, now)}>
-                      <i />
-                      {phaseNames[phase(r, now)]}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <p className="op-empty">Пока нет созданных розыгрышей.</p>
+                <small>Участники · {i.count}</small>
+                <ChevronRight size={16} />
+              </Link>
+            ))}
+            {!onAir.length && (
+              <p className="op-empty">
+                Активности появятся здесь после запуска.
+              </p>
+            )}
+            {manage && (
+              <LaunchButton className="shift-launch">
+                <Plus size={16} />
+                Запустить розыгрыш
+              </LaunchButton>
             )}
           </section>
-          <section className="op-agenda">
+          {scheduled.length > 0 && (
+            <section>
+              <div className="op-heading">
+                <h2>Расписание</h2>
+                <span>МСК</span>
+              </div>
+              {scheduled.map((r) => (
+                <Link className="op-agenda-row" href={detail(r.id)} key={r.id}>
+                  <TimeLabel at={r.starts} />
+                  <span>Старт</span>
+                  <strong>{r.title}</strong>
+                </Link>
+              ))}
+            </section>
+          )}
+        </div>
+        <aside className="op-side">
+          <section className="shift-tasks">
             <div className="op-heading">
-              <h2>Расписание</h2>
-              <span className="op-timezone">МСК</span>
+              <h2>Требуют внимания</h2>
             </div>
-            {schedule.length ? (
-              schedule.slice(0, 3).map(({ reward, start, at }) => (
-                <Link
-                  className="op-agenda-row"
-                  key={reward.id}
-                  href={detail(reward.id)}
-                >
-                  <TimeLabel at={at} />
-                  <span>{start ? "Старт" : "Финиш"}</span>
-                  <strong>{reward.title}</strong>
+            {tasks.length ? (
+              tasks.map((t, i) => (
+                <Link className="shift-task" key={t.href + i} href={t.href}>
+                  <div>
+                    <small>{t.note}</small>
+                    <strong>{t.label}</strong>
+                  </div>
+                  <ChevronRight size={16} />
                 </Link>
               ))
             ) : (
-              <p className="op-empty">Предстоящих стартов и завершений нет.</p>
+              <p className="op-empty">Действий пока не требуется.</p>
             )}
           </section>
-        </div>
-        <aside className="op-side">
-          <section className="op-watch">
-            <div className="op-heading">
-              <h2>На контроле</h2>
-            </div>
-            {flagged > 0 && (
-              <Link className="op-check" href="/creator/protect?status=signal">
-                <Mark name="protect" />
-                <span>
-                  <strong>Проверка заявок</strong>
-                  <small>Требуют проверки: {flagged}</small>
-                </span>
-                <ChevronRight size={14} />
-              </Link>
-            )}
-            {drafts.length > 0 && manage && (
-              <Link className="op-check" href="/creator/rewards?status=draft">
-                <Mark name="rewards" />
-                <span>
-                  <strong>Черновики</strong>
-                  <small>Ожидают публикации: {drafts.length}</small>
-                </span>
-                <ChevronRight size={14} />
-              </Link>
-            )}
-            <Link className="op-check" href="/creator/rewards?status=ended">
-              <Mark name="inventory" />
-              <span>
-                <strong>Выдача наград</strong>
-                <small>
-                  {pending
-                    ? `Ожидают получения: ${pending}`
-                    : issued
-                      ? "Все выданные награды открыты"
-                      : "Выданных наград пока нет"}
-                </small>
-              </span>
-              <ChevronRight size={14} />
-            </Link>
-            <Link className="op-check" href="/creator/integrations">
-              <Mark name="integrations" />
-              <span>
-                <strong>Канал Twitch</strong>
-                <small>
-                  <i className={connected ? "ok" : "off"} />
-                  {connected ? "Подключён" : "Не подключён"}
-                </small>
-              </span>
-              <ChevronRight size={14} />
-            </Link>
-          </section>
-          <Journal events={data.events.slice(0, 5)} now={now} />
+          {data.events.length > 0 && (
+            <details className="shift-history">
+              <summary>Журнал событий</summary>
+              <Journal events={data.events.slice(0, 5)} now={now} />
+            </details>
+          )}
         </aside>
       </div>
     </div>

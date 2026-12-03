@@ -54,7 +54,7 @@ export function Empty({
 }) {
   return (
     <section className="bs-empty">
-      <Mark name="inventory" size={28} />
+
       <h3>{title}</h3>
       {desc && <p>{desc}</p>}
       {children}
@@ -145,6 +145,7 @@ export function status(reward: Reward) {
 }
 export function safeUrl(url: string) {
   try {
+    if (/^\/media\/studio\/[a-z0-9-]+\/(avatar|cover)$/.test(url)) return url;
     if (/^\/art\/[a-z0-9-]+\.jpg$/.test(url)) return url;
     const u = new URL(url);
     return u.protocol === "https:" ? u.href : undefined;

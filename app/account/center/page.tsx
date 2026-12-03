@@ -1,3 +1,4 @@
+import { authText } from "@/lib/auth/text";
 import { Select } from "@/components/Select";
 import { randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
@@ -111,6 +112,7 @@ export default async function Center() {
         <h1>{t("accountCenter")}</h1>
       </header>
       <nav>
+        <a href="/account/security">{authText(lang)("security")}</a>
         {[
           "setup",
           ...(owner ? ["billing"] : []),

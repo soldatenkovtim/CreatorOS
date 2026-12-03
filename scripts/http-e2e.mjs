@@ -68,7 +68,7 @@ async function register(role) {
 }
 async function html(path, cookie) {
   const res = await fetch(new URL(path, base), {
-    headers: cookie ? { cookie } : {},
+    headers: { "accept-language": "ru", ...(cookie ? { cookie } : {}) },
     redirect: "manual",
   });
   assert.equal(res.status, 200, path + " failed");

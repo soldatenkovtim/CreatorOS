@@ -497,3 +497,4 @@ body:has(.act-overlay) {
     transition: none;
   }
 }
+.act-console-header h1{font-size:clamp(26px,3vw,45px)}.act-public .act-public-bar{border-bottom:1px solid var(--line);padding-bottom:12px}

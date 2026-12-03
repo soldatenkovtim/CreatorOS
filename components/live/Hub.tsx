@@ -105,7 +105,7 @@ export function LiveHub({
     <article className="live-hub">
       <header className="rw-heading">
         <div>
-          <p>Студия автора</p>
+
           <h1>Розыгрыши</h1>
         </div>
         {manage && <LaunchButton>Быстрый запуск</LaunchButton>}
@@ -116,17 +116,17 @@ export function LiveHub({
           {manage && (
             <div className="live-starts">
               <LaunchButton source="public" className="live-launch">
-                <Mark name="discover" size={27} />
+
                 <strong>Открыть рулетку</strong>
                 <small>Участие по ссылке через Twitch</small>
               </LaunchButton>
               <LaunchButton source="chat" className="live-launch">
-                <Mark name="community" size={27} />
+
                 <strong>Розыгрыш в чате</strong>
                 <small>Набор по кодовому слову</small>
               </LaunchButton>
               <Link className="live-launch" href="/creator/rewards?new=1">
-                <Mark name="rewards" size={27} />
+
                 <strong>Запланировать</strong>
                 <small>Кампания с датами и наградами</small>
               </Link>

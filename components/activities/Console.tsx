@@ -661,7 +661,7 @@ function SessionRow({
     </div>
   );
 }
-export function LiveConsole({ initial }: { initial: ConsoleData }) {
+export function LiveConsole({ initial,launch }: { initial: ConsoleData;launch?:string }) {
   const [data, setData] = useState(initial),
     [maker, start] = useState<{ kind: Kind; preset?: Template } | null>(null),
     [busy, working] = useState(""),
@@ -669,6 +669,13 @@ export function LiveConsole({ initial }: { initial: ConsoleData }) {
     [now, clock] = useState(() => Date.now()),
     [notice, note] = useState<{ id: string; text: string } | null>(null),
     [syncError, stale] = useState(false);
+  useEffect(()=>{
+    if(!initial.canManage || !launch)return;
+    if(launch==="poll"||launch==="queue")start({kind:launch});
+    else if(launch==="roulette")window.dispatchEvent(new CustomEvent("backstage:launch",{detail:{source:"public"}}));
+    else return;
+    window.history.replaceState(window.history.state,"","/creator/live");
+  },[launch,initial.canManage]);
   const generation = useRef(0),
     mutation = useRef(false),
     retry = useRef({ operation: "", requestId: "" });
@@ -757,9 +764,7 @@ export function LiveConsole({ initial }: { initial: ConsoleData }) {
     <article className="live-console">
       <header className="lc-heading">
         <div>
-          <span className="lc-eyebrow">
-            {data.demo ? "Демо-пространство" : "Студия автора"}
-          </span>
+          {data.demo && <span className="lc-eyebrow">Демо-пространство</span>}
           <h1>Live Console</h1>
         </div>
         <Link href="/creator/integrations" className="lc-signal">
@@ -777,46 +782,6 @@ export function LiveConsole({ initial }: { initial: ConsoleData }) {
             Длительность · {elapsed(data.stream.started, now)}
           </time>
         </div>
-      )}
-      {(data.canManage || data.demo) && (
-        <section className="lc-launch">
-          <div className="lc-section-head">
-            <h2>Быстрый запуск</h2>
-          </div>
-          <div className="lc-launchers">
-            <button
-              className="lc-card-action"
-              onClick={() => start({ kind: "poll" })}
-            >
-              <Mark name="activity" />
-              <span>Голосование</span>
-              <Plus size={14} />
-            </button>
-            <button
-              className="lc-card-action"
-              onClick={() => start({ kind: "queue" })}
-            >
-              <Mark name="audience" />
-              <span>Очередь зрителей</span>
-              <Plus size={14} />
-            </button>
-            <LaunchButton source="public" className="lc-card-action">
-              <Mark name="discover" />
-              <span>Рулетка</span>
-              <Plus size={14} />
-            </LaunchButton>
-            <LaunchButton source="chat" className="lc-card-action">
-              <Mark name="community" />
-              <span>Розыгрыш в чате</span>
-              <Plus size={14} />
-            </LaunchButton>
-            <Announce
-              current={data.announcement}
-              demo={data.demo}
-              refresh={() => void refresh()}
-            />
-          </div>
-        </section>
       )}
       {error && (
         <p className="lc-error lc-feedback" role="alert">
@@ -885,6 +850,43 @@ export function LiveConsole({ initial }: { initial: ConsoleData }) {
           )}
         </div>
         <aside className="lc-side">
+          {" "}
+          {(data.canManage || data.demo) && (
+            <section className="lc-launch">
+              <div className="lc-section-head">
+                <h2>Быстрый запуск</h2>
+              </div>
+              <div className="lc-launchers">
+                <button
+                  className="lc-card-action"
+                  onClick={() => start({ kind: "poll" })}
+                >
+                  <span>Голосование</span>
+                  <Plus size={14} />
+                </button>
+                <button
+                  className="lc-card-action"
+                  onClick={() => start({ kind: "queue" })}
+                >
+                  <span>Очередь зрителей</span>
+                  <Plus size={14} />
+                </button>
+                <LaunchButton source="public" className="lc-card-action">
+                  <span>Рулетка</span>
+                  <Plus size={14} />
+                </LaunchButton>
+                <LaunchButton source="chat" className="lc-card-action">
+                  <span>Розыгрыш в чате</span>
+                  <Plus size={14} />
+                </LaunchButton>
+                <Announce
+                  current={data.announcement}
+                  demo={data.demo}
+                  refresh={() => void refresh()}
+                />
+              </div>
+            </section>
+          )}
           <section className="lc-lane">
             <div className="lc-section-head">
               <h2>Требуют внимания</h2>

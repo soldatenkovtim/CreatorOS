@@ -720,3 +720,9 @@
   font-weight: 500;
   letter-spacing: -0.045em;
 }
+.form-disclosure{border-top:1px solid var(--line);margin:14px 0;padding:10px 0}
+.form-disclosure summary{width:fit-content;color:var(--text);cursor:pointer}
+.form-disclosure[open]>:not(summary){margin-top:12px}
+.bs-screen>.bs-auth{max-width:28rem;margin:clamp(28px,6vh,72px) auto;padding:0;background:transparent;border:0;clip-path:none}
+.bs-screen>.bs-auth .bs-auth-brand{margin-bottom:26px}
+.bs-screen>.bs-auth h1{margin-bottom:16px}

@@ -8,6 +8,10 @@ datasource db {
 }
 
 model account {
+  push_devices push_device[]
+  email_deliveries email_delivery[]
+  email_verified_at DateTime? @db.Timestamptz(6)
+  challenges identity_challenge[]
   id                                                  String                @id
   name                                                String
   email                                               String?               @unique
@@ -59,6 +63,11 @@ model session_record {
 }
 
 model workspace {
+  overlay_sources overlay_source[]
+  page_layout Json?
+  page_draft Json?
+  page_images Json @default("{}")
+  page_revision Int @default(0)
   id                                    String                  @id
   owner_id                              String                  @unique
   slug                                  String                  @unique
@@ -201,6 +210,7 @@ model rate_window {
 }
 
 model integration {
+  profile_login String?
   workspace_id             String
   provider                 String
   external_id              String
@@ -333,6 +343,8 @@ model live_delivery {
 }
 
 model twitch_identity {
+  login String?
+  avatar String?
   account_id   String   @id
   twitch_id    String   @unique
   display_name String
@@ -495,6 +507,7 @@ model business_flag {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model business_plan {
+  overlay_limits overlay_plan?
   code                   String                  @id
   version                Int                     @default(1)
   advanced_reports       Boolean
@@ -536,6 +549,8 @@ model platform_staff {
 }
 
 model product_event {
+  auth_provider String?
+  auth_context String?
   id           BigInt     @id @default(autoincrement())
   name         String
   version      Int        @default(1)
@@ -646,3 +661,72 @@ model worker_run {
 }
 
 
+
+model identity_challenge {
+  digest String @id
+  account_id String
+  purpose String
+  address String
+  expires DateTime @db.Timestamptz(6)
+  account account @relation(fields:[account_id], references:[id], onDelete:Cascade, onUpdate:NoAction)
+  @@index([account_id], map:"identity_challenge_account")
+}
+
+model overlay_plan {
+  code String @id
+  source_limit Int
+  themes String[]
+  plan business_plan @relation(fields:[code], references:[code], onDelete:NoAction,onUpdate:NoAction)
+}
+
+model overlay_source {
+  id String @id
+  workspace_id String
+  title String
+  config Json
+  revision Int @default(1)
+  token_hash String @unique
+  token_ciphertext String
+  updated_at DateTime @default(now()) @db.Timestamptz(6)
+  workspace workspace @relation(fields:[workspace_id],references:[id],onDelete:Cascade,onUpdate:NoAction)
+  @@index([workspace_id,updated_at(sort:Desc)],map:"overlay_source_workspace")
+}
+
+model push_device {
+  id String @id
+  account_id String
+  account account @relation(fields:[account_id],references:[id],onDelete:Cascade,onUpdate:NoAction)
+  secret String
+  lang String
+  reward Boolean
+  queue Boolean
+  expires DateTime? @db.Timestamptz(6)
+  created DateTime @default(now()) @db.Timestamptz(6)
+  delivery push_delivery[]
+  @@index([account_id],map:"push_device_owner")
+}
+model push_delivery {
+  device String
+  subscriber push_device @relation(fields:[device],references:[id],onDelete:Cascade,onUpdate:NoAction)
+  event String
+  kind String
+  href String
+  attempts Int @default(0)
+  ready DateTime @default(now()) @db.Timestamptz(6)
+  expires DateTime @db.Timestamptz(6)
+  state String @default("pending")
+  @@id([device,event])
+}
+model email_delivery {
+  id String @id
+  account_id String?
+  account account? @relation(fields:[account_id],references:[id],onDelete:Cascade,onUpdate:NoAction)
+  template String
+  version Int @default(1)
+  lang String
+  created DateTime @default(now()) @db.Timestamptz(6)
+  state String @default("pending")
+  attempts Int @default(0)
+  ready DateTime @default(now()) @db.Timestamptz(6)
+  provider_id String?
+}

@@ -106,7 +106,7 @@ export function ActionForm({
           ) : reveal ? (
             <Eye size={16} />
           ) : null}
-          {pending ? "Подождите…" : demo ? label + " · создать аккаунт" : label}
+          {pending ? "Подождите…" : demo ? "Создать аккаунт" : label}
         </button>
       )}
       {feedback && (

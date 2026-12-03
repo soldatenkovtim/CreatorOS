@@ -5,14 +5,13 @@ import { Mark } from "@/components/Mark";
 import { Rewards } from "./rewards";
 import { assessRecentEntries } from "@/lib/server/trust";
 import Link from "next/link";
-import { Search, ExternalLink } from "lucide-react";
+import { Search } from "lucide-react";
 import { ActionForm, CodesInput, DateFields } from "./forms";
 import {
   ButtonLink,
   Empty,
   Field,
   Title,
-  safeUrl,
   date,
   roleNames,
   type Props,
@@ -21,7 +20,11 @@ import {
 const entryPlural = new Intl.PluralRules("ru");
 function entryCount(count: number) {
   const form = entryPlural.select(count);
-  return count + " " + (form === "one" ? "заявка" : form === "few" ? "заявки" : "заявок");
+  return (
+    count +
+    " " +
+    (form === "one" ? "заявка" : form === "few" ? "заявки" : "заявок")
+  );
 }
 
 export function WorkspaceSetup({ data, demo }: Pick<Props, "data" | "demo">) {
@@ -42,16 +45,18 @@ export function WorkspaceSetup({ data, demo }: Pick<Props, "data" | "demo">) {
           className="bs-panel bs-narrow"
         >
           <Field label="Название сообщества" name="name" required max={80} />
-          <Field
-            label="Адрес страницы"
-            name="slug"
-            required
-            min={3}
-            max={40}
-            pattern="[a-z0-9]+(-[a-z0-9]+)*"
-            placeholder="my-channel"
-          />
-          <small>Публичная ссылка будет иметь вид /c/my-channel.</small>
+          <details>
+            <summary>Адрес страницы</summary>
+            <Field
+              label="Адрес страницы"
+              name="slug"
+              min={3}
+              max={40}
+              pattern="[a-z0-9]+(-[a-z0-9]+)*"
+              placeholder="my-channel"
+            />
+            <small>Публичная ссылка будет иметь вид /c/my-channel.</small>
+          </details>
         </ActionForm>
       )}
     </>
@@ -71,12 +76,7 @@ function CreateReward({ demo }: { demo?: boolean }) {
         to="/creator/rewards"
         className="bs-panel bs-narrow"
       >
-        <h2>О розыгрыше</h2>
         <Field label="Название" name="title" required min={2} max={80} />
-        <label className="bs-field">
-          <span>Описание</span>
-          <textarea name="description" rows={3} maxLength={1000} />
-        </label>
         <div className="bs-fields">
           <label className="bs-field">
             <span>Тип награды</span>
@@ -97,21 +97,27 @@ function CreateReward({ demo }: { demo?: boolean }) {
           />
         </div>
         <CodesInput />
-        <h2>Условия участия</h2>
         <DateFields />
-        <Field
-          label="Минимальный возраст аккаунта Backstage, дней"
-          name="minAge"
-          type="number"
-          required
-          min={0}
-          max={3650}
-          value={0}
-        />
-        <label className="bs-check">
-          <input type="checkbox" name="followRequired" />
-          Только для подписчиков сообщества в Backstage
-        </label>
+        <details className="form-disclosure">
+          <summary>Дополнительные настройки</summary>{" "}
+          <label className="bs-field">
+            <span>Описание</span>
+            <textarea name="description" rows={3} maxLength={1000} />
+          </label>
+          <Field
+            label="Минимальный возраст аккаунта Backstage, дней"
+            name="minAge"
+            type="number"
+            required
+            min={0}
+            max={3650}
+            value={0}
+          />
+          <label className="bs-check">
+            <input type="checkbox" name="followRequired" />
+            Только для подписчиков сообщества в Backstage
+          </label>
+        </details>
       </ActionForm>
     </>
   );
@@ -181,18 +187,28 @@ export function Creator({
               : "Участники, подписчики и история взаимодействия с вашим сообществом."
           }
         />
+        {!protect &&
+          !demo &&
+          data.workspace &&
+          data.user?.role === "creator" && (
+            <Link
+              className="bs-btn bs-btn-alt"
+              href="/creator/audience/insights"
+            >
+              Audience Intelligence
+            </Link>
+          )}
         {protect && (
-          <section className="bs-note">
-            <Mark name="protect" size={24} />
+          <details className="form-disclosure">
+            <summary>Правила допуска · версия 1</summary>
             <div>
-              <h3>Правила допуска · версия 1</h3>
               <p>
                 При подаче заявки проверяются возраст аккаунта Backstage,
                 требование подписки и решение модератора. Условия задаются для
                 каждого розыгрыша.
               </p>
             </div>
-          </section>
+          </details>
         )}
         <form className="bs-filter">
           <label>
@@ -307,110 +323,16 @@ export function Creator({
   if (section === "community")
     return (
       <>
-        <Title
-          title="Сообщество"
-          desc="Оформление и содержание вашей публичной страницы."
-        >
-          <ButtonLink secondary href={"/c/" + w.slug}>
-            <ExternalLink size={16} />
-            Открыть страницу
-          </ButtonLink>
-        </Title>
-        <div className="rw-community-layout">
-          <section>
-            {manage ? (
-              <ActionForm
-                action="community"
-                demo={demo}
-                label="Сохранить изменения"
-                className="bs-panel bs-narrow"
-              >
-                <Field
-                  label="Название"
-                  name="name"
-                  value={w.name}
-                  required
-                  max={80}
-                />
-                <label className="bs-field">
-                  <span>Описание сообщества</span>
-                  <textarea
-                    name="description"
-                    defaultValue={w.description}
-                    rows={4}
-                    maxLength={1000}
-                  />
-                </label>
-                <Field
-                  label="Ссылка на платформу"
-                  name="url"
-                  type="url"
-                  value={w.url}
-                  placeholder="https://twitch.tv/…"
-                />
-                <Field
-                  label="Ссылка на аватар"
-                  name="avatar"
-                  type="url"
-                  value={w.avatar}
-                  placeholder="https://…"
-                />
-                <Field
-                  label="Ссылка на обложку"
-                  name="cover"
-                  type="url"
-                  value={w.cover}
-                  placeholder="https://…"
-                />
-              </ActionForm>
-            ) : (
-              <p>Оформление редактирует владелец или менеджер.</p>
-            )}
-          </section>
-          <aside className="rw-community-preview">
-            {safeUrl(w.cover) && (
-              <img
-                alt=""
-                src={safeUrl(w.cover)}
-                className="rw-community-cover"
-              />
-            )}
-            <div className="rw-community-profile">
-              <p>/c/{w.slug}</p>
-              <h2>{w.name}</h2>
-              {w.description && <p>{w.description}</p>}
-            </div>
-            <div className="rw-community-events">
-              <h3>Опубликованные активности</h3>
-              {mine.some((r) => r.status === "published") ? (
-                <ul>
-                  {mine
-                    .filter((r) => r.status === "published")
-                    .map((r) => (
-                      <li key={r.id}>
-                        <Link
-                          href={"/creator/rewards/" + encodeURIComponent(r.id)}
-                        >
-                          {r.title}
-                        </Link>
-                      </li>
-                    ))}
-                </ul>
-              ) : (
-                <p>Ещё нет опубликованных розыгрышей.</p>
-              )}
-            </div>
-          </aside>
-        </div>
+        <Title title="Creator Studio" />
+        <ButtonLink href={demo ? "/auth/register" : "/c/" + w.slug}>
+          {demo ? "Создать аккаунт" : "Открыть страницу"}
+        </ButtonLink>
       </>
     );
   if (section === "settings")
     return (
       <>
-        <Title
-          title="Настройки"
-          desc="Команда, права доступа и профиль аккаунта."
-        />
+        <Title title="Настройки" />
         <section className="bs-panel">
           <h2>Команда</h2>
           {data.team.map((p, i) => (
@@ -420,31 +342,33 @@ export function Creator({
             </div>
           ))}
           {owner && (
-            <ActionForm
-              demo={demo}
-              action="team"
-              label="Обновить доступ"
-              className="bs-narrow"
-            >
-              <Field
-                label="Email зарегистрированного пользователя"
-                name="email"
-                type="email"
-                required
-              />
-              <label className="bs-field">
-                <span>Права доступа</span>
-                <Select name="role">
-                  <option value="manager">Менеджер</option>
-                  <option value="moderator">Модератор</option>
-                  <option value="viewer">Удалить из команды</option>
-                </Select>
-              </label>
-            </ActionForm>
+            <details className="form-disclosure">
+              <summary>Обновить доступ</summary>
+              <ActionForm
+                demo={demo}
+                action="team"
+                label="Обновить доступ"
+                className="bs-narrow"
+              >
+                <Field
+                  label="Email зарегистрированного пользователя"
+                  name="email"
+                  type="email"
+                  required
+                />
+                <label className="bs-field">
+                  <span>Права доступа</span>
+                  <Select name="role">
+                    <option value="manager">Менеджер</option>
+                    <option value="moderator">Модератор</option>
+                    <option value="viewer">Удалить из команды</option>
+                  </Select>
+                </label>
+              </ActionForm>
+            </details>
           )}
         </section>
         <div className="bs-panel">
-          <Mark name="profile" size={22} />
           <h2>Единый аккаунт</h2>
           <p>
             Никнейм, приватность и управление данными находятся в профиле
@@ -470,74 +394,61 @@ export function Creator({
   };
   return (
     <>
-      <Title
-        title="Интеграции"
-        desc="Подключения к внешним платформам и доступ к данным."
-      />
+      <Title title="Интеграции" />
       {query.twitch && twitchFeedback[query.twitch] && (
         <p role="status">{twitchFeedback[query.twitch]}</p>
       )}
-      <section className="bs-panel">
-        <h2>Розыгрыши в Twitch-чате</h2>
-        <p>
-          {twitch?.chatConnected
-            ? "Чат подключён. Команды зрителей принимаются через EventSub."
-            : twitch?.chatAvailable
-              ? "Подключите чтение чата и отправку объявлений от имени канала."
-              : "Для чата нужны настройки Twitch и публичный HTTPS-адрес вебхука."}
-        </p>
-        {manage && !demo && twitch?.chatAvailable && !twitch.chatConnected && (
-          <form method="post" action="/api/twitch/chat-connect">
-            <button className="bs-btn">Подключить чат</button>
-          </form>
-        )}
-      </section>
       <div className="bs-list">
-        {["Twitch", "Discord", "Kick", "YouTube", "Steam", "OBS"].map(
-          (item, i) => (
-            <div className="bs-item" key={item}>
-              {i === 0 && <Mark name="integrations" size={24} />}
-              <div className="bs-grow">
-                <h3>{item}</h3>
-                {i === 0 && (
-                  <p>
-                    При подключении вы разрешаете получить публичный
-                    идентификатор и имя канала.
-                  </p>
-                )}
-              </div>
-              {i === 0 &&
-              manage &&
-              !demo &&
-              (twitch?.connected || twitch?.available) ? (
-                <form
-                  method="post"
-                  action={
-                    twitch.connected
-                      ? "/api/twitch/disconnect"
-                      : "/api/twitch/connect"
-                  }
-                >
-                  <button className="bs-btn bs-btn-alt">
-                    {twitch.connected
-                      ? "Отключить Twitch"
-                      : "Подключить Twitch"}
-                  </button>
-                </form>
-              ) : (
-                <small>
-                  {i === 0
-                    ? twitch?.connected
-                      ? "Подключено"
-                      : "Не подключено"
-                    : item === "OBS"
-                      ? "Browser Source в пульте розыгрыша"
-                      : "В планах"}
-                </small>
-              )}
-            </div>
-          ),
-        )}
+        <div className="bs-item">
+          <div className="bs-grow">
+            <h2>Twitch</h2>
+            <p>
+              При подключении вы разрешаете получить публичный идентификатор и
+              имя канала.
+            </p>
+          </div>
+          {manage && !demo && (twitch?.connected || twitch?.available) ? (
+            <form
+              method="post"
+              action={
+                twitch.connected
+                  ? "/api/twitch/disconnect"
+                  : "/api/twitch/connect"
+              }
+            >
+              <button className="bs-btn">
+                {twitch.connected ? "Отключить Twitch" : "Подключить Twitch"}
+              </button>
+            </form>
+          ) : (
+            <span>{twitch?.connected ? "Подключено" : "Не подключено"}</span>
+          )}
+        </div>
+        <section className="bs-panel">
+          <h2>Розыгрыши в Twitch-чате</h2>
+          <p>
+            {twitch?.chatConnected
+              ? "Чат подключён. Команды зрителей принимаются через EventSub."
+              : twitch?.chatAvailable
+                ? "Подключите чтение чата и отправку объявлений от имени канала."
+                : "Для чата нужны настройки Twitch и публичный HTTPS-адрес вебхука."}
+          </p>
+          {manage &&
+            !demo &&
+            twitch?.chatAvailable &&
+            !twitch.chatConnected && (
+              <form method="post" action="/api/twitch/chat-connect">
+                <button className="bs-btn">Подключить чат</button>
+              </form>
+            )}
+        </section>
+        <div className="bs-item">
+          <div className="bs-grow">
+            <h3>OBS</h3>
+            <p>Browser Source в пульте розыгрыша</p>
+          </div>
+          <Link href="/creator/overlays">Overlay Studio ↗</Link>
+        </div>
       </div>
     </>
   );

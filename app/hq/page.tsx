@@ -94,25 +94,33 @@ export default async function HQ({
       </>
     );
   }
+  const navigation = (
+    <nav>
+      {data.access.sections.map((s) => (
+        <a
+          aria-current={s === section ? "page" : undefined}
+          key={s}
+          href={"/hq?section=" + s}
+        >
+          {t(s)}
+        </a>
+      ))}
+    </nav>
+  );
   return (
-    <main className="business-page">
+    <main className="business-page hq-operations">
       <header>
         <a href="/creator/overview">Backstage</a>
         <h1>Backstage HQ</h1>
       </header>
-      <nav>
-        {data.access.sections.map((s) => (
-          <a
-            aria-current={s === section ? "page" : undefined}
-            key={s}
-            href={"/hq?section=" + s}
-          >
-            {t(s)}
-          </a>
-        ))}
-      </nav>
+      {navigation}
+      <details className="hq-mobile-sections">
+        <summary>{t(section)}</summary>
+        {navigation}
+      </details>
       <section>
         <h2>{t(section)}</h2>
+        {section==="health"&&<a href="/hq/email">Email Studio ↗</a>}
         {section === "users" && (
           <form>
             <input type="hidden" name="section" value="users" />
@@ -142,7 +150,50 @@ export default async function HQ({
             <button>{t("search")}</button>
           </form>
         )}
-        {table(data.rows)}
+        {section === "overview" ? (
+          <div className="hq-register">
+            {[
+              [
+                "users",
+                [
+                  "accounts",
+                  "workspaces",
+                  "activated_creators",
+                  "activated_viewers",
+                ],
+              ],
+              ["analytics", ["dau", "wau", "mau"]],
+              [
+                "Участия",
+                [
+                  "weekly_interactions",
+                  "weekly_pairs",
+                  "cross_creator_percent",
+                ],
+              ],
+            ].map(([label, keys]) => (
+              <section key={String(label)}>
+                <h3>{t(String(label))}</h3>
+                <dl>
+                  {data.rows
+                    .filter((row) => keys.includes(String(row.metric)))
+                    .map((row) => (
+                      <div key={String(row.metric)}>
+                        <dt>{t(String(row.metric))}</dt>
+                        <dd>
+                          {typeof row.value === "number"
+                            ? row.value.toLocaleString(lang)
+                            : "—"}
+                        </dd>
+                      </div>
+                    ))}
+                </dl>
+              </section>
+            ))}
+          </div>
+        ) : (
+          table(data.rows)
+        )}
       </section>
       {section === "growth" && (
         <section>
